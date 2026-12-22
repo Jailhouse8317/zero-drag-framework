@@ -99,7 +99,24 @@ These are illustrations of what a cycle could look like, not completed results:
 
 ## 👥 Solo or team
 
-Solo, run one loop at a time. In a team, several people can run loops in parallel. The shared metric makes results comparable, but it does not choose priorities, so keep a short shared list of who is testing what.
+Solo, run one loop at a time. In a team, several people can run loops in parallel. The shared metric makes results comparable, but it does not choose priorities, so keep a short shared list of who is testing what and go through it at each check-in.
+
+## 📅 Regular check-ins
+
+Hold a short, regular check-in while cycles are running, so problems surface before the check date. Weekly for about 15 minutes is a good start. For cycles of only a few days, one midway is enough. If you work solo, do it with your cycle notes.
+
+For each running cycle, ask:
+
+1. 📍 **Progress:** which step is it on, and what changed since last time?
+2. 🧱 **Blockers:** what is in the way, and who can help?
+3. 🔄 **Changes:** have the requirements, users or risks changed?
+4. 🚦 **Next move:** continue, adjust, or stop early?
+
+Leave with one next action and one owner for each cycle.
+
+- **Adjust the plan, not the goalposts.** You can change the build, scope or dates. If the pass/fail threshold has to change, write down why and measure again.
+- **Keep meetings from becoming drag.** If there is nothing to decide, send a short written update instead.
+- **Keep fixes in view.** Once a month, look at fixes already in use and any upkeep reviews that are due.
 
 ## 🚫 When not to use it
 

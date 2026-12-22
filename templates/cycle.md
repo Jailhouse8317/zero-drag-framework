@@ -35,6 +35,14 @@ For a demand or pricing cycle, replace the rows above with what people do, such 
 - **Chosen, and why it is the cheapest real test:**
 - **Two or three people affected by the output:**
 
+## 📅 Check-ins (while the cycle is running)
+
+| Date | Progress | Blockers or changes | Continue, adjust or stop? | Next action and owner |
+|---|---|---|---|---|
+| | | | | |
+
+If the pass threshold changed, say why:
+
 ## 📏 4. Check
 
 | Measure | Baseline | Result | Pass? |
