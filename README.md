@@ -69,9 +69,20 @@ Solo, run one loop at a time. In a team, several people can run loops in paralle
 - You cannot measure the workflow before and after.
 - The product is already validated and needs steady delivery. Use Agile or similar.
 
-## How it compares
+## How it differs from other frameworks
 
-Zero-Drag builds on Lean Startup, Opportunity Solution Trees, Design Thinking and Agile. See [COMPARISON.md](COMPARISON.md).
+| Framework | Shape | When you build | How you judge success | Best for |
+|---|---|---|---|---|
+| **Zero-Drag** | Research → Define → Build → Check → Decide → Expand | Early, after a short research step and up to three solution shapes | Fixed: human effort and error, against a baseline | Testing a fix for a workflow |
+| **Design Thinking** | Empathize → Define → Ideate → Prototype → Test | After exploring many ideas | User feedback on prototypes | Problems that are unclear or centred on people's needs |
+| **Double Diamond** | Discover → Define → Develop → Deliver | In the second diamond, once the problem is defined | Set by each project | Exploring the problem widely, then the solution |
+| **Lean Startup** | Build → Measure → Learn | Early, as a minimum viable product | Chosen for each business assumption | Testing a business model |
+| **Opportunity Solution Tree** | Outcome → Opportunities → Solutions → Tests | When testing assumptions behind a solution | Progress on a chosen outcome | Choosing between many opportunities |
+| **Agile** | Short, repeated delivery cycles | Continuously | Working product and user feedback | Delivering and improving a product |
+
+**The main difference:** Design Thinking and Double Diamond deliberately explore widely before narrowing down. Zero-Drag keeps exploration short and lets a cheap build do more of the learning. That is faster when the pain is already visible, but riskier when you don't yet understand the problem. In that case, start with one of the others.
+
+These are simplified summaries, and teams adapt all of them. See [COMPARISON.md](COMPARISON.md) for what Zero-Drag borrows from each.
 
 ## Status
 
