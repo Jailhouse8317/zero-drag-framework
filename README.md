@@ -8,12 +8,6 @@ Zero-Drag is for innovation projects where nobody knows the solution yet. You ha
 
 **Drag** is the avoidable human effort and human error that a problem causes: retyping, chasing, checking, waiting, redoing.
 
-## 💡 Why I made this
-
-I found Design Thinking and Double Diamond too slow, with a lot of back and forth. People often don't know what they want. They keep thinking of solutions that already exist, or look only at the surface of the issue and miss what is causing it. The result is often a band-aid fix.
-
-AI and 3D printing have made prototypes much faster and cheaper to build. So instead of discussing an idea for months, you can build a small version and see whether it works.
-
 ## 🔁 The loop
 
 🔍 **Research** → 🎯 **Define** → 🔨 **Build** → 📏 **Check** → 🚦 **Decide** → 🌱 **Expand** → 🔁 repeat
@@ -33,6 +27,12 @@ AI and 3D printing have made prototypes much faster and cheaper to build. So ins
 2. Copy [`templates/cycle.md`](templates/cycle.md).
 3. Fill in Research and Define **before you build anything**.
 4. Build, check, decide, and show people what happened.
+
+## 💡 Why I made this
+
+I found Design Thinking and Double Diamond too slow, with a lot of back and forth. People often don't know what they want. They keep thinking of solutions that already exist, or look only at the surface of the issue and miss what is causing it. The result is often a band-aid fix.
+
+AI and 3D printing have made prototypes much faster and cheaper to build. So instead of discussing an idea for months, you can build a small version and see whether it works.
 
 ## 📈 How far it goes: TRL 1 to 4
 
