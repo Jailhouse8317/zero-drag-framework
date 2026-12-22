@@ -3,10 +3,14 @@
 - **Owner:**
 - **Started:**
 - **Status:** running / persevere / pivot / stopped
+- **TRL now, and TRL this cycle aims for (1 to 4):**
 
 ## 🔍 1. Research
 
-- **Workflow and pain:**
+- **Problem, and who has it:**
+- **Why does it happen? Why does that happen? (keep going):**
+- **Likely root cause, and the evidence for it:**
+- **What already exists, and why it falls short:**
 - **Who I asked or observed:**
 - **Question that could prove me wrong:**
 - **What I heard:**
@@ -16,15 +20,22 @@
 
 | Measure | Primary or guardrail? | Baseline | Pass threshold |
 |---|---|---|---|
+| Does it work? (technical result) | Must pass first | | |
 | Human interaction (e.g. minutes per run) | | | |
 | Human error (e.g. mistakes per run) | | | |
 
-- **How and over how many runs I measured the baseline:**
 For a demand or pricing cycle, replace the rows above with what people do, such as sign-ups or payments.
 
+- **How and over how many runs I measured the baseline:**
 - **Hypothesis:** If I build ___, then ___ will change from ___ to ___.
 - **Check date:**
 - **Deadline:**
+- **Phases agreed by:**
+
+| Phase or feature | AI estimate | Agreed time | Actual time |
+|---|---|---|---|
+| | | | |
+
 - **Stakeholders or customers to show, and at which checkpoints:**
 - **Requirements likely to change:**
 - **Data and access the fix will need (use made-up data for tests if possible):**
@@ -34,6 +45,7 @@ For a demand or pricing cycle, replace the rows above with what people do, such 
 - **Shape A:**
 - **Shape B:**
 - **Shape C:**
+- **Which of these doesn't exist yet?**
 - **Chosen, and why it is the cheapest real test:**
 - **Two or three people affected by the output:**
 
@@ -57,15 +69,19 @@ If the pass threshold changed, say why:
 
 | Measure | Baseline | Result | Pass? |
 |---|---|---|---|
+| Does it work? | | | |
 | Human interaction | | | |
 | Human error | | | |
 
 - **Number of runs measured:**
+- **Test conditions:**
 - **Anything else that might explain the change:**
+- **Did it fix the root cause or only the symptom?**
+- **TRL reached, and the evidence:**
 
 ## 🚦 5. Decide
 
-🔧 **Upkeep check** (complete before persevering):
+🔧 **Upkeep check** (complete before people rely on it; skip for early lab cycles):
 
 - **Owner, and who could take over:**
 - **How it handles likely changes:**
@@ -83,7 +99,11 @@ Decision:
 
 ## 🌱 6. Expand
 
-- **Direction (choose one):** next pain / business exploration
+- **Direction (choose one):** next TRL / next pain / business exploration
+
+If next TRL:
+
+- **What must be proven next:**
 
 If next pain:
 

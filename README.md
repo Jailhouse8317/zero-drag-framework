@@ -1,12 +1,18 @@
 # 💨 Zero-Drag
 
-**A build-first validation cycle:** find the drag, build the cheapest fix, measure whether drag dropped, then expand to the next drag, or to more people who need the fix.
+**A fast, prototype-first framework for proving new ideas.** Find the root cause, build the cheapest thing that could prove you wrong, measure it, then show people the result.
 
-> Build it. Measure the drag. Kill the drag. Find the next one.
+> Show it, don't just tell it.
 
-**Drag** is the avoidable human effort and human error in a workflow: retyping, chasing, checking, waiting, redoing.
+Zero-Drag is for innovation projects where nobody knows the solution yet. You have a vision, but words aren't enough to convince people. It takes you from an idea to a small-scale prototype tested in the lab ([TRL 4](#-how-far-it-goes-trl-1-to-4)).
 
-AI and 3D printing have made many first builds cheap. Zero-Drag uses that: instead of planning at length, you build the smallest thing that could prove you wrong, then measure it.
+**Drag** is the avoidable human effort and human error that a problem causes: retyping, chasing, checking, waiting, redoing.
+
+## 💡 Why I made this
+
+I found Design Thinking and Double Diamond too slow, with a lot of back and forth. People often don't know what they want. They keep thinking of solutions that already exist, or look only at the surface of the issue and miss what is causing it. The result is often a band-aid fix.
+
+AI and 3D printing have made prototypes much faster and cheaper to build. So instead of discussing an idea for months, you can build a small version and see whether it works.
 
 ## 🔁 The loop
 
@@ -14,69 +20,73 @@ AI and 3D printing have made many first builds cheap. Zero-Drag uses that: inste
 
 | Step | What you do |
 |---|---|
-| 🔍 **1. Research** | Interviews, market research, feedback. Ask at least one question that could prove you wrong. |
-| 🎯 **2. Define** | Record the current drag (your baseline). Write the hypothesis and pass/fail threshold *before* building. Note what is likely to change and what data the fix will touch. |
-| 🔨 **3. Build** | Sketch up to three solution shapes, then build the cheapest one that can falsify the hypothesis: a script, a 3D print, a process change, an app. |
-| 📏 **4. Check** | Measure again, the same way, and compare with the baseline and threshold. |
-| 🚦 **5. Decide** | Persevere, pivot or stop. Make it explicit and write down why. Before you persevere, run the [upkeep check](#-the-upkeep-check). |
-| 🌱 **6. Expand** | Choose **one** direction: a new pain nearby, or business exploration for the fix you have. Return to step 1. |
+| 🔍 **1. Research** | Talk to people and watch the problem happen. Keep asking "why?" until you reach a likely root cause. Ask at least one question that could prove you wrong. |
+| 🎯 **2. Define** | Write the root cause, your hypothesis and the pass/fail threshold *before* building. Record how things work today (your baseline). Agree the phases and deadline. |
+| 🔨 **3. Build** | Sketch up to three solution shapes, including at least one that doesn't exist yet. Build the cheapest one that can test the hypothesis. |
+| 📏 **4. Check** | Test it and compare the result with the threshold and baseline. Did it fix the cause or only the symptom? |
+| 🚦 **5. Decide** | Persevere, pivot or stop, and write down why. Before people rely on it, run the [upkeep check](docs/after-the-prototype.md#-the-upkeep-check). |
+| 🌱 **6. Expand** | Choose **one** direction: the next TRL, a [related problem, or business exploration](docs/after-the-prototype.md#-three-ways-to-expand). Return to step 1. |
 
 ## 🚀 Quick start
 
-1. Pick one workflow that annoys you or someone you can talk to.
+1. Pick one problem and find its likely root cause.
 2. Copy [`templates/cycle.md`](templates/cycle.md).
 3. Fill in Research and Define **before you build anything**.
-4. Build, check and decide.
+4. Build, check, decide, and show people what happened.
 
-## 🌱 Two ways to expand
+## 📈 How far it goes: TRL 1 to 4
 
-| Direction | Ask | Next cycle tests |
+Technology Readiness Levels (TRLs) run from 1 to 9 and describe how mature a technology is. Zero-Drag covers the early part, up to TRL 4.
+
+| TRL | In plain words | In Zero-Drag |
 |---|---|---|
-| 🩹 **Next pain** | What other drag is close to this one? | A new fix, using the same drag metric |
-| 💼 **Business exploration** | Who else could benefit from this fix, and would they pay? | New users, demand or pricing |
+| **1** | The basic principles are known | Research: check that the science behind the idea is sound |
+| **2** | There is a concept for using them | Research and Define: root cause, hypothesis and threshold |
+| **3** | A proof of concept shows the key part can work | First cycles: build and check the riskiest part on its own |
+| **4** | The main parts work together in the lab | Later cycles: build and check a small-scale prototype |
+| **5 to 9** | Tested in realistic conditions, then proven in real use | Beyond Zero-Drag: hand over to engineering and product development |
 
-Explore the business side once the fix has passed its check. Test one question at a time:
+Moving up usually takes several cycles, not one. A "lab" can be a workbench or any controlled test space, as long as you record the conditions and results. **Passing TRL 4 proves the idea works at small scale. It doesn't mean the product is ready to use.**
 
-- 👋 **New users:** does the fix reduce drag for a different group too?
-- 🙋 **Demand:** will they sign up, switch or commit to a trial?
-- 💰 **Pricing:** which structure will they actually pay for, such as one-off, subscription, per use or per team? The time and errors saved give you a starting point for the price.
+The level descriptions are simplified. See [NASA's TRL definitions](https://esto.nasa.gov/trl) for the full version.
 
-## 📏 The metric
+## 📏 What to measure
 
-Every cycle that tests a fix uses the same pair of measures:
+Prove these in order:
 
-- **Primary:** human interaction, such as minutes or manual touches per run. It should go down.
-- **Guardrail:** human error, such as mistakes or rework per run. It must not get worse.
+1. **Does it work?** Set a technical threshold, such as "reads the sensor correctly in 9 out of 10 tests".
+2. **Does it reduce drag?** Compare it with how people cope with the problem today.
+   - **Primary:** human interaction, such as minutes or manual touches. It should go down.
+   - **Guardrail:** human error, such as mistakes or rework. It must not get worse.
 
-If errors are the main pain, swap them: reduce errors without adding effort. Choose which is primary in step 2, not after seeing the results.
+If errors are the main problem, swap the primary and guardrail. If you are testing demand or pricing, measure what people *do*, such as signing up or paying, not what they say they would do.
 
-Demand and pricing cycles need a different measure, because lower drag doesn't prove anyone will pay. Set a threshold for what people *do*, such as sign-ups, pre-orders or payments, not what they say they would do.
+## ⏱️ How long a cycle takes
 
-## 🔧 The upkeep check
+There is no fixed length. It depends on the project, so agree it before you build:
 
-A fix that is hard to maintain creates new drag. Requirements change, software needs updates and parts wear out. So count upkeep in the result:
+1. List the phases and features needed for this test.
+2. Ask an AI tool for a time estimate for each, and for anything you could cut.
+3. Adjust the estimates using your own experience. AI doesn't know your skills, parts or schedule.
+4. Agree the phases and a deadline, on your own or as a group.
+5. Update the plan as you learn, and write down what changed.
 
-> **Net drag saved = drag removed - effort to keep the fix working**
+If a phase runs well past its estimate, stop and decide whether to cut it down, continue or drop it.
 
-A prototype doesn't need to be built to last. Once it passes its test, and before people rely on it, answer these:
+## 🤝 Stakeholders and the full lifecycle
 
-| Question | What good looks like |
+Speed shouldn't mean forgetting people or what happens next.
+
+| | What to do |
 |---|---|
-| 👤 **Owner:** who looks after it? | A named person, and someone else who could take over |
-| 🔄 **Change:** what happens when requirements change? | Likely changes are settings or small edits, not a rebuild |
-| 🔒 **Security:** what data and access does it have? | Only what it needs, with no passwords or keys in the code |
-| 📦 **Updates:** what does it depend on? | Tools, services and parts are listed, with a date to review them |
-| 🚨 **Failure:** what happens when it breaks? | Someone notices, and there is a manual way to carry on |
+| 👥 **Team** | Hold short, regular check-ins to stay on track |
+| 🎤 **Stakeholders and customers** | Show them something real at each checkpoint, or on the deadline |
+| 🔧 **Upkeep** | Plan for changing requirements, security, updates and ownership |
+| 💼 **Business** | Explore who else could benefit, and pricing |
 
-If the answers are weak, simplify or rebuild the fix before rolling it out. If upkeep costs more than the drag it removes, pivot or stop.
+More detail: [check-ins and showcases](docs/check-ins-and-showcases.md) and [after the prototype](docs/after-the-prototype.md).
 
-> 🔒 **Don't leave security until this check if the test uses real data.** Use made-up data where you can. Otherwise, protect the real data from the first test.
-
-**After rollout, check again** on a set date, and whenever requirements, users or a key dependency change. If drag has crept back, start a new cycle.
-
-## 🤖 Good for prototyping with AI and 3D printing
-
-Zero-Drag works best when a first version takes hours or days, not months. AI tools and 3D printers make that possible for both software and physical fixes.
+## 🤖 Prototyping with AI and 3D printing
 
 These are illustrations of what a cycle could look like, not completed results:
 
@@ -92,75 +102,33 @@ These are illustrations of what a cycle could look like, not completed results:
 
 ## 📌 Ground rules
 
-- **Tedium or judgment?** Ask why the human is there. Remove tedium. Support judgment, don't remove it.
-- **Know who it touches.** List two or three people affected by the output before you ship.
-- **Cheap to build is not cheap to be wrong.** Testing on real people, shipping faults and chasing the wrong pain still cost something.
+- **Fix the cause, not the symptom.** If the problem would come back, keep asking why.
+- **Tedium or judgment?** Remove tedium. Support human judgment, don't remove it.
+- **Cheap to build is not cheap to be wrong.** Testing on real people and shipping faults still cost something.
 - **Stopping is a result.** A cycle that disproves its hypothesis has worked.
-
-## 👥 Solo or team
-
-Solo, run one loop at a time. In a team, several people can run loops in parallel. The shared metric makes results comparable, but it does not choose priorities, so keep a short shared list of who is testing what and go through it at each check-in.
-
-## 📅 Check-ins and showcases
-
-| | 👥 Team check-in | 🎤 Stakeholder and customer showcase |
-|---|---|---|
-| **Who** | People working on the cycles | People who use, pay for, approve or are affected by the fix |
-| **When** | On a regular schedule | When a checkpoint is met, or on the agreed deadline, whichever comes first |
-| **Purpose** | Stay on track and remove blockers | Show something real, get feedback and agree decisions |
-
-### 👥 Team check-ins
-
-Hold a short, regular check-in while cycles are running, so problems surface before the check date. Weekly for about 15 minutes is a good start. For cycles of only a few days, one midway is enough. If you work solo, do it with your cycle notes.
-
-For each running cycle, ask:
-
-1. 📍 **Progress:** which step is it on, and what changed since last time?
-2. 🧱 **Blockers:** what is in the way, and who can help?
-3. 🔄 **Changes:** have the requirements, users or risks changed?
-4. 🚦 **Next move:** continue, adjust, or stop early?
-
-Leave with one next action and one owner for each cycle.
-
-- **Adjust the plan, not the goalposts.** You can change the build, scope or dates. If the pass/fail threshold has to change, write down why and measure again.
-- **Keep meetings from becoming drag.** If there is nothing to decide, send a short written update instead.
-- **Keep fixes in view.** Once a month, look at fixes already in use and any upkeep reviews that are due.
-
-### 🎤 Stakeholder and customer showcases
-
-Agree the checkpoints and deadline in step 2, so everyone knows when they will see something. Useful checkpoints are:
-
-- 🔨 **Build ready:** show the working prototype before testing it.
-- 📏 **Results in:** show the result against the baseline and threshold, including what didn't work.
-- 🚦 **Before rollout:** show the upkeep check and agree who owns the fix.
-
-Small cycles may need only one. At each showcase, show the real thing where you can, ask for feedback, and confirm any decision you need.
-
-- **If the deadline arrives first,** show what you have, say what isn't done, and agree the next step.
-- **Don't wait for a checkpoint** if something affects them now, such as a security problem, a missed deadline or a big change in cost or scope.
-- **This doesn't replace research or testing.** You still talk to users in step 1 and test with them in step 4.
 
 ## 🚫 When not to use it
 
-- The human contact is the point, as in care, teaching or counselling.
 - A failed test could hurt someone, or is hard to reverse.
-- You cannot measure the workflow before and after.
-- The product is already validated and needs steady delivery. Use Agile or similar.
+- Human contact is the point, as in care, teaching or counselling.
+- You can't test the idea at a small scale.
+- A good solution already exists. Use it.
+- The idea is already proven and needs delivery. Use Agile or similar.
 
 ## 🧭 How it differs from other frameworks
 
 | Framework | Shape | When you build | How you judge success | Best for |
 |---|---|---|---|---|
-| **Zero-Drag** | Research → Define → Build → Check → Decide → Expand | Early, after a short research step and up to three solution shapes | Human effort and error against a baseline; user commitment when exploring the business side | Testing a fix for a workflow, then who else needs it |
+| **Zero-Drag** | Research → Define → Build → Check → Decide → Expand | Early, after finding the likely root cause and sketching up to three solution shapes | Does it work, and does it reduce human effort and error? | Proving a new idea with a prototype, up to TRL 4 |
 | **Design Thinking** | Empathize → Define → Ideate → Prototype → Test | After exploring many ideas | User feedback on prototypes | Problems that are unclear or centred on people's needs |
 | **Double Diamond** | Discover → Define → Develop → Deliver | In the second diamond, once the problem is defined | Set by each project | Exploring the problem widely, then the solution |
 | **Lean Startup** | Build → Measure → Learn | Early, as a minimum viable product | Chosen for each business assumption | Testing a business model |
 | **Opportunity Solution Tree** | Outcome → Opportunities → Solutions → Tests | When testing assumptions behind a solution | Progress on a chosen outcome | Choosing between many opportunities |
 | **Agile** | Short, repeated delivery cycles | Continuously | Working product and user feedback | Delivering and improving a product |
 
-**The main difference:** Design Thinking and Double Diamond deliberately explore widely before narrowing down. Zero-Drag keeps exploration short and lets a cheap build do more of the learning. That is faster when the pain is already visible, but riskier when you don't yet understand the problem. In that case, start with one of the others.
+**The main difference:** Design Thinking and Double Diamond explore widely before narrowing down. Zero-Drag looks for the root cause, then lets a cheap build do more of the learning. The trade-off is that you can build the wrong thing quickly, which is why the threshold is set first and stopping counts as a result.
 
-**Zero-Drag or Lean Startup?** Zero-Drag asks "does this fix work?" Lean Startup asks "is there a business in it?" Zero-Drag is strongest for internal tools and workflows, where you can measure before and after. Its Expand step can then take a proven fix into early business exploration: new users, demand and pricing. If the whole business model is uncertain, or you are starting from a market rather than a workflow, use Lean Startup.
+**Zero-Drag or Lean Startup?** Zero-Drag asks "can this idea work, and does it help?" Lean Startup asks "is there a business in it?" Zero-Drag can start exploring the business side, but if the whole business model is uncertain, use Lean Startup.
 
 These are simplified summaries, and teams adapt all of them. See [COMPARISON.md](COMPARISON.md) for what Zero-Drag borrows from each.
 
