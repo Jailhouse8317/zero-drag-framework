@@ -2,9 +2,9 @@
 
 **A fast, prototype-first framework for proving new ideas.** Find the root cause, build the cheapest thing that could prove you wrong, measure it, then show people the result.
 
-> Let the prototype do the talking.
+> Share the vision. Back it with a prototype.
 
-Zero-Drag is for innovation projects where nobody knows the solution yet. You have a vision, but words aren't enough to convince people. It takes you from an idea to a small-scale prototype tested in the lab ([TRL 4](#-how-far-it-goes-trl-1-to-4)).
+Zero-Drag is for innovation projects where nobody knows the solution yet. You have a vision to share, and a working prototype gives people a reason to believe in it. The two go hand in hand: your presentation explains the idea, and the prototype backs it up. Zero-Drag takes you from an idea to a small-scale prototype tested in the lab ([TRL 4](#-how-far-it-goes-trl-1-to-4)).
 
 **Drag** is the avoidable human effort and human error that a problem causes: retyping, chasing, checking, waiting, redoing.
 
