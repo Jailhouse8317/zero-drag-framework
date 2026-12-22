@@ -2,7 +2,7 @@
 
 **A fast, prototype-first framework for proving new ideas.** Find the root cause, build the cheapest thing that could prove you wrong, measure it, then show people the result.
 
-> Show it, don't just tell it.
+> Let the prototype do the talking.
 
 Zero-Drag is for innovation projects where nobody knows the solution yet. You have a vision, but words aren't enough to convince people. It takes you from an idea to a small-scale prototype tested in the lab ([TRL 4](#-how-far-it-goes-trl-1-to-4)).
 
