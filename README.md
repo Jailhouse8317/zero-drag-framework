@@ -13,10 +13,10 @@ AI and 3D printing have made many first builds cheap. Zero-Drag uses that: inste
 | Step | What you do |
 |---|---|
 | **1. Research** | Interviews, market research, feedback. Ask at least one question that could prove you wrong. |
-| **2. Define** | Record the current drag (your baseline). Write the hypothesis and pass/fail threshold *before* building. |
+| **2. Define** | Record the current drag (your baseline). Write the hypothesis and pass/fail threshold *before* building. Note what is likely to change and what data the fix will touch. |
 | **3. Build** | Sketch up to three solution shapes, then build the cheapest one that can falsify the hypothesis: a script, a 3D print, a process change, an app. |
 | **4. Check** | Measure again, the same way, and compare with the baseline and threshold. |
-| **5. Decide** | Persevere, pivot or stop. Make it explicit and write down why. |
+| **5. Decide** | Persevere, pivot or stop. Make it explicit and write down why. Before you persevere, run the [upkeep check](#the-upkeep-check). |
 | **6. Expand** | Choose **one** direction: a new pain nearby, or business exploration for the fix you have. Return to step 1. |
 
 ## Two ways to expand
@@ -42,6 +42,28 @@ Every cycle that tests a fix uses the same pair of measures:
 If errors are the main pain, swap them: reduce errors without adding effort. Choose which is primary in step 2, not after seeing the results.
 
 Demand and pricing cycles need a different measure, because lower drag doesn't prove anyone will pay. Set a threshold for what people *do*, such as sign-ups, pre-orders or payments, not what they say they would do.
+
+## The upkeep check
+
+A fix that is hard to maintain creates new drag. Requirements change, software needs updates and parts wear out. So count upkeep in the result:
+
+> **Net drag saved = drag removed - effort to keep the fix working**
+
+A prototype doesn't need to be built to last. Once it passes its test, and before people rely on it, answer these:
+
+| Question | What good looks like |
+|---|---|
+| **Owner:** who looks after it? | A named person, and someone else who could take over |
+| **Change:** what happens when requirements change? | Likely changes are settings or small edits, not a rebuild |
+| **Security:** what data and access does it have? | Only what it needs, with no passwords or keys in the code |
+| **Updates:** what does it depend on? | Tools, services and parts are listed, with a date to review them |
+| **Failure:** what happens when it breaks? | Someone notices, and there is a manual way to carry on |
+
+If the answers are weak, simplify or rebuild the fix before rolling it out. If upkeep costs more than the drag it removes, pivot or stop.
+
+**Don't leave security until this check if the test uses real data.** Use made-up data where you can. Otherwise, protect the real data from the first test.
+
+**After rollout, check again** on a set date, and whenever requirements, users or a key dependency change. If drag has crept back, start a new cycle.
 
 ## Good for prototyping with AI and 3D printing
 

@@ -24,6 +24,8 @@ For a demand or pricing cycle, replace the rows above with what people do, such 
 
 - **Hypothesis:** If I build ___, then ___ will change from ___ to ___.
 - **Check date:**
+- **Requirements likely to change:**
+- **Data and access the fix will need (use made-up data for tests if possible):**
 
 ## 3. Build
 
@@ -45,8 +47,21 @@ For a demand or pricing cycle, replace the rows above with what people do, such 
 
 ## 5. Decide
 
+Upkeep check (complete before persevering):
+
+- **Owner, and who could take over:**
+- **How it handles likely changes:**
+- **Security (data, access, passwords and keys):**
+- **What it depends on, and when to review it:**
+- **What happens when it breaks:**
+- **Estimated upkeep per month:**
+- **Net drag saved per month (drag removed - upkeep):**
+
+Decision:
+
 - **Decision:** persevere / pivot / stop
 - **Why:**
+- **Next review date, if persevering:**
 
 ## 6. Expand
 
