@@ -24,6 +24,8 @@ For a demand or pricing cycle, replace the rows above with what people do, such 
 
 - **Hypothesis:** If I build ___, then ___ will change from ___ to ___.
 - **Check date:**
+- **Deadline:**
+- **Stakeholders or customers to show, and at which checkpoints:**
 - **Requirements likely to change:**
 - **Data and access the fix will need (use made-up data for tests if possible):**
 
@@ -35,13 +37,21 @@ For a demand or pricing cycle, replace the rows above with what people do, such 
 - **Chosen, and why it is the cheapest real test:**
 - **Two or three people affected by the output:**
 
-## 📅 Check-ins (while the cycle is running)
+## 👥 Team check-ins (while the cycle is running)
 
 | Date | Progress | Blockers or changes | Continue, adjust or stop? | Next action and owner |
 |---|---|---|---|---|
 | | | | | |
 
 If the pass threshold changed, say why:
+
+## 🎤 Showcases (at a checkpoint or the deadline)
+
+| Checkpoint or deadline | Date | Shown to | Feedback | Decision |
+|---|---|---|---|---|
+| Build ready | | | | |
+| Results in | | | | |
+| Before rollout | | | | |
 
 ## 📏 4. Check
 
