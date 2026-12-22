@@ -138,4 +138,4 @@ Early version. No completed cycles are published yet; see [`examples/`](examples
 
 ## 📄 License
 
-[CC BY 4.0](LICENSE). Use it, adapt it and share it, with credit.
+[CC BY 4.0](LICENSE). Use it, adapt it and share it. Please credit "Zero-Drag", link to [this repo](https://github.com/Jailhouse8317/zero-drag-framework) and the licence, and say if you made changes.
