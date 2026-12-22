@@ -82,6 +82,8 @@ Solo, run one loop at a time. In a team, several people can run loops in paralle
 
 **The main difference:** Design Thinking and Double Diamond deliberately explore widely before narrowing down. Zero-Drag keeps exploration short and lets a cheap build do more of the learning. That is faster when the pain is already visible, but riskier when you don't yet understand the problem. In that case, start with one of the others.
 
+**Zero-Drag or Lean Startup?** Zero-Drag asks "does this fix work?" Lean Startup asks "is there a business in it?" Zero-Drag is strongest for internal tools and workflows, where you can measure before and after. If you plan to sell the fix, use Lean Startup to test demand and pricing.
+
 These are simplified summaries, and teams adapt all of them. See [COMPARISON.md](COMPARISON.md) for what Zero-Drag borrows from each.
 
 ## Status
