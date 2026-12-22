@@ -1,6 +1,6 @@
 # Zero-Drag
 
-**A build-first validation cycle:** find the drag, build the cheapest fix, measure whether drag dropped, then expand to the next drag in the sphere.
+**A build-first validation cycle:** find the drag, build the cheapest fix, measure whether drag dropped, then expand to the next drag, or to more people who need the fix.
 
 > Build it. Measure the drag. Kill the drag. Find the next one.
 
@@ -17,16 +17,31 @@ AI and 3D printing have made many first builds cheap. Zero-Drag uses that: inste
 | **3. Build** | Sketch up to three solution shapes, then build the cheapest one that can falsify the hypothesis: a script, a 3D print, a process change, an app. |
 | **4. Check** | Measure again, the same way, and compare with the baseline and threshold. |
 | **5. Decide** | Persevere, pivot or stop. Make it explicit and write down why. |
-| **6. Expand** | Ask "who else in the sphere has this?" Pick **one** adjacent pain and return to step 1. |
+| **6. Expand** | Choose **one** direction: a new pain nearby, or business exploration for the fix you have. Return to step 1. |
+
+## Two ways to expand
+
+| Direction | Ask | Next cycle tests |
+|---|---|---|
+| **Next pain** | What other drag is close to this one? | A new fix, using the same drag metric |
+| **Business exploration** | Who else could benefit from this fix, and would they pay? | New users, demand or pricing |
+
+Explore the business side once the fix has passed its check. Test one question at a time:
+
+- **New users:** does the fix reduce drag for a different group too?
+- **Demand:** will they sign up, switch or commit to a trial?
+- **Pricing:** which structure will they actually pay for, such as one-off, subscription, per use or per team? The time and errors saved give you a starting point for the price.
 
 ## The metric
 
-Every cycle uses the same pair of measures:
+Every cycle that tests a fix uses the same pair of measures:
 
 - **Primary:** human interaction, such as minutes or manual touches per run. It should go down.
 - **Guardrail:** human error, such as mistakes or rework per run. It must not get worse.
 
 If errors are the main pain, swap them: reduce errors without adding effort. Choose which is primary in step 2, not after seeing the results.
+
+Demand and pricing cycles need a different measure, because lower drag doesn't prove anyone will pay. Set a threshold for what people *do*, such as sign-ups, pre-orders or payments, not what they say they would do.
 
 ## Good for prototyping with AI and 3D printing
 
@@ -73,7 +88,7 @@ Solo, run one loop at a time. In a team, several people can run loops in paralle
 
 | Framework | Shape | When you build | How you judge success | Best for |
 |---|---|---|---|---|
-| **Zero-Drag** | Research → Define → Build → Check → Decide → Expand | Early, after a short research step and up to three solution shapes | Fixed: human effort and error, against a baseline | Testing a fix for a workflow |
+| **Zero-Drag** | Research → Define → Build → Check → Decide → Expand | Early, after a short research step and up to three solution shapes | Human effort and error against a baseline; user commitment when exploring the business side | Testing a fix for a workflow, then who else needs it |
 | **Design Thinking** | Empathize → Define → Ideate → Prototype → Test | After exploring many ideas | User feedback on prototypes | Problems that are unclear or centred on people's needs |
 | **Double Diamond** | Discover → Define → Develop → Deliver | In the second diamond, once the problem is defined | Set by each project | Exploring the problem widely, then the solution |
 | **Lean Startup** | Build → Measure → Learn | Early, as a minimum viable product | Chosen for each business assumption | Testing a business model |
@@ -82,7 +97,7 @@ Solo, run one loop at a time. In a team, several people can run loops in paralle
 
 **The main difference:** Design Thinking and Double Diamond deliberately explore widely before narrowing down. Zero-Drag keeps exploration short and lets a cheap build do more of the learning. That is faster when the pain is already visible, but riskier when you don't yet understand the problem. In that case, start with one of the others.
 
-**Zero-Drag or Lean Startup?** Zero-Drag asks "does this fix work?" Lean Startup asks "is there a business in it?" Zero-Drag is strongest for internal tools and workflows, where you can measure before and after. If you plan to sell the fix, use Lean Startup to test demand and pricing.
+**Zero-Drag or Lean Startup?** Zero-Drag asks "does this fix work?" Lean Startup asks "is there a business in it?" Zero-Drag is strongest for internal tools and workflows, where you can measure before and after. Its Expand step can then take a proven fix into early business exploration: new users, demand and pricing. If the whole business model is uncertain, or you are starting from a market rather than a workflow, use Lean Startup.
 
 These are simplified summaries, and teams adapt all of them. See [COMPARISON.md](COMPARISON.md) for what Zero-Drag borrows from each.
 

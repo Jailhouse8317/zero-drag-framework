@@ -20,6 +20,8 @@
 | Human error (e.g. mistakes per run) | | | |
 
 - **How and over how many runs I measured the baseline:**
+For a demand or pricing cycle, replace the rows above with what people do, such as sign-ups or payments.
+
 - **Hypothesis:** If I build ___, then ___ will change from ___ to ___.
 - **Check date:**
 
@@ -48,5 +50,14 @@
 
 ## 6. Expand
 
-- **Who else in the sphere has this pain?**
-- **The one adjacent pain I'll take next:**
+- **Direction (choose one):** next pain / business exploration
+
+If next pain:
+
+- **The one nearby pain I'll take next:**
+
+If business exploration (only once the fix has passed):
+
+- **Who else could benefit from this fix?**
+- **The one question to test next:** new users / demand / pricing
+- **What people must do for it to pass (e.g. sign up, pre-order, pay):**
