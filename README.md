@@ -28,6 +28,22 @@ Every cycle uses the same pair of measures:
 
 If errors are the main pain, swap them: reduce errors without adding effort. Choose which is primary in step 2, not after seeing the results.
 
+## Good for prototyping with AI and 3D printing
+
+Zero-Drag works best when a first version takes hours or days, not months. AI tools and 3D printers make that possible for both software and physical fixes.
+
+These are illustrations of what a cycle could look like, not completed results:
+
+| Built with | Drag | Cheapest test | What to measure |
+|---|---|---|---|
+| **AI** | Retyping details from emails into a spreadsheet | A small AI-written script that fills in the rows for a person to check | Minutes per batch, wrong entries |
+| **AI** | Answering the same questions again and again | A simple assistant that drafts replies from an existing FAQ | Minutes per reply, replies needing correction |
+| **3D printing** | Lining up parts by hand before drilling or gluing | A printed jig that holds them in place | Minutes per part, misaligned parts |
+| **3D printing** | Hunting for tools, or putting them back in the wrong place | A printed holder with a labelled slot for each tool | Time to find a tool, misplaced tools |
+| **Both** | Checking a reading by hand several times a day | A sensor in a printed case, with AI-written code that logs it | Manual checks per day, missed readings |
+
+Two cautions: check AI output before relying on it, and don't use a printed prototype where a break could hurt someone.
+
 ## Quick start
 
 1. Pick one workflow that annoys you or someone you can talk to.
