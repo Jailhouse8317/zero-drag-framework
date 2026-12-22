@@ -1,10 +1,10 @@
-# Cycle: [name]
+# 💨 Cycle: [name]
 
 - **Owner:**
 - **Started:**
 - **Status:** running / persevere / pivot / stopped
 
-## 1. Research
+## 🔍 1. Research
 
 - **Workflow and pain:**
 - **Who I asked or observed:**
@@ -12,7 +12,7 @@
 - **What I heard:**
 - **Is the human here for tedium or judgment?**
 
-## 2. Define (complete before building)
+## 🎯 2. Define (complete before building)
 
 | Measure | Primary or guardrail? | Baseline | Pass threshold |
 |---|---|---|---|
@@ -27,7 +27,7 @@ For a demand or pricing cycle, replace the rows above with what people do, such 
 - **Requirements likely to change:**
 - **Data and access the fix will need (use made-up data for tests if possible):**
 
-## 3. Build
+## 🔨 3. Build
 
 - **Shape A:**
 - **Shape B:**
@@ -35,7 +35,7 @@ For a demand or pricing cycle, replace the rows above with what people do, such 
 - **Chosen, and why it is the cheapest real test:**
 - **Two or three people affected by the output:**
 
-## 4. Check
+## 📏 4. Check
 
 | Measure | Baseline | Result | Pass? |
 |---|---|---|---|
@@ -45,9 +45,9 @@ For a demand or pricing cycle, replace the rows above with what people do, such 
 - **Number of runs measured:**
 - **Anything else that might explain the change:**
 
-## 5. Decide
+## 🚦 5. Decide
 
-Upkeep check (complete before persevering):
+🔧 **Upkeep check** (complete before persevering):
 
 - **Owner, and who could take over:**
 - **How it handles likely changes:**
@@ -63,7 +63,7 @@ Decision:
 - **Why:**
 - **Next review date, if persevering:**
 
-## 6. Expand
+## 🌱 6. Expand
 
 - **Direction (choose one):** next pain / business exploration
 

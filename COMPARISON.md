@@ -1,4 +1,4 @@
-# How Zero-Drag compares
+# 🧭 How Zero-Drag compares
 
 Zero-Drag is a combination of existing ideas with a fixed drag metric for testing fixes, not a replacement for them.
 
@@ -10,7 +10,7 @@ Zero-Drag is a combination of existing ideas with a fixed drag metric for testin
 | **Double Diamond** (Design Council) | Defining the problem before settling on a solution. | Double Diamond widens and narrows twice, once for the problem and once for the solution. Zero-Drag keeps both short and learns from the build. |
 | **Agile** | Short, repeated cycles. | Zero-Drag tests whether something should exist. Agile is commonly used to deliver and refine it afterwards. |
 
-## Which should I use?
+## 🤔 Which should I use?
 
 - **Unsure whether a workflow fix is worth making:** Zero-Drag.
 - **Testing a whole business model, including pricing and growth:** Lean Startup.
