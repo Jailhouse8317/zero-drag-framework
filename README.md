@@ -1,10 +1,10 @@
 # 💨 Zero-Drag
 
+<a href="https://jailhouse8317.github.io/zero-drag-framework/"><img src="docs/images/website-button.svg" alt="Open the Zero-Drag website" width="880"></a>
+
 **A fast, prototype-first framework for proving new ideas.** Find the root cause, build the cheapest thing that could prove you wrong, measure it, then show people the result.
 
 > A vision worth sharing, a prototype worth using.
-
-🌐 **[See the one-page overview](https://jailhouse8317.github.io/zero-drag-framework/)**
 
 Zero-Drag is for innovation projects where nobody knows the solution yet. You have a vision to share, and a working prototype gives people a reason to believe in it. The two go hand in hand: your presentation explains the idea, and the prototype backs it up. Zero-Drag takes you from an idea to a small-scale prototype tested in the lab ([TRL 4](#-how-far-it-goes-trl-1-to-4)).
 
