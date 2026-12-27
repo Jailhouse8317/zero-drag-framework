@@ -23,6 +23,22 @@ Zero-Drag is for innovation projects where nobody knows the solution yet. You ha
 | 🚦 **5. Decide** | Persevere, pivot or stop, and write down why. Before people rely on it, run the [upkeep check](docs/after-the-prototype.md#-the-upkeep-check). |
 | 🌱 **6. Expand** | Choose **one** direction: the next TRL, a [related problem, or business exploration](docs/after-the-prototype.md#-three-ways-to-expand). Return to step 1. |
 
+## 🗂️ Which document for which stage
+
+Zero-Drag uses two documents. The **cycle notes** ask "is this idea worth it?" The **PRD** says "what are we building, and who is doing what?" The one in **bold** is the main one for that stage.
+
+| Stage | 💨 Cycle notes ([template](templates/cycle.md)) | 📋 PRD ([template](templates/prd.md)) |
+|---|---|---|
+| 🔍 **1. Research** | **Problem, root cause and evidence** | Not needed yet |
+| 🎯 **2. Define** | **Baseline, hypothesis and pass threshold** | Start it: goal and scope |
+| 🔨 **3. Build** | Solution shapes, and which one you chose | **Parts, owners and progress** |
+| 📏 **4. Check** | **Results against the threshold** | Mark each part done once it is checked |
+| 🚦 **5. Decide** | **Persevere, pivot or stop, and why** | Update it if the plan changes |
+| 🌱 **6. Expand** | **Where to go next, then new notes for the next cycle** | Keep the same PRD and update it |
+
+- **Working solo on a quick test?** The cycle notes may be all you need.
+- **Working in a team?** Use both. Write new cycle notes for each cycle, and keep one PRD throughout.
+
 ## 🚀 Quick start
 
 1. Pick one problem and find its likely root cause.

@@ -91,6 +91,11 @@ footer a:not(.btn){color:#fff}
 .steps li+li .step{border-top:1px solid var(--line)}
 .steps h3+p{margin-top:5px}
 .eg{color:var(--soft);border-left:4px solid var(--wing);padding-left:18px}
+.docs{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px 32px;margin:4px 0 0}
+.docs div{display:flex;gap:12px;align-items:baseline}
+.docs dt{flex:none;border:2px solid var(--navy);background:#fff;padding:2px 9px;font-weight:700;font-size:.95rem;line-height:1.35}
+.docs dt.prd{background:var(--navy);color:#fff}
+.docs dd{margin:0;font-weight:600;line-height:1.4}
 .back{margin-top:34px;border-top:1px solid var(--line);padding-top:22px;font-weight:650;max-width:none}
 
 .radar{display:grid;grid-template-columns:5fr 6fr;gap:36px 64px;align-items:center}
@@ -210,7 +215,8 @@ footer small{font-size:.94rem;color:#d5e6f2}
  #verdict{min-height:0}
  .found{display:none}
  .radar{gap:24px}
- .step{grid-template-columns:1fr}
+ .step,.docs{grid-template-columns:minmax(0,1fr)}
+ .docs div{flex-direction:column;gap:4px}
  .num{width:42px;height:42px;font-size:1.15rem}
  .steps-wrap>.windy{position:static;margin-top:20px}
  .pipe .gusts{stroke-width:2.6}
@@ -276,6 +282,7 @@ footer small{font-size:.94rem;color:#d5e6f2}
 <section class="sec loop"><div class="wrap steps-wrap">
  <h2>One cycle, six steps</h2>
  <p class="intro">Air speeds up when its path narrows, and so does a cycle. Start wide, squeeze down to one cheap test, then open up again.</p>
+ <p><strong>Two documents go with it.</strong> The <a href="template.html">cycle notes</a> ask “is this idea worth it?” The <a href="#prd">PRD</a> says “what are we building, and who is doing what?” Each step below shows what goes in which.</p>
  <p>The orange lines follow one example: someone retypes details from emails into a spreadsheet. It is an illustration, not a completed result.</p>
  <button class="btn alt small windy" type="button" hidden>Pause the wind</button>
  <div class="channel" id="channel">
@@ -286,18 +293,18 @@ footer small{font-size:.94rem;color:#d5e6f2}
  <g class="wall"><path d="M12.0 0.0L12.0 12.5L12.0 25.0L12.0 37.5L12.0 50.0L12.0 62.5L12.0 75.0L12.0 87.5L12.0 100.0L12.0 112.5L12.0 125.0L12.3 137.5L14.0 150.0L17.0 162.5L21.2 175.0L26.4 187.5L32.4 200.0L39.0 212.5L46.1 225.0L53.5 237.5L61.0 250.0L68.4 262.5L75.6 275.0L82.3 287.5L88.5 300.0L93.8 312.5L98.3 325.0L101.5 337.5L103.5 350.0L104.0 362.5L104.0 375.0L104.0 387.5L104.0 400.0L104.0 412.5L104.0 425.0L104.0 437.5L104.0 450.0L104.0 462.5L104.0 475.0L104.0 487.5L104.0 500.0L104.0 512.5L104.0 525.0L104.0 537.5L104.0 550.0L104.0 562.5L104.0 575.0L104.0 587.5L104.0 600.0L104.0 612.5L104.0 625.0L104.0 637.5L104.0 650.0L104.0 662.5L102.8 675.0L100.0 687.5L96.0 700.0L90.8 712.5L84.7 725.0L77.8 737.5L70.4 750.0L62.7 762.5L54.9 775.0L47.1 787.5L39.6 800.0L32.7 812.5L26.4 825.0L21.0 837.5L16.7 850.0L13.7 862.5L12.1 875.0L12.0 887.5L12.0 900.0L12.0 912.5L12.0 925.0L12.0 937.5L12.0 950.0L12.0 962.5L12.0 975.0L12.0 987.5L12.0 1000.0"></path><path d="M288.0 0.0L288.0 12.5L288.0 25.0L288.0 37.5L288.0 50.0L288.0 62.5L288.0 75.0L288.0 87.5L288.0 100.0L288.0 112.5L288.0 125.0L287.7 137.5L286.0 150.0L283.0 162.5L278.8 175.0L273.6 187.5L267.6 200.0L261.0 212.5L253.9 225.0L246.5 237.5L239.0 250.0L231.6 262.5L224.4 275.0L217.7 287.5L211.5 300.0L206.2 312.5L201.7 325.0L198.5 337.5L196.5 350.0L196.0 362.5L196.0 375.0L196.0 387.5L196.0 400.0L196.0 412.5L196.0 425.0L196.0 437.5L196.0 450.0L196.0 462.5L196.0 475.0L196.0 487.5L196.0 500.0L196.0 512.5L196.0 525.0L196.0 537.5L196.0 550.0L196.0 562.5L196.0 575.0L196.0 587.5L196.0 600.0L196.0 612.5L196.0 625.0L196.0 637.5L196.0 650.0L196.0 662.5L197.2 675.0L200.0 687.5L204.0 700.0L209.2 712.5L215.3 725.0L222.2 737.5L229.6 750.0L237.3 762.5L245.1 775.0L252.9 787.5L260.4 800.0L267.3 812.5L273.6 825.0L279.0 837.5L283.3 850.0L286.3 862.5L287.9 875.0L288.0 887.5L288.0 900.0L288.0 912.5L288.0 925.0L288.0 937.5L288.0 950.0L288.0 962.5L288.0 975.0L288.0 987.5L288.0 1000.0"></path></g>
  </svg>
  <ol class="steps">
-  <li><span class="num" aria-hidden="true">1</span><div class="step"><div><h3>Research</h3><p>Watch the problem happen. Keep asking why until you reach a likely root cause.</p></div><p class="eg">The details arrive as free text, so a person has to read and copy every one.</p></div></li>
-  <li><span class="num" aria-hidden="true">2</span><div class="step"><div><h3>Define</h3><p>Write the hypothesis and the pass/fail threshold before you build. Record how things work today, and start the PRD.</p></div><p class="eg">Time a few batches and count the wrong entries. Agree how much the time must fall, with no extra errors.</p></div></li>
-  <li><span class="num fast" aria-hidden="true">3</span><div class="step"><div><h3>Build</h3><p>Sketch up to three solutions. Pick the cheapest one that can test the hypothesis, finish its PRD, then build from it.</p></div><p class="eg">A small AI-written script fills in the rows, and a person checks them.</p></div></li>
-  <li><span class="num fast" aria-hidden="true">4</span><div class="step"><div><h3>Check</h3><p>Compare the result with the threshold. Did it fix the cause, or only the symptom?</p></div><p class="eg">Run the same kind of batches. Compare minutes per batch and wrong entries.</p></div></li>
-  <li><span class="num" aria-hidden="true">5</span><div class="step"><div><h3>Decide</h3><p>Persevere, pivot or stop, and write down why. Count the effort of keeping the fix working.</p></div><p class="eg">If fixing the script’s mistakes takes as long as retyping did, pivot or stop.</p></div></li>
-  <li><span class="num" aria-hidden="true">6</span><div class="step"><div><h3>Expand</h3><p>Choose one direction: prove the next part, take on a related problem, or explore the business side.</p></div><p class="eg">Test whether another team with the same problem would use it.</p></div></li>
+  <li><span class="num" aria-hidden="true">1</span><div class="step"><div><h3>Research</h3><p>Watch the problem happen. Keep asking why until you reach a likely root cause.</p></div><p class="eg">The details arrive as free text, so a person has to read and copy every one.</p><dl class="docs"><div><dt>Cycle notes</dt><dd>Problem, root cause and evidence</dd></div></dl></div></li>
+  <li><span class="num" aria-hidden="true">2</span><div class="step"><div><h3>Define</h3><p>Write the hypothesis and the pass/fail threshold before you build. Record how things work today, and start the PRD.</p></div><p class="eg">Time a few batches and count the wrong entries. Agree how much the time must fall, with no extra errors.</p><dl class="docs"><div><dt>Cycle notes</dt><dd>Baseline, hypothesis and pass mark</dd></div><div><dt class="prd">PRD</dt><dd>Start it: goal and scope</dd></div></dl></div></li>
+  <li><span class="num fast" aria-hidden="true">3</span><div class="step"><div><h3>Build</h3><p>Sketch up to three solutions. Pick the cheapest one that can test the hypothesis, finish its PRD, then build from it.</p></div><p class="eg">A small AI-written script fills in the rows, and a person checks them.</p><dl class="docs"><div><dt>Cycle notes</dt><dd>Solutions sketched, and the one chosen</dd></div><div><dt class="prd">PRD</dt><dd>Parts, owners and progress</dd></div></dl></div></li>
+  <li><span class="num fast" aria-hidden="true">4</span><div class="step"><div><h3>Check</h3><p>Compare the result with the threshold. Did it fix the cause, or only the symptom?</p></div><p class="eg">Run the same kind of batches. Compare minutes per batch and wrong entries.</p><dl class="docs"><div><dt>Cycle notes</dt><dd>Results against the pass mark</dd></div><div><dt class="prd">PRD</dt><dd>Mark each checked part done</dd></div></dl></div></li>
+  <li><span class="num" aria-hidden="true">5</span><div class="step"><div><h3>Decide</h3><p>Persevere, pivot or stop, and write down why. Count the effort of keeping the fix working.</p></div><p class="eg">If fixing the script’s mistakes takes as long as retyping did, pivot or stop.</p><dl class="docs"><div><dt>Cycle notes</dt><dd>The decision, and why</dd></div><div><dt class="prd">PRD</dt><dd>Update it if the plan changes</dd></div></dl></div></li>
+  <li><span class="num" aria-hidden="true">6</span><div class="step"><div><h3>Expand</h3><p>Choose one direction: prove the next part, take on a related problem, or explore the business side.</p></div><p class="eg">Test whether another team with the same problem would use it.</p><dl class="docs"><div><dt>Cycle notes</dt><dd>Where to go next, then start new notes</dd></div><div><dt class="prd">PRD</dt><dd>Keep the same one and update it</dd></div></dl></div></li>
  </ol>
  </div>
  <p class="back">Then go back to step 1. Stopping counts too: a cycle that disproves its hypothesis has worked.</p>
 </div></section>
 
-<section class="sec"><div class="wrap spec">
+<section class="sec" id="prd"><div class="wrap spec">
  <div>
   <h2>File a flight plan before you build</h2>
   <p class="intro">AI builds quickly, but it fills any gap in your instructions with a guess. So write a short PRD (product requirements document) first, and have people and AI build from the same page. In a team, it keeps everyone on the same plan.</p>
@@ -325,7 +332,7 @@ footer small{font-size:.94rem;color:#d5e6f2}
     <li><b>Part 3: Flag odd orders</b><i>Office admin</i><span>Done when a person sees every odd one</span><em class="stuck">Blocked: needs part 2 first</em></li>
    </ul>
   </div>
-  <figcaption>An illustration, using the same email example. A quick solo test may only need the cycle template.</figcaption>
+  <figcaption>An illustration, using the same email example. A quick solo test may only need the cycle notes. A team uses both: new notes for each cycle, and one PRD throughout.</figcaption>
  </figure>
 </div></section>
 
