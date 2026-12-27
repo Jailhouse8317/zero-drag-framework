@@ -64,7 +64,7 @@ You need somewhere to write the spec. In Zero-Drag that is a **PRD** (product re
 | Keep people and AI on the same plan | Owners and the [progress tracker](#-progress-tracker) |
 | Change the spec before the build | Changes |
 
-Some tools split the spec into several files. Zero-Drag keeps it in one short document, often one page, that changes as you learn. Copy [`templates/prd.md`](../templates/prd.md) to start one.
+Some tools split the spec into several files. Zero-Drag keeps it in one short document, often one page, that changes as you learn. Copy [`templates/prd.md`](../templates/prd.md) to start one, or [fill it in online](https://jailhouse8317.github.io/zero-drag-framework/prd.html).
 
 ## 🧩 Two documents, two jobs
 

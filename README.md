@@ -46,7 +46,7 @@ Zero-Drag uses two documents. The **cycle notes** ask "is this idea worth it?" T
 1. Pick one problem and find its likely root cause.
 2. Copy [`templates/cycle.md`](templates/cycle.md), or [fill it in online](https://jailhouse8317.github.io/zero-drag-framework/template.html).
 3. Fill in Research and Define **before you build anything**.
-4. In a team, or if the build has several parts or AI is doing much of it, copy [`templates/prd.md`](templates/prd.md) too.
+4. In a team, or if the build has several parts or AI is doing much of it, copy [`templates/prd.md`](templates/prd.md) too, or [fill it in online](https://jailhouse8317.github.io/zero-drag-framework/prd.html).
 5. Build, check, decide, and show people what happened.
 
 ## 💡 Why I made this

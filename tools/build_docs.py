@@ -138,7 +138,7 @@ def menu(page):
             f'<li><a href="{href(p)}"{" aria-current=page" if p == page else ""}>{PAGES[p][0]}</a></li>' for p in group)
         out.append(f"<p>{name}</p><ul>{items}</ul>")
     out.append('<p>Templates</p><ul><li><a href="../template.html">Cycle notes (fill in online)</a></li>'
-               f'<li><a href="{REPO}/blob/main/templates/prd.md">PRD (on GitHub)</a></li></ul>')
+               '<li><a href="../prd.html">PRD (fill in online)</a></li></ul>')
     return "".join(out)
 
 

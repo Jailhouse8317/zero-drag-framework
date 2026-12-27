@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRD template: Zero-Drag</title>
+<meta name="description" content="Fill in a PRD in your browser, then download, copy or print it.">
+<meta property="og:title" content="Zero-Drag PRD template">
+<meta property="og:description" content="Fill in a PRD in your browser, then download, copy or print it.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jailhouse8317.github.io/zero-drag-framework/prd.html">
+<meta name="theme-color" content="#bfe7f6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23bfe7f6'/%3E%3Cpath d='M3 18C3 8 14 7 30 21H8C5 21 3 20 3 18Z' fill='%23f57f22'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="nav.css?v=3828dd0d">
+<link rel="stylesheet" href="template.css?v=c6a9530d">
+</head>
+<body>
+<div class="bar" role="navigation" aria-label="Main"><div>
+ <a class="home" href="./">Zero-Drag</a>
+ <a href="./how-it-works.html">How it works</a>
+ <a href="./why-a-prd.html">Why a PRD</a>
+ <a href="guide/">Docs</a>
+ <a href="./template.html" aria-current="page">Templates</a>
+ <a href="https://github.com/Jailhouse8317/zero-drag-framework">GitHub</a>
+</div></div>
+<header><div class="wrap">
+ <h1>Templates</h1>
+ <p class="lead">Zero-Drag uses two. A quick solo test may only need the cycle notes. A team uses both.</p>
+ <div class="kinds"><a href="template.html"><strong>Cycle notes</strong><span>Is this idea worth it? Write new ones for each cycle.</span></a><a href="prd.html" aria-current="page"><strong>PRD</strong><span>What are we building, and who is doing what? Keep one throughout.</span></a></div>
+ <p class="start">Start with the goal and scope. List the parts before you build, then keep their status up to date.</p>
+ <div class="acts top"><button class="btn go-orange" type="button" id="demo" hidden>Show a filled-in demo</button></div>
+ <p class="safe" id="safe">Your answers stay in this browser. Nothing is sent anywhere.</p>
+</div></header>
+<div class="demobar" id="demobar" hidden><div class="wrap"><p role="status" id="demosay"></p><button class="btn" type="button" id="undemo">Close the demo</button></div></div>
+<main class="wrap sheet">
+ <nav aria-label="Steps">
+  <svg class="run" viewBox="0 0 230 52" aria-hidden="true"><path d="M0 47H230" stroke="#f57f22" stroke-width="4" stroke-dasharray="16 11"></path><g id="jet"><g transform="translate(34 28) scale(.36)"><path d="M98 7C82 0 64 -5 48 -7L10 -11H-30L-60 -42H-77L-70 -9L-84 -6V9L-60 14H62C78 13 90 11 98 7Z" fill="#0e2a52"></path>
+     <path d="M52 -6C42 -20 20 -22 8 -10Z" fill="#7fc0de" stroke="#0e2a52" stroke-width="2.5"></path><path d="M16 4L-34 11H-58L-22 1Z" fill="#7fc0de"></path></g></g></svg>
+  <ol><li><a href="#s-goal" data-step="s-goal"><b>1</b><span>Goal</span></a></li><li><a href="#s-scope" data-step="s-scope"><b>2</b><span>Scope</span></a></li><li><a href="#s-parts" data-step="s-parts"><b>3</b><span>Parts</span></a></li><li><a href="#s-questions" data-step="s-questions"><b>4</b><span>Questions</span></a></li><li><a href="#s-changes" data-step="s-changes"><b>5</b><span>Changes</span></a></li></ol>
+  <p id="saved" role="status"></p>
+ </nav>
+ <form id="prd" autocomplete="off">
+<section id="s-about" class="extra"><h2>About this PRD</h2>
+<div class="field"><label for="name">Name of what you are building</label><input id="name" name="name" type="text"></div>
+<div class="field short"><label for="owner">PRD owner</label><small id="owner-h">The person who keeps it tidy. Use a role instead of a name if you plan to share this.</small><input id="owner" name="owner" type="text" aria-describedby="owner-h"></div>
+<div class="field short"><label for="last-updated">Last updated</label><input id="last-updated" name="last-updated" type="date"></div>
+<div class="field short"><label for="cycle-link">Cycle notes (link)</label><input id="cycle-link" name="cycle-link" type="text"></div>
+</section>
+<section id="s-goal" class="step"><h2><b class="n" aria-hidden="true">1</b>Goal</h2>
+<p class="help">Start this in Define.</p>
+<div class="field"><label for="problem">Problem, and who has it</label><small id="problem-h">Example: Someone retypes details from emails into a spreadsheet.</small><textarea id="problem" name="problem" rows="2" aria-describedby="problem-h"></textarea></div>
+<div class="field"><label for="cause">Likely root cause</label><textarea id="cause" name="cause" rows="2"></textarea></div>
+<div class="field"><label for="prove">What this prototype must prove</label><textarea id="prove" name="prove" rows="2"></textarea></div>
+<div class="field"><label for="threshold">Pass threshold (same as the cycle notes)</label><textarea id="threshold" name="threshold" rows="2"></textarea></div>
+</section>
+<section id="s-scope" class="step"><h2><b class="n" aria-hidden="true">2</b>Scope</h2>
+<div class="field"><label for="in-scope">In scope</label><textarea id="in-scope" name="in-scope" rows="2"></textarea></div>
+<div class="field"><label for="out-scope">Out of scope for this cycle</label><small id="out-scope-h">Saying what you won’t build stops people, and AI, from adding it.</small><textarea id="out-scope" name="out-scope" rows="2" aria-describedby="out-scope-h"></textarea></div>
+<div class="field"><label for="limits">Limits (time, cost, tools, materials, data, security)</label><small id="limits-h">Leave out passwords, keys and real personal data.</small><textarea id="limits" name="limits" rows="2" aria-describedby="limits-h"></textarea></div>
+</section>
+<section id="s-parts" class="step"><h2><b class="n fast" aria-hidden="true">3</b>Parts and progress</h2>
+<p class="help">List every part and its owner before you build. After that, each owner keeps their own part up to date. A part is done only when someone has checked it against its “done when” line.</p>
+<div class="tally" id="tally"><p><strong>Progress</strong><span id="tallysay"></span></p><div aria-hidden="true"><i id="tallybar"></i></div></div>
+<div class="rows" id="parts"><fieldset class="row part"><legend>Part 1</legend><label class="half">Name of this part<input type="text"></label><label class="half">Owner (name or role)<input type="text"></label><label>Status<select data-quiet><option value="⚪ Not started">Not started</option><option value="🔵 Building">Building</option><option value="🟡 Checking">Checking</option><option value="🔴 Blocked">Blocked</option><option value="🟢 Done">Done</option></select></label><label class="wide4">Next step, or what is blocking it<input type="text"></label><label class="half">Due<input type="date"></label><label class="half">Updated<input type="date"></label><label class="full">What it does, and why<textarea rows="2"></textarea></label><label class="half">What goes in, and what comes out<textarea rows="2"></textarea></label><label class="half">Depends on (other parts)<textarea rows="2"></textarea></label><label class="half">Must<textarea rows="2"></textarea></label><label class="half">Must not<textarea rows="2"></textarea></label><label class="full">Done when (something you can check)<textarea rows="2"></textarea></label><button type="button" class="drop" hidden>Remove this part</button></fieldset></div><button type="button" class="more" data-for="parts">Add another part</button>
+</section>
+<section id="s-questions" class="step"><h2><b class="n" aria-hidden="true">4</b>Open questions</h2>
+<p class="help">Write down what you don’t know yet, instead of guessing.</p>
+<div class="rows" id="rows-questions"><div class="row"><label>Question<input type="text"></label><label>Who will answer it<input type="text"></label><label>Answer<input type="text"></label><button type="button" class="drop" hidden>Remove</button></div></div><button type="button" class="more" data-for="rows-questions">Add another row</button>
+</section>
+<section id="s-changes" class="step"><h2><b class="n" aria-hidden="true">5</b>Changes</h2>
+<p class="help">When something changes, change it here first, then in the build.</p>
+<div class="rows" id="rows-changes"><div class="row"><label>Date<input type="date"></label><label>What changed, and why<input type="text"></label><label>Parts affected<input type="text"></label><label>Agreed by<input type="text"></label><button type="button" class="drop" hidden>Remove</button></div></div><button type="button" class="more" data-for="rows-changes">Add another row</button>
+</section>
+
+ </form>
+</main>
+<footer><div class="wrap">
+ <h2>Take it with you</h2>
+ <p>The download is a plain text file (.md) that opens in any text editor and displays neatly on GitHub.</p>
+ <div class="acts"><button class="btn go-orange" type="button" id="save">Download the file</button><button class="btn alt" type="button" id="copy">Copy as text</button><button class="btn alt" type="button" id="print">Print or save as PDF</button><button class="btn alt" type="button" id="clear">Start a new PRD</button></div>
+ <p id="did" role="status"></p>
+ <p><strong>Working in a team?</strong> This page saves only in your own browser. Download the file and keep it in your shared folder or repo, then update it there so everyone, and everyone’s AI, sees the same one.</p>
+ <p>New to PRDs? <a href="guide/spec-driven-workflow.html">Read the guide</a>, or <a href="https://github.com/Jailhouse8317/zero-drag-framework/blob/main/templates/prd.md">see the blank file on GitHub</a>.</p>
+</div></footer>
+<script type="application/json" id="shape">{"key": "zero-drag-prd", "file": "prd", "clear": "Clear everything and start a new PRD? Download this one first if you want to keep it.", "text": "# 📋 PRD: {{=name}}\n\nKeep this short and up to date. When something changes, change it here first, then in the build. See the [spec-driven workflow](https://github.com/Jailhouse8317/zero-drag-framework/blob/main/docs/spec-driven-workflow.md).\n\n- **PRD owner:**{{owner}}\n- **Last updated:**{{last-updated}}\n- **Cycle notes (link):**{{cycle-link}}\n\n## 🎯 1. Goal (start in Define)\n\n- **Problem, and who has it:**{{problem}}\n- **Likely root cause:**{{cause}}\n- **What this prototype must prove:**{{prove}}\n- **Pass threshold (same as the cycle notes):**{{threshold}}\n\n## ✂️ 2. Scope\n\n- **In scope:**{{in-scope}}\n- **Out of scope for this cycle:**{{out-scope}}\n- **Limits (time, cost, tools, materials, data, security):**{{limits}}\n\n## 📊 3. Progress tracker\n\nList every part and its owner before building. After that, each owner keeps their own row up to date.\n\n**Parts done:** {{parts:count}}\n\n| # | Part | Owner | Status | Next step, or what is blocking it | Due | Updated |\n|---|---|---|---|---|---|---|\n{{parts:table}}\n\nStatus: ⚪ Not started, 🔵 Building, 🟡 Checking, 🔴 Blocked, 🟢 Done. A part is done only when someone has checked it against its \"done when\" line.\n\n## 🧩 4. Parts (finish before building)\n\n{{parts:blocks}}\n\n## ❓ 5. Open questions\n\n| Question | Who will answer it | Answer |\n|---|---|---|\n{{rows:rows-questions}}\n\n## 📝 6. Changes\n\n| Date | What changed, and why | Parts affected | Agreed by |\n|---|---|---|---|\n{{rows:rows-changes}}\n", "defaults": {"name": "[name]"}, "part": ["What it does, and why:", "What goes in, and what comes out:", "Depends on (other parts):", "Must:", "Must not:", "Done when (something you can check):"], "rows": {"parts": 12, "rows-questions": 3, "rows-changes": 4}}</script>
+<script type="application/json" id="example">{"v": {"name": "Emails into a spreadsheet (made-up data)", "owner": "Builder A", "last-updated": "@-1", "cycle-link": "“Emails into a spreadsheet” cycle notes, in the shared folder", "problem": "The office admin retypes order details from emails into a spreadsheet, twice every working day.", "cause": "The details arrive as free text, so a person has to read and copy every one.", "prove": "A script can fill in the rows well enough that a person only has to check them.", "threshold": "18 of 20 emails right, 10 minutes or less per batch, and no more than 3 wrong entries.", "in-scope": "Reading new order emails, filling in one row for each, and flagging odd ones.", "out-scope": "Replying to customers. Changing the spreadsheet’s layout.", "limits": "Two weeks. Read-only access to one mailbox folder. Made-up emails for the first tests."}, "rows": {"parts": [["Read the emails", "Builder A", "🟢 Done", "None", "@-4", "@-4", "Finds the five order details in each email, so nobody has to look for them.", "In: one email. Out: the five details, or a note of what is missing.", "None", "Read only the orders folder.", "Change, move or delete any email.", "All five details are found in 18 of 20 test emails."], ["Fill in the rows", "Builder B", "🔵 Building", "Add the date column", "@2", "@-1", "Puts the details into the spreadsheet, so nobody has to type them.", "In: the five details. Out: one new row.", "Part 1", "Add one row for each email.", "Overwrite a row that is already there.", "20 test emails make 20 correct rows, with no repeats."], ["Flag odd orders", "Office admin", "🔴 Blocked", "Needs part 2 finished first", "@5", "@-1", "Marks anything unusual, so a person still decides.", "In: a new row. Out: the same row, marked if something looks odd.", "Part 2", "Mark a row when a detail is missing.", "Guess a missing detail.", "A person sees every odd order in the test batch."]], "rows-questions": [["Do any orders arrive as attachments?", "Office admin", "Yes, about one a week. Flag them for now."], ["How long do we keep the test emails?", "Builder A", ""]], "rows-changes": [["@-6", "Attachments are flagged, not read. They are rare.", "1 and 3", "Whole team"]]}}</script>
+<script src="template.js?v=6398410b"></script>
+</body>
+</html>
