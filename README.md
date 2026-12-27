@@ -17,8 +17,8 @@ Zero-Drag is for innovation projects where nobody knows the solution yet. You ha
 | Step | What you do |
 |---|---|
 | 🔍 **1. Research** | Talk to people and watch the problem happen. Keep asking "why?" until you reach a likely root cause. Ask at least one question that could prove you wrong. |
-| 🎯 **2. Define** | Write the root cause, your hypothesis and the pass/fail threshold *before* building. Record how things work today (your baseline). Agree the phases and deadline. |
-| 🔨 **3. Build** | Sketch up to three solution shapes, including at least one that doesn't exist yet. Build the cheapest one that can test the hypothesis. |
+| 🎯 **2. Define** | Write the root cause, your hypothesis and the pass/fail threshold *before* building. Record how things work today (your baseline). Agree the phases and deadline, and start the [PRD](#-spec-driven-one-prd-for-people-and-ai). |
+| 🔨 **3. Build** | Sketch up to three solution shapes, including at least one that doesn't exist yet. Choose the cheapest one that can test the hypothesis, finish its PRD, then build from it. |
 | 📏 **4. Check** | Test it and compare the result with the threshold and baseline. Did it fix the cause or only the symptom? |
 | 🚦 **5. Decide** | Persevere, pivot or stop, and write down why. Before people rely on it, run the [upkeep check](docs/after-the-prototype.md#-the-upkeep-check). |
 | 🌱 **6. Expand** | Choose **one** direction: the next TRL, a [related problem, or business exploration](docs/after-the-prototype.md#-three-ways-to-expand). Return to step 1. |
@@ -28,7 +28,8 @@ Zero-Drag is for innovation projects where nobody knows the solution yet. You ha
 1. Pick one problem and find its likely root cause.
 2. Copy [`templates/cycle.md`](templates/cycle.md), or [fill it in online](https://jailhouse8317.github.io/zero-drag-framework/template.html).
 3. Fill in Research and Define **before you build anything**.
-4. Build, check, decide, and show people what happened.
+4. If the build has several parts or people, or AI is doing much of it, copy [`templates/prd.md`](templates/prd.md) too.
+5. Build, check, decide, and show people what happened.
 
 ## 💡 Why I made this
 
@@ -75,6 +76,20 @@ There is no fixed length. It depends on the project, so agree it before you buil
 
 If a phase runs well past its estimate, stop and decide whether to cut it down, continue or drop it.
 
+## 📋 Spec-driven: one PRD for people and AI
+
+AI builds quickly, but it fills any gap in your instructions with a guess. So write down what to build first, in a short **PRD** (product requirements document), and have people and AI build from the same page.
+
+1. **Start it in Define:** the problem, the goal, the pass threshold and what is out of scope.
+2. **Finish it before you build:** list the parts, who owns each one, and how you will know it is done.
+3. **Build one part at a time.** Give the AI the whole PRD, and ask it what is unclear before it builds.
+4. **Check each part** against the PRD, then test the whole prototype against the threshold.
+5. **When something changes, change the PRD first,** then the build.
+
+**In a team, keep one central PRD and label each part with its owner.** AI can then tell whose part is whose and still see the whole project.
+
+Keep it light: a quick solo test may only need your cycle notes. More detail: [spec-driven workflow](docs/spec-driven-workflow.md) and the [PRD template](templates/prd.md).
+
 ## 🤝 Stakeholders and the full lifecycle
 
 Speed shouldn't mean forgetting people or what happens next.
@@ -105,6 +120,7 @@ These are illustrations of what a cycle could look like, not completed results:
 ## 📌 Ground rules
 
 - **Fix the cause, not the symptom.** If the problem would come back, keep asking why.
+- **Spec before build.** Write down what you are building, and keep it true as things change.
 - **Tedium or judgment?** Remove tedium. Support human judgment, don't remove it.
 - **Cheap to build is not cheap to be wrong.** Testing on real people and shipping faults still cost something.
 - **Stopping is a result.** A cycle that disproves its hypothesis has worked.

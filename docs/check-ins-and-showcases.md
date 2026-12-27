@@ -18,7 +18,7 @@ For each running cycle, ask:
 
 1. 📍 **Progress:** which step is it on, and what changed since last time?
 2. 🧱 **Blockers:** what is in the way, and who can help?
-3. 🔄 **Changes:** have the requirements, users or risks changed?
+3. 🔄 **Changes:** have the requirements, users or risks changed? If so, update the [PRD](spec-driven-workflow.md) first.
 4. 🚦 **Next move:** continue, adjust, or stop early?
 
 Leave with one next action and one owner for each cycle.

@@ -109,6 +109,24 @@ footer a:not(.btn){color:#fff}
 .found strong{display:block;font-size:1.2rem;line-height:1.35}
 .ask{display:grid;justify-items:start;gap:12px;margin-top:16px;font-weight:650}
 .last{margin-top:34px;font-weight:650;max-width:none}
+.spec{display:grid;grid-template-columns:6fr 5fr;gap:44px 64px;align-items:center}
+.rules{list-style:none;margin:26px 0 0;padding:0}
+.rules li{padding:13px 0;border-top:1px solid var(--line)}
+.rules strong{display:block;font-size:1.12rem;line-height:1.35}
+.rules span{color:var(--soft)}
+.spec .go{padding:22px 0 0}
+.plan{margin:0;min-width:0}
+.sheet{border:3px solid var(--navy);background:var(--pale)}
+.sheet h3{background:var(--navy);color:#fff;padding:14px 20px}
+.sheet dl{margin:0;padding:10px 20px 14px}
+.sheet dl div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;padding:5px 0}
+.sheet dt{color:var(--soft)}
+.sheet dd{margin:0;font-weight:650}
+.sheet ul{list-style:none;margin:0;padding:0}
+.sheet li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 14px;align-items:center;padding:14px 20px;border-top:1px solid var(--line);background:#fff}
+.sheet li i{font-style:normal;font-weight:700;font-size:.95rem;line-height:1.3;background:var(--wing);color:#0a1f3d;padding:4px 10px}
+.sheet li span{grid-column:1/-1;color:var(--soft)}
+.plan figcaption{margin-top:14px;color:var(--soft)}
 .dark{background:var(--navy);color:#fff}
 .dials{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 44px;margin-top:40px}
 .dials svg{display:block;width:100%;max-width:330px;height:auto}
@@ -173,7 +191,7 @@ footer p{margin-top:16px}
 footer .go{padding-bottom:36px}
 footer small{font-size:.94rem;color:#d5e6f2}
 @media(max-width:760px){
- .radar,.preflight,.dials,.stay{grid-template-columns:1fr}
+ .radar,.preflight,.dials,.stay,.spec{grid-template-columns:minmax(0,1fr)}
  .dials svg{max-width:270px}
  .blips{font-size:24px}
  .wide{display:none}
@@ -259,14 +277,44 @@ footer small{font-size:.94rem;color:#d5e6f2}
  </svg>
  <ol class="steps">
   <li><span class="num" aria-hidden="true">1</span><div class="step"><div><h3>Research</h3><p>Watch the problem happen. Keep asking why until you reach a likely root cause.</p></div><p class="eg">The details arrive as free text, so a person has to read and copy every one.</p></div></li>
-  <li><span class="num" aria-hidden="true">2</span><div class="step"><div><h3>Define</h3><p>Write the hypothesis and the pass/fail threshold before you build. Record how things work today.</p></div><p class="eg">Time a few batches and count the wrong entries. Agree how much the time must fall, with no extra errors.</p></div></li>
-  <li><span class="num fast" aria-hidden="true">3</span><div class="step"><div><h3>Build</h3><p>Sketch up to three solutions. Build the cheapest one that can test the hypothesis.</p></div><p class="eg">A small AI-written script fills in the rows, and a person checks them.</p></div></li>
+  <li><span class="num" aria-hidden="true">2</span><div class="step"><div><h3>Define</h3><p>Write the hypothesis and the pass/fail threshold before you build. Record how things work today, and start the PRD.</p></div><p class="eg">Time a few batches and count the wrong entries. Agree how much the time must fall, with no extra errors.</p></div></li>
+  <li><span class="num fast" aria-hidden="true">3</span><div class="step"><div><h3>Build</h3><p>Sketch up to three solutions. Pick the cheapest one that can test the hypothesis, finish its PRD, then build from it.</p></div><p class="eg">A small AI-written script fills in the rows, and a person checks them.</p></div></li>
   <li><span class="num fast" aria-hidden="true">4</span><div class="step"><div><h3>Check</h3><p>Compare the result with the threshold. Did it fix the cause, or only the symptom?</p></div><p class="eg">Run the same kind of batches. Compare minutes per batch and wrong entries.</p></div></li>
   <li><span class="num" aria-hidden="true">5</span><div class="step"><div><h3>Decide</h3><p>Persevere, pivot or stop, and write down why. Count the effort of keeping the fix working.</p></div><p class="eg">If fixing the script’s mistakes takes as long as retyping did, pivot or stop.</p></div></li>
   <li><span class="num" aria-hidden="true">6</span><div class="step"><div><h3>Expand</h3><p>Choose one direction: prove the next part, take on a related problem, or explore the business side.</p></div><p class="eg">Test whether another team with the same problem would use it.</p></div></li>
  </ol>
  </div>
  <p class="back">Then go back to step 1. Stopping counts too: a cycle that disproves its hypothesis has worked.</p>
+</div></section>
+
+<section class="sec"><div class="wrap spec">
+ <div>
+  <h2>File a flight plan before you build</h2>
+  <p class="intro">AI builds quickly, but it fills any gap in your instructions with a guess. So write a short PRD (product requirements document) first, and have people and AI build from the same page.</p>
+  <ol class="rules">
+   <li><strong>Start it in Define, finish it before you build</strong><span>Goal, pass mark, scope, parts, and what “done” means for each.</span></li>
+   <li><strong>Keep one PRD, with an owner on every part</strong><span>AI can tell whose part is whose and still see the whole project.</span></li>
+   <li><strong>Build one part at a time</strong><span>Give the AI the whole PRD, and ask it what is unclear first.</span></li>
+   <li><strong>Change the PRD first, then the build</strong><span>Otherwise the next person, or the next chat, won’t know.</span></li>
+  </ol>
+  <div class="go"><a class="btn" href="https://github.com/Jailhouse8317/zero-drag-framework/blob/main/templates/prd.md">Get the PRD template</a><a class="btn alt" href="https://github.com/Jailhouse8317/zero-drag-framework/blob/main/docs/spec-driven-workflow.md">Read how it works</a></div>
+ </div>
+ <figure class="plan">
+  <div class="sheet">
+   <h3>PRD: emails into a spreadsheet</h3>
+   <dl>
+    <div><dt>Goal</dt><dd>Fill in the rows without retyping</dd></div>
+    <div><dt>Pass mark</dt><dd>18 of 20 emails right</dd></div>
+    <div><dt>Out of scope</dt><dd>Replying to customers</dd></div>
+   </dl>
+   <ul>
+    <li><b>Part 1: Read the emails</b><i>Builder A</i><span>Done when all five details are found</span></li>
+    <li><b>Part 2: Fill in the rows</b><i>Builder B</i><span>Done when each email makes one row</span></li>
+    <li><b>Part 3: Flag odd orders</b><i>Office admin</i><span>Done when a person sees every odd one</span></li>
+   </ul>
+  </div>
+  <figcaption>An illustration, using the same email example. A quick solo test may only need the cycle template.</figcaption>
+ </figure>
 </div></section>
 
 <section class="sec dark"><div class="wrap">
