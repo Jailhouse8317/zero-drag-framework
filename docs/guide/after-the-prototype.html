@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<!-- Made by tools/build_docs.py. Edit the .md files instead, then run it again. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>After the prototype: Zero-Drag docs</title>
+<meta name="description" content="Keep it working, and choose where to take it.">
+<meta name="theme-color" content="#bfe7f6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23bfe7f6'/%3E%3Cpath d='M3 18C3 8 14 7 30 21H8C5 21 3 20 3 18Z' fill='%23f57f22'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../nav.css">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<div class="bar" role="navigation" aria-label="Main"><div>
+ <a class="home" href="../">Zero-Drag</a>
+ <a href="../#how">How it works</a>
+ <a href="../#why-prd">Why a PRD</a>
+ <a href="./" aria-current="page">Docs</a>
+ <a href="../template.html">Template</a>
+ <a href="https://github.com/Jailhouse8317/zero-drag-framework">GitHub</a>
+</div></div>
+<div class="page">
+<aside><nav aria-label="Docs"><p>Start</p><ul><li><a href="./">Overview</a></li><li><a href="documents.html">Which document, when</a></li></ul><p>Plan and build</p><ul><li><a href="spec-driven-workflow.html">Working from a PRD</a></li><li><a href="planning-time.html">How long a cycle takes</a></li><li><a href="ai-and-3d-printing.html">AI and 3D printing</a></li></ul><p>Test</p><ul><li><a href="measure.html">What to measure</a></li><li><a href="trl.html">How far it goes (TRL)</a></li></ul><p>People and next steps</p><ul><li><a href="check-ins.html">Check-ins and showcases</a></li><li><a href="after-the-prototype.html" aria-current=page>After the prototype</a></li></ul><p>Reference</p><ul><li><a href="compare.html">Other frameworks</a></li></ul><p>Templates</p><ul><li><a href="../template.html">Cycle notes (fill in online)</a></li><li><a href="https://github.com/Jailhouse8317/zero-drag-framework/blob/main/templates/prd.md">PRD (on GitHub)</a></li></ul></nav></aside>
+<details class="pick"><summary>All docs pages</summary><nav aria-label="Docs pages"><p>Start</p><ul><li><a href="./">Overview</a></li><li><a href="documents.html">Which document, when</a></li></ul><p>Plan and build</p><ul><li><a href="spec-driven-workflow.html">Working from a PRD</a></li><li><a href="planning-time.html">How long a cycle takes</a></li><li><a href="ai-and-3d-printing.html">AI and 3D printing</a></li></ul><p>Test</p><ul><li><a href="measure.html">What to measure</a></li><li><a href="trl.html">How far it goes (TRL)</a></li></ul><p>People and next steps</p><ul><li><a href="check-ins.html">Check-ins and showcases</a></li><li><a href="after-the-prototype.html" aria-current=page>After the prototype</a></li></ul><p>Reference</p><ul><li><a href="compare.html">Other frameworks</a></li></ul><p>Templates</p><ul><li><a href="../template.html">Cycle notes (fill in online)</a></li><li><a href="https://github.com/Jailhouse8317/zero-drag-framework/blob/main/templates/prd.md">PRD (on GitHub)</a></li></ul></nav></details>
+<main id="top">
+<h1>After the prototype</h1>
+<p class="lead">Keep it working, and choose where to take it.</p>
+<div class="toc"><p>On this page</p><ul><li><a href="#-is-it-ready-to-use">Is it ready to use?</a></li><li><a href="#-the-upkeep-check">The upkeep check</a></li><li><a href="#-three-ways-to-expand">Three ways to expand</a></li></ul></div>
+<p>What to think about once a prototype has passed: whether it can be kept working, and where to take it next.</p>
+<h2 id="-is-it-ready-to-use">Is it ready to use?</h2>
+<ul>
+<li><strong>New technology:</strong> passing in the lab (TRL 4) proves the idea, not the product. It still needs testing in realistic conditions before people rely on it.</li>
+<li><strong>A simple tool made from proven parts,</strong> such as a small script or a printed holder, may be ready for everyday use once it passes the upkeep check.</li>
+</ul>
+<h2 id="-the-upkeep-check">The upkeep check</h2>
+<p>A fix that is hard to maintain creates new drag. Requirements change, software needs updates and parts wear out. So count upkeep in the result:</p>
+<blockquote>
+<p><strong>Net drag saved = drag removed - effort to keep the fix working</strong></p>
+</blockquote>
+<p>A prototype doesn't need to be built to last. Once it passes its test, and before people rely on it, answer these:</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>What good looks like</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Owner:</strong> who looks after it?</td>
+<td>A named person, and someone else who could take over</td>
+</tr>
+<tr>
+<td><strong>Change:</strong> what happens when requirements change?</td>
+<td>Likely changes are settings or small edits, not a rebuild</td>
+</tr>
+<tr>
+<td><strong>Security:</strong> what data and access does it have?</td>
+<td>Only what it needs, with no passwords or keys in the code</td>
+</tr>
+<tr>
+<td><strong>Updates:</strong> what does it depend on?</td>
+<td>Tools, services and parts are listed, with a date to review them</td>
+</tr>
+<tr>
+<td><strong>Failure:</strong> what happens when it breaks?</td>
+<td>Someone notices, and there is a manual way to carry on</td>
+</tr>
+</tbody>
+</table></div>
+<p>If the answers are weak, simplify or rebuild the fix before rolling it out. If upkeep costs more than the drag it removes, pivot or stop.</p>
+<blockquote>
+<p><strong>Don't leave security until this check if the test uses real data.</strong> Use made-up data where you can. Otherwise, protect the real data from the first test.</p>
+</blockquote>
+<p><strong>After rollout, check again</strong> on a set date, and whenever requirements, users or a key dependency change. If drag has crept back, start a new cycle.</p>
+<h2 id="-three-ways-to-expand">Three ways to expand</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Direction</th>
+<th>Ask</th>
+<th>Next cycle tests</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Next TRL</strong></td>
+<td>What must be proven next for this idea?</td>
+<td>The riskiest unproven part, or the parts working together</td>
+</tr>
+<tr>
+<td><strong>Next pain</strong></td>
+<td>What other drag is close to this one?</td>
+<td>A new fix, using the same drag metric</td>
+</tr>
+<tr>
+<td><strong>Business exploration</strong></td>
+<td>Who else could benefit from this fix, and would they pay?</td>
+<td>New users, demand or pricing</td>
+</tr>
+</tbody>
+</table></div>
+<p>Explore the business side once the fix has passed its check. Test one question at a time:</p>
+<ul>
+<li><strong>New users:</strong> does the fix reduce drag for a different group too?</li>
+<li><strong>Demand:</strong> will they sign up, switch or commit to a trial?</li>
+<li><strong>Pricing:</strong> which structure will they actually pay for, such as one-off, subscription, per use or per team? The time and errors saved give you a starting point for the price.</li>
+</ul>
+<p>At TRL 4, use these to learn whether people want it. Be clear that it is a prototype, and don't sell it as a finished product.</p>
+<div class="around"><a class="prev" href="check-ins.html"><span>Previous</span>Check-ins and showcases</a><a class="next" href="compare.html"><span>Next</span>Other frameworks</a></div>
+<p class="source">This page comes from <a href="https://github.com/Jailhouse8317/zero-drag-framework/blob/main/docs/after-the-prototype.md">docs/after-the-prototype.md</a> on GitHub.</p>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<!-- Made by tools/build_docs.py. Edit the .md files instead, then run it again. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How far it goes (TRL): Zero-Drag docs</title>
+<meta name="description" content="From an idea to a small prototype in the lab.">
+<meta name="theme-color" content="#bfe7f6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23bfe7f6'/%3E%3Cpath d='M3 18C3 8 14 7 30 21H8C5 21 3 20 3 18Z' fill='%23f57f22'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../nav.css">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<div class="bar" role="navigation" aria-label="Main"><div>
+ <a class="home" href="../">Zero-Drag</a>
+ <a href="../#how">How it works</a>
+ <a href="../#why-prd">Why a PRD</a>
+ <a href="./" aria-current="page">Docs</a>
+ <a href="../template.html">Template</a>
+ <a href="https://github.com/Jailhouse8317/zero-drag-framework">GitHub</a>
+</div></div>
+<div class="page">
+<aside><nav aria-label="Docs"><p>Start</p><ul><li><a href="./">Overview</a></li><li><a href="documents.html">Which document, when</a></li></ul><p>Plan and build</p><ul><li><a href="spec-driven-workflow.html">Working from a PRD</a></li><li><a href="planning-time.html">How long a cycle takes</a></li><li><a href="ai-and-3d-printing.html">AI and 3D printing</a></li></ul><p>Test</p><ul><li><a href="measure.html">What to measure</a></li><li><a href="trl.html" aria-current=page>How far it goes (TRL)</a></li></ul><p>People and next steps</p><ul><li><a href="check-ins.html">Check-ins and showcases</a></li><li><a href="after-the-prototype.html">After the prototype</a></li></ul><p>Reference</p><ul><li><a href="compare.html">Other frameworks</a></li></ul><p>Templates</p><ul><li><a href="../template.html">Cycle notes (fill in online)</a></li><li><a href="https://github.com/Jailhouse8317/zero-drag-framework/blob/main/templates/prd.md">PRD (on GitHub)</a></li></ul></nav></aside>
+<details class="pick"><summary>All docs pages</summary><nav aria-label="Docs pages"><p>Start</p><ul><li><a href="./">Overview</a></li><li><a href="documents.html">Which document, when</a></li></ul><p>Plan and build</p><ul><li><a href="spec-driven-workflow.html">Working from a PRD</a></li><li><a href="planning-time.html">How long a cycle takes</a></li><li><a href="ai-and-3d-printing.html">AI and 3D printing</a></li></ul><p>Test</p><ul><li><a href="measure.html">What to measure</a></li><li><a href="trl.html" aria-current=page>How far it goes (TRL)</a></li></ul><p>People and next steps</p><ul><li><a href="check-ins.html">Check-ins and showcases</a></li><li><a href="after-the-prototype.html">After the prototype</a></li></ul><p>Reference</p><ul><li><a href="compare.html">Other frameworks</a></li></ul><p>Templates</p><ul><li><a href="../template.html">Cycle notes (fill in online)</a></li><li><a href="https://github.com/Jailhouse8317/zero-drag-framework/blob/main/templates/prd.md">PRD (on GitHub)</a></li></ul></nav></details>
+<main id="top">
+<h1>How far it goes (TRL)</h1>
+<p class="lead">From an idea to a small prototype in the lab.</p>
+
+<span id="-how-far-it-goes-trl-1-to-4"></span>
+<div class="panel air">
+<svg viewBox="0 0 1120 490" role="img" aria-label="A flight path climbing from level 1 to level 4 with Zero-Drag, then a dashed path to level 9 after handover" class="climb wide" fill="none"><g><rect x="20" y="405" width="62" height="38" fill="#0e2a52"></rect><text x="51" y="432" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="800">1</text><path d="M94 424H1100" stroke="#2f80b9" stroke-width="1.4" opacity="0.7"></path><rect x="20" y="359" width="62" height="38" fill="#0e2a52"></rect><text x="51" y="386" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="800">2</text><path d="M94 378H1100" stroke="#2f80b9" stroke-width="1.4" opacity="0.7"></path><rect x="20" y="313" width="62" height="38" fill="#0e2a52"></rect><text x="51" y="340" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="800">3</text><path d="M94 332H1100" stroke="#2f80b9" stroke-width="1.4" opacity="0.7"></path><rect x="20" y="267" width="62" height="38" fill="#0e2a52"></rect><text x="51" y="294" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="800">4</text><path d="M94 286H1100" stroke="#2f80b9" stroke-width="1.4" opacity="0.7"></path><rect x="20" y="221" width="62" height="38" fill="#eaf6fb"></rect><text x="51" y="248" text-anchor="middle" fill="#43587a" font-size="22" font-weight="800">5</text><path d="M94 240H1100" stroke="#2f80b9" stroke-width="1.4" opacity="0.35"></path><rect x="20" y="175" width="62" height="38" fill="#eaf6fb"></rect><text x="51" y="202" text-anchor="middle" fill="#43587a" font-size="22" font-weight="800">6</text><path d="M94 194H1100" stroke="#2f80b9" stroke-width="1.4" opacity="0.35"></path><rect x="20" y="129" width="62" height="38" fill="#eaf6fb"></rect><text x="51" y="156" text-anchor="middle" fill="#43587a" font-size="22" font-weight="800">7</text><path d="M94 148H1100" stroke="#2f80b9" stroke-width="1.4" opacity="0.35"></path><rect x="20" y="83" width="62" height="38" fill="#eaf6fb"></rect><text x="51" y="110" text-anchor="middle" fill="#43587a" font-size="22" font-weight="800">8</text><path d="M94 102H1100" stroke="#2f80b9" stroke-width="1.4" opacity="0.35"></path><rect x="20" y="37" width="62" height="38" fill="#eaf6fb"></rect><text x="51" y="64" text-anchor="middle" fill="#43587a" font-size="22" font-weight="800">9</text><path d="M94 56H1100" stroke="#2f80b9" stroke-width="1.4" opacity="0.35"></path></g>
+<path d="M655 286C800 286 880 86 1090 56" stroke="#0e2a52" stroke-width="4" stroke-dasharray="4 13" stroke-linecap="round"></path>
+<path d="M190 424C268 424 267 378 345 378C423 378 422 332 500 332C578 332 577 286 655 286" stroke="#f57f22" stroke-width="9" stroke-linecap="round"></path>
+<circle cx="190" cy="424" r="10" fill="#0e2a52"></circle><circle cx="345" cy="378" r="10" fill="#0e2a52"></circle><circle cx="500" cy="332" r="10" fill="#0e2a52"></circle>
+<g transform="translate(663 283) rotate(76) scale(1.25)"><path d="M0 -40L4 -27L6 -10L30 14V21L7 16L6 25L15 34V39L0 35L-15 39V34L-6 25L-7 16L-30 21V14L-6 -10L-4 -27Z" fill="#0e2a52" stroke="#bfe7f6" stroke-width="3" paint-order="stroke"></path></g>
+<g font-size="18" font-weight="600" fill="#0e2a52" stroke="#bfe7f6" stroke-width="7" stroke-linejoin="round" paint-order="stroke"><text x="206" y="452">Basic principles</text><text x="206" y="474">are known</text><text x="361" y="406">There is</text><text x="361" y="428">a concept</text><text x="516" y="360">The key part</text><text x="516" y="382">works on its own</text><text x="685" y="344">The main parts work</text><text x="685" y="366">together in the lab</text>
+<text x="905" y="222">Hand over at level 5</text><text x="905" y="245" font-weight="500">Realistic conditions,</text><text x="905" y="268" font-weight="500">then real use</text></g></svg>
+ <svg viewBox="0 0 352 568" class="climb narrow" role="img" aria-label="A flight path climbing from level 1 to level 4 with Zero-Drag, then a dashed path to level 9 after handover" fill="none"><g><rect x="0" y="502" width="42" height="36" fill="#0e2a52"></rect><text x="21" y="527" text-anchor="middle" fill="#ffffff" font-size="19" font-weight="800">1</text><path d="M50 520H350" stroke="#2f80b9" stroke-width="1.2" opacity="0.7"></path><rect x="0" y="446" width="42" height="36" fill="#0e2a52"></rect><text x="21" y="471" text-anchor="middle" fill="#ffffff" font-size="19" font-weight="800">2</text><path d="M50 464H350" stroke="#2f80b9" stroke-width="1.2" opacity="0.7"></path><rect x="0" y="390" width="42" height="36" fill="#0e2a52"></rect><text x="21" y="415" text-anchor="middle" fill="#ffffff" font-size="19" font-weight="800">3</text><path d="M50 408H350" stroke="#2f80b9" stroke-width="1.2" opacity="0.7"></path><rect x="0" y="334" width="42" height="36" fill="#0e2a52"></rect><text x="21" y="359" text-anchor="middle" fill="#ffffff" font-size="19" font-weight="800">4</text><path d="M50 352H350" stroke="#2f80b9" stroke-width="1.2" opacity="0.7"></path><rect x="0" y="278" width="42" height="36" fill="#eaf6fb"></rect><text x="21" y="303" text-anchor="middle" fill="#43587a" font-size="19" font-weight="800">5</text><path d="M50 296H350" stroke="#2f80b9" stroke-width="1.2" opacity="0.35"></path><rect x="0" y="222" width="42" height="36" fill="#eaf6fb"></rect><text x="21" y="247" text-anchor="middle" fill="#43587a" font-size="19" font-weight="800">6</text><path d="M50 240H350" stroke="#2f80b9" stroke-width="1.2" opacity="0.35"></path><rect x="0" y="166" width="42" height="36" fill="#eaf6fb"></rect><text x="21" y="191" text-anchor="middle" fill="#43587a" font-size="19" font-weight="800">7</text><path d="M50 184H350" stroke="#2f80b9" stroke-width="1.2" opacity="0.35"></path><rect x="0" y="110" width="42" height="36" fill="#eaf6fb"></rect><text x="21" y="135" text-anchor="middle" fill="#43587a" font-size="19" font-weight="800">8</text><path d="M50 128H350" stroke="#2f80b9" stroke-width="1.2" opacity="0.35"></path><rect x="0" y="54" width="42" height="36" fill="#eaf6fb"></rect><text x="21" y="79" text-anchor="middle" fill="#43587a" font-size="19" font-weight="800">9</text><path d="M50 72H350" stroke="#2f80b9" stroke-width="1.2" opacity="0.35"></path></g>
+<path d="M204 352C262 352 262 92 342 72" stroke="#0e2a52" stroke-width="3.4" stroke-dasharray="3 11" stroke-linecap="round"></path>
+<path d="M72 520C96 520 92 464 116 464C140 464 136 408 160 408C184 408 180 352 204 352" stroke="#f57f22" stroke-width="7" stroke-linecap="round"></path><circle cx="72" cy="520" r="8" fill="#0e2a52"></circle><circle cx="116" cy="464" r="8" fill="#0e2a52"></circle><circle cx="160" cy="408" r="8" fill="#0e2a52"></circle>
+<g transform="translate(208 349) rotate(62) scale(.92)"><path d="M0 -40L4 -27L6 -10L30 14V21L7 16L6 25L15 34V39L0 35L-15 39V34L-6 25L-7 16L-30 21V14L-6 -10L-4 -27Z" fill="#0e2a52" stroke="#bfe7f6" stroke-width="3" paint-order="stroke"></path></g>
+<g font-size="15" font-weight="600" fill="#0e2a52" stroke="#bfe7f6" stroke-width="6" stroke-linejoin="round" paint-order="stroke"><text x="85" y="540">Basic principles</text><text x="85" y="558">are known</text><text x="129" y="484">There is</text><text x="129" y="502">a concept</text><text x="173" y="428">The key part</text><text x="173" y="446">works on its own</text><text x="54" y="317">The main parts work</text><text x="54" y="335">together in the lab</text><text x="62" y="182">Hand over at level 5</text><text x="62" y="201" font-weight="500">Realistic conditions,</text><text x="62" y="220" font-weight="500">then real use</text></g></svg>
+ <button class="btn alt small" type="button" id="again" hidden>Fly it again</button>
+</div>
+
+<p>Technology Readiness Levels (TRLs) run from 1 to 9 and describe how mature a technology is. Zero-Drag covers the early part, up to TRL 4.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>TRL</th>
+<th>In plain words</th>
+<th>In Zero-Drag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1</strong></td>
+<td>The basic principles are known</td>
+<td>Research: check that the science behind the idea is sound</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td>There is a concept for using them</td>
+<td>Research and Define: root cause, hypothesis and threshold</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td>A proof of concept shows the key part can work</td>
+<td>First cycles: build and check the riskiest part on its own</td>
+</tr>
+<tr>
+<td><strong>4</strong></td>
+<td>The main parts work together in the lab</td>
+<td>Later cycles: build and check a small-scale prototype</td>
+</tr>
+<tr>
+<td><strong>5 to 9</strong></td>
+<td>Tested in realistic conditions, then proven in real use</td>
+<td>Beyond Zero-Drag: hand over to engineering and product development</td>
+</tr>
+</tbody>
+</table></div>
+<p>Moving up usually takes several cycles, not one. A "lab" can be a workbench or any controlled test space, as long as you record the conditions and results. <strong>Passing TRL 4 proves the idea works at small scale. It doesn't mean the product is ready to use.</strong></p>
+<p>The level descriptions are simplified. See <a href="https://esto.nasa.gov/trl">NASA's TRL definitions</a> for the full version.</p>
+<div class="around"><a class="prev" href="measure.html"><span>Previous</span>What to measure</a><a class="next" href="check-ins.html"><span>Next</span>Check-ins and showcases</a></div>
+<p class="source">This page comes from <a href="https://github.com/Jailhouse8317/zero-drag-framework/blob/main/README.md">README.md</a> on GitHub.</p>
+</main>
+</div>
+<script src="figures.js"></script>
+</body>
+</html>

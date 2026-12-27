@@ -14,10 +14,31 @@ The opposite is building straight from a chat with AI, one prompt at a time. Tha
 
 Writing down what you want before building it is an old idea. Zero-Drag didn't invent it.
 
-- **Before AI:** software teams were already describing how something should behave before writing the code, for example in Test-Driven Development. The name "Specification-Driven Development" was used in a [2004 research paper](https://doi.org/10.1007/978-3-540-24853-8_12) that combined writing tests first with writing "contracts" for the code.
-- **2025, with AI:** the idea became popular again because AI could write code quickly but still had to guess what people meant. Amazon's Kiro and GitHub's [Spec Kit](https://github.com/github/spec-kit) were both built around it.
+| When | What happened |
+|---|---|
+| **1970s** | Big software projects wrote long requirements before any code. Even [an early paper on this approach](https://en.wikipedia.org/wiki/Winston_W._Royce) warned that getting it right in one pass was risky. |
+| **2001** | The [Agile Manifesto](https://agilemanifesto.org/) put working software ahead of heavy documents. Plans got shorter, and teammates filled the gaps by talking. |
+| **2004** | [A research paper](https://doi.org/10.1007/978-3-540-24853-8_12) on "Specification-Driven Development" combined writing tests first with writing "contracts" for the code. |
+| **Early 2025** | ["Vibe coding"](https://en.wikipedia.org/wiki/Vibe_coding) got its name: describe what you want, accept what AI gives you, and keep going. |
+| **Mid 2025 on** | Tools such as Amazon's Kiro, GitHub's [Spec Kit](https://github.com/github/spec-kit) and [OpenSpec](https://github.com/Fission-AI/OpenSpec) put a written spec in front of the AI again. |
 
-It is still settling, and people use the term in different ways. [This overview on Martin Fowler's site](https://www.martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html) compares some of the tools.
+PRDs changed along the way too. They were often long and fixed before work began. Many are now short and updated as the team learns, which is the kind Zero-Drag uses.
+
+The term is still settling, and people use it in different ways. [This overview on Martin Fowler's site](https://www.martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html) compares some of the tools and their limits.
+
+## 🤝 Why it matters now
+
+**With AI:**
+
+- **Less guessing.** AI fills gaps with something that looks right. A spec leaves fewer gaps.
+- **It remembers for you.** A new chat doesn't know what you decided in the last one. The PRD does.
+- **Building is now the quick part.** You can build the wrong thing in an afternoon, so being clear matters more.
+
+**In a team:**
+
+- **One plan for every AI.** Each person's AI knows only what that person told it. One PRD gives them all the same picture.
+- **Parts that fit.** People build at the same time, so the PRD shows who owns what and where the parts meet.
+- **The reasons stay.** When someone joins, leaves or forgets, the decisions are still written down.
 
 ## 👍 What it's good for
 
@@ -28,7 +49,7 @@ It is still settling, and people use the term in different ways. [This overview 
 | 🧩 Builds with several parts that must fit together | One-off fixes that nobody will change again |
 | 🔄 Work that will be changed or handed over later | |
 
-**Watch out for:** a spec that nobody updates. Once it stops matching the build, it misleads both people and AI. A spec also doesn't prove that the idea is worth building. That is what the rest of the Zero-Drag cycle is for.
+**Watch out for:** a spec that nobody updates. Once it stops matching the build, it misleads both people and AI. AI can also miss parts of a spec, so always check the result. A spec also doesn't prove that the idea is worth building. That is what the rest of the Zero-Drag cycle is for.
 
 ## 📋 The PRD is how you do it
 

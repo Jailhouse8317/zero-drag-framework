@@ -8,6 +8,8 @@
 
 Zero-Drag is for innovation projects where nobody knows the solution yet. You have a vision to share, and a working prototype gives people a reason to believe in it. The two go hand in hand: your presentation explains the idea, and the prototype backs it up. Zero-Drag takes you from an idea to a small-scale prototype tested in the lab ([TRL 4](#-how-far-it-goes-trl-1-to-4)).
 
+📖 **Easier to read on the website:** [the docs](https://jailhouse8317.github.io/zero-drag-framework/guide/) and [why a PRD helps with AI and teams](https://jailhouse8317.github.io/zero-drag-framework/#why-prd).
+
 **Drag** is the avoidable human effort and human error that a problem causes: retyping, chasing, checking, waiting, redoing.
 
 ## 🔁 The loop
@@ -178,6 +180,8 @@ These are simplified summaries, and teams adapt all of them. See [COMPARISON.md]
 ## 🚧 Status
 
 Early version. No completed cycles are published yet; see [`examples/`](examples/). If you run one, including one that fails, please open an issue or pull request.
+
+The website's docs pages are made from this README and the guides in `docs/`. After editing either, run `pip install markdown` once, then `python tools/build_docs.py`.
 
 ## 📄 License
 

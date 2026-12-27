@@ -11,6 +11,7 @@
 <meta property="og:url" content="https://jailhouse8317.github.io/zero-drag-framework/">
 <meta name="theme-color" content="#bfe7f6">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23bfe7f6'/%3E%3Cpath d='M3 18C3 8 14 7 30 21H8C5 21 3 20 3 18Z' fill='%23f57f22'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="nav.css">
 <style>
 @font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 :root{--grip:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none' stroke='%230a1f3d' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 8l-7 7 7 7M19 8l7 7-7 7'/%3E%3C/svg%3E");--sky:#bfe7f6;--navy:#0e2a52;--air:#2f80b9;--wing:#f57f22;--rust:#b9500a;--pale:#eaf6fb;--paper:#fff;--ink:#0e2a52;--soft:#43587a;--line:#a9cbdc}
@@ -114,10 +115,7 @@ footer a:not(.btn){color:#fff}
 .found strong{display:block;font-size:1.2rem;line-height:1.35}
 .ask{display:grid;justify-items:start;gap:12px;margin-top:16px;font-weight:650}
 .last{margin-top:34px;font-weight:650;max-width:none}
-.about{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 44px;margin-top:34px}
-.about>div{border-top:4px solid var(--navy);padding-top:16px}
-.about p{margin-top:6px}
-.spec{margin-top:clamp(56px,7vw,88px);scroll-margin-top:28px;display:grid;grid-template-columns:6fr 5fr;gap:44px 64px;align-items:center}
+.spec{display:grid;grid-template-columns:6fr 5fr;gap:44px 64px;align-items:center}
 .rules{list-style:none;margin:26px 0 0;padding:0}
 .rules li{padding:13px 0;border-top:1px solid var(--line)}
 .rules strong{display:block;font-size:1.12rem;line-height:1.35}
@@ -146,15 +144,23 @@ footer a:not(.btn){color:#fff}
 .tally s.full{background:var(--navy)}
 .plan figcaption{margin-top:14px;color:var(--soft)}
 .dark{background:var(--navy);color:#fff}
-.dials{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 44px;margin-top:40px}
-.dials svg{display:block;width:100%;max-width:330px;height:auto}
-.dials h3{margin-top:18px}
-.dials h3+p{margin-top:6px;color:#d5e6f2}
 .sky{background:var(--sky)}
-.climb{display:block;width:100%;height:auto;margin-top:30px}
-.narrow{display:none}
-#again{margin-top:22px}
-.needle{transform-origin:150px 138px}
+.dark a{color:#fff}
+.dark :focus-visible{outline-color:var(--wing);box-shadow:none}
+.story{list-style:none;margin:36px 0 0;padding:0}
+.story li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 32px;padding:18px 0;border-top:1px solid #3c628f}
+.story b{font-size:1.45rem;line-height:1.2;font-stretch:125%;font-weight:750;color:var(--sky)}
+.story h3+p{margin-top:4px;color:#d5e6f2}
+.now{display:grid;grid-template-columns:1fr 1fr;gap:36px 56px;margin-top:30px}
+.now>div{background:#15376a;padding:24px 28px 26px}
+.now ul{list-style:none;margin:8px 0 0;padding:0}
+.now li{margin-top:12px;color:#d5e6f2}
+.now li strong{color:#fff}
+.deeper{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+.deeper a{display:block;height:100%;padding:16px 0 18px;border-top:2px solid var(--navy);text-decoration:none}
+.deeper strong{display:block;font-size:1.2rem;text-decoration:underline;text-underline-offset:.2em}
+.deeper a:hover strong{text-decoration-thickness:3px}
+.deeper span{display:block;margin-top:3px}
 #ping{transform-box:fill-box;transform-origin:center}
 .preflight{display:grid;grid-template-columns:4fr 3fr;gap:30px 56px;margin-top:30px}
 .checks{display:grid;grid-auto-rows:1fr;gap:12px}
@@ -209,15 +215,14 @@ footer p{margin-top:16px}
 footer .go{padding-bottom:36px}
 footer small{font-size:.94rem;color:#d5e6f2}
 @media(max-width:760px){
- .radar,.preflight,.dials,.stay,.spec,.about{grid-template-columns:minmax(0,1fr)}
- .dials svg{max-width:270px}
+ .radar,.preflight,.stay,.spec,.now,.deeper{grid-template-columns:minmax(0,1fr)}
  .blips{font-size:24px}
- .wide{display:none}
- .narrow{display:block}
  #status{min-height:254px}
  #verdict{min-height:0}
  .found{display:none}
  .radar{gap:24px}
+ .story li{grid-template-columns:minmax(0,1fr)}
+ .now>div{padding:20px}
  .step,.docs{grid-template-columns:minmax(0,1fr)}
  .docs div{flex-direction:column;gap:4px}
  .num{width:42px;height:42px;font-size:1.15rem}
@@ -234,6 +239,14 @@ footer small{font-size:.94rem;color:#d5e6f2}
 </style>
 </head>
 <body>
+<div class="bar" role="navigation" aria-label="Main"><div>
+ <a class="home" href="./">Zero-Drag</a>
+ <a href="./#how">How it works</a>
+ <a href="./#why-prd">Why a PRD</a>
+ <a href="guide/">Docs</a>
+ <a href="./template.html">Template</a>
+ <a href="https://github.com/Jailhouse8317/zero-drag-framework">GitHub</a>
+</div></div>
 <header class="hero">
  <div class="wrap">
   <h1>Zero-Drag</h1>
@@ -251,7 +264,7 @@ footer small{font-size:.94rem;color:#d5e6f2}
   </div>
   <p class="note">Drag is the avoidable human effort and human error that a problem causes. Remove it, and the idea gets lift.</p>
   <div class="go">
-   <a class="btn" href="https://github.com/Jailhouse8317/zero-drag-framework">Read the framework on GitHub</a>
+   <a class="btn" href="guide/">Read the docs</a>
    <a class="btn alt" href="template.html">Open the cycle template</a>
   </div>
  </div>
@@ -282,7 +295,7 @@ footer small{font-size:.94rem;color:#d5e6f2}
  </svg>
 </div></section>
 
-<section class="sec loop"><div class="wrap steps-wrap">
+<section class="sec loop" id="how"><div class="wrap steps-wrap">
  <h2>One cycle, six steps</h2>
  <p class="intro">Air speeds up when its path narrows, and so does a cycle. Start wide, squeeze down to one cheap test, then open up again.</p>
  <p><strong>Two documents go with it.</strong> The <a href="template.html">cycle notes</a> ask “is this idea worth it?” The <a href="#prd">PRD</a> says “what are we building, and who is doing what?” Each step below shows what goes in which.</p>
@@ -307,14 +320,30 @@ footer small{font-size:.94rem;color:#d5e6f2}
  <p class="back">Then go back to step 1. Stopping counts too: a cycle that disproves its hypothesis has worked.</p>
 </div></section>
 
-<section class="sec" id="spec"><div class="wrap">
- <h2>Work from a spec, not from guesses</h2>
- <p class="intro">Zero-Drag builds in a spec-driven way. It is an older idea that AI has made useful again.</p>
- <div class="about">
-  <div><h3>What it is</h3><p>You write down what to build first. That is the spec. People and AI then build from it, and check against it.</p></div>
-  <div><h3>Where it came from</h3><p>The name was used in a <a href="https://doi.org/10.1007/978-3-540-24853-8_12">2004 research paper</a>. It became popular in 2025 with AI tools such as Amazon’s Kiro and GitHub’s <a href="https://github.com/github/spec-kit">Spec Kit</a>.</p></div>
-  <div><h3>What it’s good for</h3><p>Building with AI, which fills any gap in your instructions with a guess. Also teams, and builds with several parts. A quick solo test may not need it.</p></div>
+<section class="sec dark" id="why-prd"><div class="wrap">
+ <h2>Why write a plan when AI can just build it?</h2>
+ <p class="intro">Because AI builds what it understood, not what you meant. Writing down what you want first is called spec-driven work. It is an old idea, and AI has made it matter again.</p>
+ <ol class="story">
+  <li><b>1970s</b><div><h3>Plan everything first</h3><p>Big software projects wrote long requirements before any code. Even <a href="https://en.wikipedia.org/wiki/Winston_W._Royce">an early paper on this approach</a> warned that getting it right in one pass was risky.</p></div></li>
+  <li><b>2001</b><div><h3>Build sooner, write less</h3><p>The <a href="https://agilemanifesto.org/">Agile Manifesto</a> put working software ahead of heavy documents. Plans got shorter, and teammates filled the gaps by talking.</p></div></li>
+  <li><b>2004</b><div><h3>The idea gets its name</h3><p><a href="https://doi.org/10.1007/978-3-540-24853-8_12">A research paper</a> on “Specification-Driven Development” joined the two: stay agile, but say what the code must do first.</p></div></li>
+  <li><b>Early 2025</b><div><h3>Just ask the AI</h3><p><a href="https://en.wikipedia.org/wiki/Vibe_coding">“Vibe coding”</a> gets its name: describe what you want, accept what comes back, and keep going. It is quick to start, but AI guesses whatever you leave out.</p></div></li>
+  <li><b>Mid 2025 on</b><div><h3>The spec comes back</h3><p>Tools such as Amazon’s Kiro, GitHub’s <a href="https://github.com/github/spec-kit">Spec Kit</a> and <a href="https://github.com/Fission-AI/OpenSpec">OpenSpec</a> put a written spec in front of the AI again.</p></div></li>
+ </ol>
+ <div class="now">
+  <div><h3>Why it helps with AI</h3><ul>
+   <li><strong>Less guessing.</strong> AI fills gaps with something that looks right. A spec leaves fewer gaps.</li>
+   <li><strong>It remembers for you.</strong> A new chat doesn’t know what you decided in the last one. The PRD does.</li>
+   <li><strong>Building is now the quick part.</strong> You can build the wrong thing in an afternoon, so being clear matters more.</li></ul></div>
+  <div><h3>Why it helps a team</h3><ul>
+   <li><strong>One plan for every AI.</strong> Each person’s AI knows only what that person told it. One PRD gives them all the same picture.</li>
+   <li><strong>Parts that fit.</strong> People build at the same time, so the PRD shows who owns what and where the parts meet.</li>
+   <li><strong>The reasons stay.</strong> When someone joins, leaves or forgets, the decisions are still written down.</li></ul></div>
  </div>
+ <p class="last">It has limits. A long spec slows down a small job, and AI can still miss parts of it. So keep it short, and check what you get.</p>
+</div></section>
+
+<section class="sec"><div class="wrap">
  <div class="spec" id="prd">
  <div>
   <h2>The PRD is how you do it</h2>
@@ -323,10 +352,9 @@ footer small{font-size:.94rem;color:#d5e6f2}
    <li><strong>Start it in Define, finish it before you build</strong><span>Goal, pass mark, scope, parts, and what “done” means for each.</span></li>
    <li><strong>Keep one PRD, with an owner on every part</strong><span>AI can tell whose part is whose and still see the whole project.</span></li>
    <li><strong>Track progress inside it</strong><span>Each owner updates their part, so everyone sees what is done and what is stuck.</span></li>
-   <li><strong>Build one part at a time</strong><span>Give the AI the whole PRD, and ask it what is unclear first.</span></li>
    <li><strong>Change the PRD first, then the build</strong><span>Otherwise the next person, or the next chat, won’t know.</span></li>
   </ol>
-  <div class="go"><a class="btn" href="https://github.com/Jailhouse8317/zero-drag-framework/blob/main/templates/prd.md">Get the PRD template</a><a class="btn alt" href="https://github.com/Jailhouse8317/zero-drag-framework/blob/main/docs/spec-driven-workflow.md">Read how it works</a></div>
+  <div class="go"><a class="btn" href="https://github.com/Jailhouse8317/zero-drag-framework/blob/main/templates/prd.md">Get the PRD template</a><a class="btn alt" href="guide/spec-driven-workflow.html">Read the PRD guide</a></div>
  </div>
  <figure class="plan">
   <div class="sheet">
@@ -348,34 +376,17 @@ footer small{font-size:.94rem;color:#d5e6f2}
  </div>
 </div></section>
 
-<section class="sec dark"><div class="wrap">
- <h2>Three dials decide it, not opinions</h2>
- <p class="intro">Set the orange pass marks before you build. Pale blue is the pass zone. The readings here are illustrations.</p>
- <div class="dials">
-  <div><svg viewBox="0 0 300 266" role="img" aria-label="Dial from 0 to 10 with the pass mark at 9" fill="none"><circle cx="150" cy="138" r="126" fill="#15376a"></circle><path d="M61.7 189.0A102 102 0 1 1 238.3 189.0" stroke="#3c628f" stroke-width="13"></path><path d="M251.4 148.7A102 102 0 0 1 238.3 189.0" stroke="#bfe7f6" stroke-width="13"></path><path d="M70.3 184.0L79.0 179.0M58.5 147.6L68.4 146.6M62.5 109.6L72.0 112.7M81.6 76.4L89.1 83.1M112.6 54.0L116.6 63.1M150.0 46.0L150.0 56.0M187.4 54.0L183.4 63.1M218.4 76.4L210.9 83.1M237.5 109.6L228.0 112.7M241.5 147.6L231.6 146.6M229.7 184.0L221.0 179.0" stroke="#bfe7f6" stroke-width="2"></path><path d="M225.6 145.9L269.3 150.5" stroke="#f57f22" stroke-width="6"></path><path d="M150 138L183.7 76.7" class="needle" stroke="#ffffff" stroke-width="5" stroke-linecap="round"></path><circle cx="150" cy="138" r="10" fill="#ffffff"></circle><g font-size="17" font-weight="600" fill="#ffffff" text-anchor="middle"><text x="84" y="226">0</text><text x="216" y="226">10</text></g></svg><h3>1. Does it work?</h3><p>Prove this first. Set a technical pass mark, such as “reads the sensor correctly in 9 out of 10 tests”. The needle has to reach it.</p></div>
-  <div><svg viewBox="0 0 300 266" role="img" aria-label="Effort dial: today reads high, the pass zone is low" fill="none"><circle cx="150" cy="138" r="126" fill="#15376a"></circle><path d="M61.7 189.0A102 102 0 1 1 238.3 189.0" stroke="#3c628f" stroke-width="13"></path><path d="M61.7 189.0A102 102 0 0 1 108.5 44.8" stroke="#bfe7f6" stroke-width="13"></path><path d="M70.3 184.0L79.0 179.0M58.5 147.6L68.4 146.6M62.5 109.6L72.0 112.7M81.6 76.4L89.1 83.1M112.6 54.0L116.6 63.1M150.0 46.0L150.0 56.0M187.4 54.0L183.4 63.1M218.4 76.4L210.9 83.1M237.5 109.6L228.0 112.7M241.5 147.6L231.6 146.6M229.7 184.0L221.0 179.0" stroke="#bfe7f6" stroke-width="2"></path><path d="M119.1 68.6L101.2 28.4" stroke="#f57f22" stroke-width="6"></path><path d="M150 138L216.6 116.4" class="needle" stroke="#ffffff" stroke-width="5" stroke-linecap="round"></path><circle cx="150" cy="138" r="10" fill="#ffffff"></circle><g font-size="17" font-weight="600" fill="#ffffff" text-anchor="middle"><text x="84" y="226">Low</text><text x="216" y="226">High</text></g></svg><h3>2. Is there less effort?</h3><p>Count minutes or manual touches. The needle is today. It has to drop past the pass mark.</p></div>
-  <div><svg viewBox="0 0 300 266" role="img" aria-label="Error dial: today’s level is the limit" fill="none"><circle cx="150" cy="138" r="126" fill="#15376a"></circle><path d="M61.7 189.0A102 102 0 1 1 238.3 189.0" stroke="#3c628f" stroke-width="13"></path><path d="M61.7 189.0A102 102 0 0 1 90.0 55.5" stroke="#bfe7f6" stroke-width="13"></path><path d="M70.3 184.0L79.0 179.0M58.5 147.6L68.4 146.6M62.5 109.6L72.0 112.7M81.6 76.4L89.1 83.1M112.6 54.0L116.6 63.1M150.0 46.0L150.0 56.0M187.4 54.0L183.4 63.1M218.4 76.4L210.9 83.1M237.5 109.6L228.0 112.7M241.5 147.6L231.6 146.6M229.7 184.0L221.0 179.0" stroke="#bfe7f6" stroke-width="2"></path><path d="M105.3 76.5L79.5 40.9" stroke="#f57f22" stroke-width="6"></path><path d="M150 138L108.9 81.4" class="needle" stroke="#ffffff" stroke-width="5" stroke-linecap="round"></path><circle cx="150" cy="138" r="10" fill="#ffffff"></circle><g font-size="17" font-weight="600" fill="#ffffff" text-anchor="middle"><text x="84" y="226">Few</text><text x="216" y="226">Many</text></g></svg><h3>3. Are errors no worse?</h3><p>Count mistakes and rework. This is the guardrail: the needle must not go past where it is today.</p></div>
- </div>
- <p class="last">If errors are the main problem, swap dials 2 and 3.</p>
-</div></section>
-
 <section class="sec sky"><div class="wrap">
- <h2>Climb to a working lab prototype</h2>
- <p class="intro">Technology Readiness Levels (TRLs) run from 1 to 9 and describe how mature a technology is. Zero-Drag gets an idea to level 4, usually over several cycles.</p>
- <svg viewBox="0 0 1120 490" role="img" aria-label="A flight path climbing from level 1 to level 4 with Zero-Drag, then a dashed path to level 9 after handover" class="climb wide" fill="none"><g><rect x="20" y="405" width="62" height="38" fill="#0e2a52"></rect><text x="51" y="432" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="800">1</text><path d="M94 424H1100" stroke="#2f80b9" stroke-width="1.4" opacity="0.7"></path><rect x="20" y="359" width="62" height="38" fill="#0e2a52"></rect><text x="51" y="386" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="800">2</text><path d="M94 378H1100" stroke="#2f80b9" stroke-width="1.4" opacity="0.7"></path><rect x="20" y="313" width="62" height="38" fill="#0e2a52"></rect><text x="51" y="340" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="800">3</text><path d="M94 332H1100" stroke="#2f80b9" stroke-width="1.4" opacity="0.7"></path><rect x="20" y="267" width="62" height="38" fill="#0e2a52"></rect><text x="51" y="294" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="800">4</text><path d="M94 286H1100" stroke="#2f80b9" stroke-width="1.4" opacity="0.7"></path><rect x="20" y="221" width="62" height="38" fill="#eaf6fb"></rect><text x="51" y="248" text-anchor="middle" fill="#43587a" font-size="22" font-weight="800">5</text><path d="M94 240H1100" stroke="#2f80b9" stroke-width="1.4" opacity="0.35"></path><rect x="20" y="175" width="62" height="38" fill="#eaf6fb"></rect><text x="51" y="202" text-anchor="middle" fill="#43587a" font-size="22" font-weight="800">6</text><path d="M94 194H1100" stroke="#2f80b9" stroke-width="1.4" opacity="0.35"></path><rect x="20" y="129" width="62" height="38" fill="#eaf6fb"></rect><text x="51" y="156" text-anchor="middle" fill="#43587a" font-size="22" font-weight="800">7</text><path d="M94 148H1100" stroke="#2f80b9" stroke-width="1.4" opacity="0.35"></path><rect x="20" y="83" width="62" height="38" fill="#eaf6fb"></rect><text x="51" y="110" text-anchor="middle" fill="#43587a" font-size="22" font-weight="800">8</text><path d="M94 102H1100" stroke="#2f80b9" stroke-width="1.4" opacity="0.35"></path><rect x="20" y="37" width="62" height="38" fill="#eaf6fb"></rect><text x="51" y="64" text-anchor="middle" fill="#43587a" font-size="22" font-weight="800">9</text><path d="M94 56H1100" stroke="#2f80b9" stroke-width="1.4" opacity="0.35"></path></g>
-<path d="M655 286C800 286 880 86 1090 56" stroke="#0e2a52" stroke-width="4" stroke-dasharray="4 13" stroke-linecap="round"></path>
-<path d="M190 424C268 424 267 378 345 378C423 378 422 332 500 332C578 332 577 286 655 286" stroke="#f57f22" stroke-width="9" stroke-linecap="round"></path>
-<circle cx="190" cy="424" r="10" fill="#0e2a52"></circle><circle cx="345" cy="378" r="10" fill="#0e2a52"></circle><circle cx="500" cy="332" r="10" fill="#0e2a52"></circle>
-<g transform="translate(663 283) rotate(76) scale(1.25)"><path d="M0 -40L4 -27L6 -10L30 14V21L7 16L6 25L15 34V39L0 35L-15 39V34L-6 25L-7 16L-30 21V14L-6 -10L-4 -27Z" fill="#0e2a52" stroke="#bfe7f6" stroke-width="3" paint-order="stroke"></path></g>
-<g font-size="18" font-weight="600" fill="#0e2a52" stroke="#bfe7f6" stroke-width="7" stroke-linejoin="round" paint-order="stroke"><text x="206" y="452">Basic principles</text><text x="206" y="474">are known</text><text x="361" y="406">There is</text><text x="361" y="428">a concept</text><text x="516" y="360">The key part</text><text x="516" y="382">works on its own</text><text x="685" y="344">The main parts work</text><text x="685" y="366">together in the lab</text>
-<text x="905" y="222">Hand over at level 5</text><text x="905" y="245" font-weight="500">Realistic conditions,</text><text x="905" y="268" font-weight="500">then real use</text></g></svg>
- <svg viewBox="0 0 352 568" class="climb narrow" role="img" aria-label="A flight path climbing from level 1 to level 4 with Zero-Drag, then a dashed path to level 9 after handover" fill="none"><g><rect x="0" y="502" width="42" height="36" fill="#0e2a52"></rect><text x="21" y="527" text-anchor="middle" fill="#ffffff" font-size="19" font-weight="800">1</text><path d="M50 520H350" stroke="#2f80b9" stroke-width="1.2" opacity="0.7"></path><rect x="0" y="446" width="42" height="36" fill="#0e2a52"></rect><text x="21" y="471" text-anchor="middle" fill="#ffffff" font-size="19" font-weight="800">2</text><path d="M50 464H350" stroke="#2f80b9" stroke-width="1.2" opacity="0.7"></path><rect x="0" y="390" width="42" height="36" fill="#0e2a52"></rect><text x="21" y="415" text-anchor="middle" fill="#ffffff" font-size="19" font-weight="800">3</text><path d="M50 408H350" stroke="#2f80b9" stroke-width="1.2" opacity="0.7"></path><rect x="0" y="334" width="42" height="36" fill="#0e2a52"></rect><text x="21" y="359" text-anchor="middle" fill="#ffffff" font-size="19" font-weight="800">4</text><path d="M50 352H350" stroke="#2f80b9" stroke-width="1.2" opacity="0.7"></path><rect x="0" y="278" width="42" height="36" fill="#eaf6fb"></rect><text x="21" y="303" text-anchor="middle" fill="#43587a" font-size="19" font-weight="800">5</text><path d="M50 296H350" stroke="#2f80b9" stroke-width="1.2" opacity="0.35"></path><rect x="0" y="222" width="42" height="36" fill="#eaf6fb"></rect><text x="21" y="247" text-anchor="middle" fill="#43587a" font-size="19" font-weight="800">6</text><path d="M50 240H350" stroke="#2f80b9" stroke-width="1.2" opacity="0.35"></path><rect x="0" y="166" width="42" height="36" fill="#eaf6fb"></rect><text x="21" y="191" text-anchor="middle" fill="#43587a" font-size="19" font-weight="800">7</text><path d="M50 184H350" stroke="#2f80b9" stroke-width="1.2" opacity="0.35"></path><rect x="0" y="110" width="42" height="36" fill="#eaf6fb"></rect><text x="21" y="135" text-anchor="middle" fill="#43587a" font-size="19" font-weight="800">8</text><path d="M50 128H350" stroke="#2f80b9" stroke-width="1.2" opacity="0.35"></path><rect x="0" y="54" width="42" height="36" fill="#eaf6fb"></rect><text x="21" y="79" text-anchor="middle" fill="#43587a" font-size="19" font-weight="800">9</text><path d="M50 72H350" stroke="#2f80b9" stroke-width="1.2" opacity="0.35"></path></g>
-<path d="M204 352C262 352 262 92 342 72" stroke="#0e2a52" stroke-width="3.4" stroke-dasharray="3 11" stroke-linecap="round"></path>
-<path d="M72 520C96 520 92 464 116 464C140 464 136 408 160 408C184 408 180 352 204 352" stroke="#f57f22" stroke-width="7" stroke-linecap="round"></path><circle cx="72" cy="520" r="8" fill="#0e2a52"></circle><circle cx="116" cy="464" r="8" fill="#0e2a52"></circle><circle cx="160" cy="408" r="8" fill="#0e2a52"></circle>
-<g transform="translate(208 349) rotate(62) scale(.92)"><path d="M0 -40L4 -27L6 -10L30 14V21L7 16L6 25L15 34V39L0 35L-15 39V34L-6 25L-7 16L-30 21V14L-6 -10L-4 -27Z" fill="#0e2a52" stroke="#bfe7f6" stroke-width="3" paint-order="stroke"></path></g>
-<g font-size="15" font-weight="600" fill="#0e2a52" stroke="#bfe7f6" stroke-width="6" stroke-linejoin="round" paint-order="stroke"><text x="85" y="540">Basic principles</text><text x="85" y="558">are known</text><text x="129" y="484">There is</text><text x="129" y="502">a concept</text><text x="173" y="428">The key part</text><text x="173" y="446">works on its own</text><text x="54" y="317">The main parts work</text><text x="54" y="335">together in the lab</text><text x="62" y="182">Hand over at level 5</text><text x="62" y="201" font-weight="500">Realistic conditions,</text><text x="62" y="220" font-weight="500">then real use</text></g></svg>
- <button class="btn alt small" type="button" id="again" hidden>Fly it again</button>
- <p class="last">Level 4 proves the idea works at small scale. It doesn’t mean the product is ready to use.</p>
+ <h2>Go deeper in the docs</h2>
+ <p class="intro">The detail lives there, so you only read it when you need it.</p>
+ <ul class="deeper">
+  <li><a href="guide/measure.html"><strong>What to measure</strong><span>Three numbers decide it: does it work, is there less effort, and are errors no worse?</span></a></li>
+  <li><a href="guide/trl.html"><strong>How far it goes</strong><span>To a small working prototype in the lab (TRL 4), not a finished product.</span></a></li>
+  <li><a href="guide/spec-driven-workflow.html"><strong>Working from a PRD</strong><span>What goes in it, how to build from it with AI, and how to track progress.</span></a></li>
+  <li><a href="guide/check-ins.html"><strong>Check-ins and showcases</strong><span>Short team check-ins, and when to show stakeholders something real.</span></a></li>
+  <li><a href="guide/after-the-prototype.html"><strong>After the prototype</strong><span>Keeping the fix working, and where to take it next.</span></a></li>
+  <li><a href="guide/compare.html"><strong>Compared with other frameworks</strong><span>Design Thinking, Double Diamond, Lean Startup, Agile and more.</span></a></li>
+ </ul>
 </div></section>
 
 <section class="sec"><div class="wrap">
@@ -596,59 +607,6 @@ footer small{font-size:.94rem;color:#d5e6f2}
   ping.animate([{transform:'scale(1)',opacity:1},{transform:'scale(4.5)',opacity:0}],{duration:900,delay:420,iterations:2,easing:'ease-out'});
  }
  whenSeen(radar.querySelector('.scope'),function(){},scan);
-
- // dials: like a cockpit at start-up, each needle runs to the end of the scale and settles on its reading
- var starts=[];
- whenSeen(document.querySelector('.dials'),function(){
-  starts=[.62,.8,.35].map(function(v,k){
-   var a=document.querySelectorAll('.needle')[k].animate([
-    {transform:'rotate('+-240*v+'deg)',easing:'cubic-bezier(.5,0,.3,1)'},
-    {transform:'rotate('+240*(1-v)+'deg)',offset:.45,easing:'cubic-bezier(.5,0,.4,1)'},
-    {transform:'rotate(-9deg)',offset:.8,easing:'ease-in-out'},
-    {transform:'rotate(4deg)',offset:.91,easing:'ease-in-out'},
-    {transform:'none'}],{duration:2300,delay:k*220,fill:'backwards'});
-   a.pause();return a;
-  });
- },function(){starts.forEach(function(a){a.play()})});
-
- // climb: the jet flies the path, slowing at each level it reaches
- var again=document.getElementById('again'),flying=0,charts=[].map.call(document.querySelectorAll('.climb'),function(c){
-  var trail=c.querySelector('path[stroke="#f57f22"]'),jet=c.querySelector('g[transform*="rotate"]'),dash=c.querySelector('path[stroke-dasharray]');
-  var m=jet.getAttribute('transform').match(/translate\(([\d.]+) ([\d.]+)\) rotate\(([\d.]+)\) scale\(([\d.]+)\)/).slice(1).map(Number);
-  return {svg:c,trail:trail,jet:jet,dash:dash,to:m,home:jet.getAttribute('transform'),boxes:[].slice.call(c.querySelectorAll('rect'),0,4),texts:[].slice.call(c.querySelectorAll('text[text-anchor="middle"]'),0,4)};
- });
- function flyTo(part){ // 0 is level 1, 3 is level 4
-  charts.forEach(function(c){
-   var all=c.all||(c.all=c.trail.getTotalLength());
-   if(!all)return;
-   var leg=Math.min(2,Math.floor(part)),in_=part-leg,go=in_*in_*(3-2*in_),f=(leg+go)/3,at=f*all;
-   var a=c.trail.getPointAtLength(Math.max(0,at-6)),b=c.trail.getPointAtLength(Math.min(all,at+6)),pt=c.trail.getPointAtLength(at),end=c.trail.getPointAtLength(all);
-   var turn=90+Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI,late=Math.max(0,(f-.8)/.2);
-   turn+=(c.to[2]-turn)*late*late;
-   c.jet.setAttribute('transform','translate('+(pt.x+(c.to[0]-end.x)*f).toFixed(1)+' '+(pt.y+(c.to[1]-end.y)*f).toFixed(1)+') rotate('+turn.toFixed(1)+') scale('+c.to[3]+')');
-   c.trail.setAttribute('stroke-dasharray',at.toFixed(1)+' '+(all+20));
-   c.trail.setAttribute('stroke-opacity',at>1?1:0);
-   c.dash.setAttribute('opacity',part>=3?1:.18);
-   c.boxes.forEach(function(x,k){var on=part>=k-.04;x.setAttribute('fill',on?'#0e2a52':'#eaf6fb');c.texts[k].setAttribute('fill',on?'#fff':'#43587a')});
-  });
- }
- function landed(){
-  charts.forEach(function(c){c.jet.setAttribute('transform',c.home);c.trail.removeAttribute('stroke-dasharray');c.trail.removeAttribute('stroke-opacity');c.dash.removeAttribute('opacity');c.all=0});
- }
- function fly(){
-  var t0;
-  cancelAnimationFrame(flying);
-  flying=requestAnimationFrame(function step(now){
-   t0=t0||now;
-   var part=Math.max(0,(now-t0-250)/1150);
-   if(part>=3)return flyTo(3),landed();
-   flyTo(part);flying=requestAnimationFrame(step);
-  });
- }
- again.hidden=!canMove||still.matches;
- still.addEventListener('change',function(){again.hidden=!canMove||still.matches});
- again.addEventListener('click',fly);
- whenSeen(charts[0].svg.parentNode,function(){flyTo(0)},fly);
 
  why.hidden=false;
  why.addEventListener('click',function(){radar.classList.add('live');n=n===3?1:n+1;show();scan()});

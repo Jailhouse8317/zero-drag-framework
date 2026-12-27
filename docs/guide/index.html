@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<!-- Made by tools/build_docs.py. Edit the .md files instead, then run it again. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview: Zero-Drag docs</title>
+<meta name="description" content="The loop, how to start, and when to use something else.">
+<meta name="theme-color" content="#bfe7f6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23bfe7f6'/%3E%3Cpath d='M3 18C3 8 14 7 30 21H8C5 21 3 20 3 18Z' fill='%23f57f22'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../nav.css">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<div class="bar" role="navigation" aria-label="Main"><div>
+ <a class="home" href="../">Zero-Drag</a>
+ <a href="../#how">How it works</a>
+ <a href="../#why-prd">Why a PRD</a>
+ <a href="./" aria-current="page">Docs</a>
+ <a href="../template.html">Template</a>
+ <a href="https://github.com/Jailhouse8317/zero-drag-framework">GitHub</a>
+</div></div>
+<div class="page">
+<aside><nav aria-label="Docs"><p>Start</p><ul><li><a href="./" aria-current=page>Overview</a></li><li><a href="documents.html">Which document, when</a></li></ul><p>Plan and build</p><ul><li><a href="spec-driven-workflow.html">Working from a PRD</a></li><li><a href="planning-time.html">How long a cycle takes</a></li><li><a href="ai-and-3d-printing.html">AI and 3D printing</a></li></ul><p>Test</p><ul><li><a href="measure.html">What to measure</a></li><li><a href="trl.html">How far it goes (TRL)</a></li></ul><p>People and next steps</p><ul><li><a href="check-ins.html">Check-ins and showcases</a></li><li><a href="after-the-prototype.html">After the prototype</a></li></ul><p>Reference</p><ul><li><a href="compare.html">Other frameworks</a></li></ul><p>Templates</p><ul><li><a href="../template.html">Cycle notes (fill in online)</a></li><li><a href="https://github.com/Jailhouse8317/zero-drag-framework/blob/main/templates/prd.md">PRD (on GitHub)</a></li></ul></nav></aside>
+<details class="pick"><summary>All docs pages</summary><nav aria-label="Docs pages"><p>Start</p><ul><li><a href="./" aria-current=page>Overview</a></li><li><a href="documents.html">Which document, when</a></li></ul><p>Plan and build</p><ul><li><a href="spec-driven-workflow.html">Working from a PRD</a></li><li><a href="planning-time.html">How long a cycle takes</a></li><li><a href="ai-and-3d-printing.html">AI and 3D printing</a></li></ul><p>Test</p><ul><li><a href="measure.html">What to measure</a></li><li><a href="trl.html">How far it goes (TRL)</a></li></ul><p>People and next steps</p><ul><li><a href="check-ins.html">Check-ins and showcases</a></li><li><a href="after-the-prototype.html">After the prototype</a></li></ul><p>Reference</p><ul><li><a href="compare.html">Other frameworks</a></li></ul><p>Templates</p><ul><li><a href="../template.html">Cycle notes (fill in online)</a></li><li><a href="https://github.com/Jailhouse8317/zero-drag-framework/blob/main/templates/prd.md">PRD (on GitHub)</a></li></ul></nav></details>
+<main id="top">
+<h1>Overview</h1>
+<p class="lead">The loop, how to start, and when to use something else.</p>
+<div class="toc"><p>On this page</p><ul><li><a href="#-the-loop">The loop</a></li><li><a href="#-quick-start">Quick start</a></li><li><a href="#-ground-rules">Ground rules</a></li><li><a href="#-when-not-to-use-it">When not to use it</a></li></ul></div>
+<h2 id="-the-loop">The loop</h2>
+<p><strong>Research</strong> → <strong>Define</strong> → <strong>Build</strong> → <strong>Check</strong> → <strong>Decide</strong> → <strong>Expand</strong> → repeat</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What you do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Research</strong></td>
+<td>Talk to people and watch the problem happen. Keep asking "why?" until you reach a likely root cause. Ask at least one question that could prove you wrong.</td>
+</tr>
+<tr>
+<td><strong>2. Define</strong></td>
+<td>Write the root cause, your hypothesis and the pass/fail threshold <em>before</em> building. Record how things work today (your baseline). Agree the phases and deadline, and start the <a href="spec-driven-workflow.html">PRD</a>.</td>
+</tr>
+<tr>
+<td><strong>3. Build</strong></td>
+<td>Sketch up to three solution shapes, including at least one that doesn't exist yet. Choose the cheapest one that can test the hypothesis, finish its PRD, then build from it.</td>
+</tr>
+<tr>
+<td><strong>4. Check</strong></td>
+<td>Test it and compare the result with the threshold and baseline. Did it fix the cause or only the symptom?</td>
+</tr>
+<tr>
+<td><strong>5. Decide</strong></td>
+<td>Persevere, pivot or stop, and write down why. Before people rely on it, run the <a href="after-the-prototype.html#-the-upkeep-check">upkeep check</a>.</td>
+</tr>
+<tr>
+<td><strong>6. Expand</strong></td>
+<td>Choose <strong>one</strong> direction: the next TRL, a <a href="after-the-prototype.html#-three-ways-to-expand">related problem, or business exploration</a>. Return to step 1.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="-quick-start">Quick start</h2>
+<ol>
+<li>Pick one problem and find its likely root cause.</li>
+<li>Copy <a href="https://github.com/Jailhouse8317/zero-drag-framework/blob/main/templates/cycle.md"><code>templates/cycle.md</code></a>, or <a href="../template.html">fill it in online</a>.</li>
+<li>Fill in Research and Define <strong>before you build anything</strong>.</li>
+<li>In a team, or if the build has several parts or AI is doing much of it, copy <a href="https://github.com/Jailhouse8317/zero-drag-framework/blob/main/templates/prd.md"><code>templates/prd.md</code></a> too.</li>
+<li>Build, check, decide, and show people what happened.</li>
+</ol>
+<h2 id="-ground-rules">Ground rules</h2>
+<ul>
+<li><strong>Fix the cause, not the symptom.</strong> If the problem would come back, keep asking why.</li>
+<li><strong>Spec before build.</strong> Write down what you are building, and keep it true as things change.</li>
+<li><strong>Tedium or judgment?</strong> Remove tedium. Support human judgment, don't remove it.</li>
+<li><strong>Cheap to build is not cheap to be wrong.</strong> Testing on real people and shipping faults still cost something.</li>
+<li><strong>Stopping is a result.</strong> A cycle that disproves its hypothesis has worked.</li>
+</ul>
+<h2 id="-when-not-to-use-it">When not to use it</h2>
+<ul>
+<li>A failed test could hurt someone, or is hard to reverse.</li>
+<li>Human contact is the point, as in care, teaching or counselling.</li>
+<li>You can't test the idea at a small scale.</li>
+<li>A good solution already exists. Use it.</li>
+<li>The idea is already proven and needs delivery. Use Agile or similar.</li>
+</ul>
+<div class="around"><a class="next" href="documents.html"><span>Next</span>Which document, when</a></div>
+<p class="source">This page comes from <a href="https://github.com/Jailhouse8317/zero-drag-framework/blob/main/README.md">README.md</a> on GitHub.</p>
+</main>
+</div>
+</body>
+</html>

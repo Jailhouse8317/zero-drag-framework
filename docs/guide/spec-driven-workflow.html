@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<!-- Made by tools/build_docs.py. Edit the .md files instead, then run it again. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Working from a PRD: Zero-Drag docs</title>
+<meta name="description" content="Write down what to build, then build from it.">
+<meta name="theme-color" content="#bfe7f6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23bfe7f6'/%3E%3Cpath d='M3 18C3 8 14 7 30 21H8C5 21 3 20 3 18Z' fill='%23f57f22'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../nav.css">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<div class="bar" role="navigation" aria-label="Main"><div>
+ <a class="home" href="../">Zero-Drag</a>
+ <a href="../#how">How it works</a>
+ <a href="../#why-prd">Why a PRD</a>
+ <a href="./" aria-current="page">Docs</a>
+ <a href="../template.html">Template</a>
+ <a href="https://github.com/Jailhouse8317/zero-drag-framework">GitHub</a>
+</div></div>
+<div class="page">
+<aside><nav aria-label="Docs"><p>Start</p><ul><li><a href="./">Overview</a></li><li><a href="documents.html">Which document, when</a></li></ul><p>Plan and build</p><ul><li><a href="spec-driven-workflow.html" aria-current=page>Working from a PRD</a></li><li><a href="planning-time.html">How long a cycle takes</a></li><li><a href="ai-and-3d-printing.html">AI and 3D printing</a></li></ul><p>Test</p><ul><li><a href="measure.html">What to measure</a></li><li><a href="trl.html">How far it goes (TRL)</a></li></ul><p>People and next steps</p><ul><li><a href="check-ins.html">Check-ins and showcases</a></li><li><a href="after-the-prototype.html">After the prototype</a></li></ul><p>Reference</p><ul><li><a href="compare.html">Other frameworks</a></li></ul><p>Templates</p><ul><li><a href="../template.html">Cycle notes (fill in online)</a></li><li><a href="https://github.com/Jailhouse8317/zero-drag-framework/blob/main/templates/prd.md">PRD (on GitHub)</a></li></ul></nav></aside>
+<details class="pick"><summary>All docs pages</summary><nav aria-label="Docs pages"><p>Start</p><ul><li><a href="./">Overview</a></li><li><a href="documents.html">Which document, when</a></li></ul><p>Plan and build</p><ul><li><a href="spec-driven-workflow.html" aria-current=page>Working from a PRD</a></li><li><a href="planning-time.html">How long a cycle takes</a></li><li><a href="ai-and-3d-printing.html">AI and 3D printing</a></li></ul><p>Test</p><ul><li><a href="measure.html">What to measure</a></li><li><a href="trl.html">How far it goes (TRL)</a></li></ul><p>People and next steps</p><ul><li><a href="check-ins.html">Check-ins and showcases</a></li><li><a href="after-the-prototype.html">After the prototype</a></li></ul><p>Reference</p><ul><li><a href="compare.html">Other frameworks</a></li></ul><p>Templates</p><ul><li><a href="../template.html">Cycle notes (fill in online)</a></li><li><a href="https://github.com/Jailhouse8317/zero-drag-framework/blob/main/templates/prd.md">PRD (on GitHub)</a></li></ul></nav></details>
+<main id="top">
+<h1>Working from a PRD</h1>
+<p class="lead">Write down what to build, then build from it.</p>
+<div class="toc"><p>On this page</p><ul><li><a href="#-what-it-is">What it is</a></li><li><a href="#-where-it-came-from">Where it came from</a></li><li><a href="#-why-it-matters-now">Why it matters now</a></li><li><a href="#-what-its-good-for">What it's good for</a></li><li><a href="#-the-prd-is-how-you-do-it">The PRD is how you do it</a></li><li><a href="#-two-documents-two-jobs">Two documents, two jobs</a></li><li><a href="#-how-it-fits-the-loop">How it fits the loop</a></li><li><a href="#-building-with-ai-from-the-prd">Building with AI from the PRD</a></li><li><a href="#-one-central-prd-for-the-team">One central PRD for the team</a></li><li><a href="#-progress-tracker">Progress tracker</a></li><li><a href="#-keep-it-light">Keep it light</a></li></ul></div>
+<p><strong>In short:</strong> spec-driven is the way of working, and the PRD is the document that makes it happen.</p>
+<h2 id="-what-it-is">What it is</h2>
+<p>A spec (short for specification) says what you are building and how you will know it is right. In a spec-driven workflow you write the spec first, then people and AI both build from it and check against it. When the plan changes, you change the spec before the build.</p>
+<p>The opposite is building straight from a chat with AI, one prompt at a time. That is quick to start, but AI fills any gap in your instructions with a guess, and the reasons behind each decision get lost in the chat.</p>
+<h2 id="-where-it-came-from">Where it came from</h2>
+<p>Writing down what you want before building it is an old idea. Zero-Drag didn't invent it.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>When</th>
+<th>What happened</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1970s</strong></td>
+<td>Big software projects wrote long requirements before any code. Even <a href="https://en.wikipedia.org/wiki/Winston_W._Royce">an early paper on this approach</a> warned that getting it right in one pass was risky.</td>
+</tr>
+<tr>
+<td><strong>2001</strong></td>
+<td>The <a href="https://agilemanifesto.org/">Agile Manifesto</a> put working software ahead of heavy documents. Plans got shorter, and teammates filled the gaps by talking.</td>
+</tr>
+<tr>
+<td><strong>2004</strong></td>
+<td><a href="https://doi.org/10.1007/978-3-540-24853-8_12">A research paper</a> on "Specification-Driven Development" combined writing tests first with writing "contracts" for the code.</td>
+</tr>
+<tr>
+<td><strong>Early 2025</strong></td>
+<td><a href="https://en.wikipedia.org/wiki/Vibe_coding">"Vibe coding"</a> got its name: describe what you want, accept what AI gives you, and keep going.</td>
+</tr>
+<tr>
+<td><strong>Mid 2025 on</strong></td>
+<td>Tools such as Amazon's Kiro, GitHub's <a href="https://github.com/github/spec-kit">Spec Kit</a> and <a href="https://github.com/Fission-AI/OpenSpec">OpenSpec</a> put a written spec in front of the AI again.</td>
+</tr>
+</tbody>
+</table></div>
+<p>PRDs changed along the way too. They were often long and fixed before work began. Many are now short and updated as the team learns, which is the kind Zero-Drag uses.</p>
+<p>The term is still settling, and people use it in different ways. <a href="https://www.martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html">This overview on Martin Fowler's site</a> compares some of the tools and their limits.</p>
+<h2 id="-why-it-matters-now">Why it matters now</h2>
+<p><strong>With AI:</strong></p>
+<ul>
+<li><strong>Less guessing.</strong> AI fills gaps with something that looks right. A spec leaves fewer gaps.</li>
+<li><strong>It remembers for you.</strong> A new chat doesn't know what you decided in the last one. The PRD does.</li>
+<li><strong>Building is now the quick part.</strong> You can build the wrong thing in an afternoon, so being clear matters more.</li>
+</ul>
+<p><strong>In a team:</strong></p>
+<ul>
+<li><strong>One plan for every AI.</strong> Each person's AI knows only what that person told it. One PRD gives them all the same picture.</li>
+<li><strong>Parts that fit.</strong> People build at the same time, so the PRD shows who owns what and where the parts meet.</li>
+<li><strong>The reasons stay.</strong> When someone joins, leaves or forgets, the decisions are still written down.</li>
+</ul>
+<h2 id="-what-its-good-for">What it's good for</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Good for</th>
+<th>Less useful for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Building with AI, because it has less to guess</td>
+<td>Quick solo tests, where writing the spec takes longer than building</td>
+</tr>
+<tr>
+<td>Teams, because everyone works from the same plan</td>
+<td>Exploring, when you don't know enough yet to describe what to build</td>
+</tr>
+<tr>
+<td>Builds with several parts that must fit together</td>
+<td>One-off fixes that nobody will change again</td>
+</tr>
+<tr>
+<td>Work that will be changed or handed over later</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Watch out for:</strong> a spec that nobody updates. Once it stops matching the build, it misleads both people and AI. AI can also miss parts of a spec, so always check the result. A spec also doesn't prove that the idea is worth building. That is what the rest of the Zero-Drag cycle is for.</p>
+<h2 id="-the-prd-is-how-you-do-it">The PRD is how you do it</h2>
+<p>You need somewhere to write the spec. In Zero-Drag that is a <strong>PRD</strong> (product requirements document), a type of document that product teams already use. Each idea in the workflow has a place in it:</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Spec-driven idea</th>
+<th>Where it lives in the PRD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Say what you want before building</td>
+<td>Goal and scope</td>
+</tr>
+<tr>
+<td>Leave less to guess</td>
+<td>Parts, with what each must and must not do</td>
+</tr>
+<tr>
+<td>Check against the spec</td>
+<td>The "done when" line for each part</td>
+</tr>
+<tr>
+<td>Ask instead of assuming</td>
+<td>Open questions</td>
+</tr>
+<tr>
+<td>Keep people and AI on the same plan</td>
+<td>Owners and the <a href="#-progress-tracker">progress tracker</a></td>
+</tr>
+<tr>
+<td>Change the spec before the build</td>
+<td>Changes</td>
+</tr>
+</tbody>
+</table></div>
+<p>Some tools split the spec into several files. Zero-Drag keeps it in one short document, often one page, that changes as you learn. Copy <a href="https://github.com/Jailhouse8317/zero-drag-framework/blob/main/templates/prd.md"><code>templates/prd.md</code></a> to start one.</p>
+<h2 id="-two-documents-two-jobs">Two documents, two jobs</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th>Cycle notes</th>
+<th>PRD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Answers</strong></td>
+<td>Is this idea worth it?</td>
+<td>What exactly are we building?</td>
+</tr>
+<tr>
+<td><strong>Holds</strong></td>
+<td>Root cause, hypothesis, baseline, results, decision</td>
+<td>Goal, scope, parts, owners, progress, what "done" means</td>
+</tr>
+<tr>
+<td><strong>Lasts</strong></td>
+<td>One cycle</td>
+<td>As long as the prototype does</td>
+</tr>
+<tr>
+<td><strong>Template</strong></td>
+<td><a href="https://github.com/Jailhouse8317/zero-drag-framework/blob/main/templates/cycle.md"><code>cycle.md</code></a></td>
+<td><a href="https://github.com/Jailhouse8317/zero-drag-framework/blob/main/templates/prd.md"><code>prd.md</code></a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Link them to each other. Copy only the goal and the pass threshold across, so the PRD can be read on its own.</p>
+<h2 id="-how-it-fits-the-loop">How it fits the loop</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What happens to the PRD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Define</strong></td>
+<td>Start it: the problem, the goal, the pass threshold and what is out of scope</td>
+</tr>
+<tr>
+<td><strong>Build</strong></td>
+<td>Choose a solution shape, then finish the parts and what "done" means for each. Build from it, one part at a time, and update the progress tracker as you go</td>
+</tr>
+<tr>
+<td><strong>Check</strong></td>
+<td>Check each part against its "done when" line, then test the whole prototype against the threshold</td>
+</tr>
+<tr>
+<td><strong>Decide</strong></td>
+<td>Persevere: keep it up to date. Pivot: rewrite the parts that changed. Stop: keep it as a record</td>
+</tr>
+<tr>
+<td><strong>Expand</strong></td>
+<td>Update it for the next cycle instead of starting again</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="-building-with-ai-from-the-prd">Building with AI from the PRD</h2>
+<ol>
+<li><strong>Give it the whole PRD,</strong> not just your part, so it can see how the parts fit together.</li>
+<li><strong>Ask for gaps first.</strong> "Read this PRD. What is unclear, missing or contradictory? Don't build yet."</li>
+<li><strong>Build one part at a time.</strong> "Build part 2 only. Don't change the other parts. If the PRD doesn't cover something, ask me."</li>
+<li><strong>Check the result yourself</strong> against that part's "done when" line. Don't rely on the AI saying it is done.</li>
+<li><strong>Change the PRD first, then the build.</strong> If you only fix it in the chat, the next person, or the next chat, won't know.</li>
+</ol>
+<p>This works for physical prototypes too. For a 3D-printed part, write down the sizes, the fit, the material and the load it has to take.</p>
+<h2 id="-one-central-prd-for-the-team">One central PRD for the team</h2>
+<p>A PRD matters most in a team. Without one, each person, and each person's AI, works from a different picture of the project. Keep <strong>one</strong> PRD that everyone works from, and label each part with its owner.</p>
+<ul>
+<li><strong>People</strong> can see who to ask, and where their part meets someone else's.</li>
+<li><strong>AI</strong> can tell whose part is whose while still seeing the whole project. "I own part 2. Which other parts does this change affect?"</li>
+<li><strong>Edit your own part.</strong> If a change affects another part, agree it with that owner first.</li>
+<li><strong>Shared sections,</strong> such as the goal and scope, change only when the team agrees.</li>
+</ul>
+<p>Keep it somewhere with version history, such as a Git repo or a shared document, so you can see what changed and undo it.</p>
+<h2 id="-progress-tracker">Progress tracker</h2>
+<p>The PRD has a progress tracker inside it, so the plan and the progress are in one place. It has one row for each part:</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Part</th>
+<th>Owner</th>
+<th>Status</th>
+<th>Next step, or what is blocking it</th>
+<th>Due</th>
+<th>Updated</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Read the emails</td>
+<td>Builder A</td>
+<td>🟢 Done</td>
+<td>None</td>
+<td>3 Mar</td>
+<td>3 Mar</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Fill in the rows</td>
+<td>Builder B</td>
+<td>🔵 Building</td>
+<td>Add the date column</td>
+<td>6 Mar</td>
+<td>4 Mar</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Flag odd orders</td>
+<td>Office admin</td>
+<td>🔴 Blocked</td>
+<td>Needs part 2 first</td>
+<td>9 Mar</td>
+<td>4 Mar</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>An illustration, not a real project.</em></p>
+<ul>
+<li><strong>Update your own row</strong> when its status changes, and before each check-in.</li>
+<li><strong>Done means checked.</strong> Mark a part 🟢 Done only when someone has checked it against its "done when" line. Until then it is 🟡 Checking.</li>
+<li><strong>Say what is blocking it.</strong> A 🔴 Blocked row should name what it needs, and from whom.</li>
+<li><strong>Start each <a href="check-ins.html#-team-check-ins">team check-in</a> from the tracker.</strong> Go through blocked and overdue rows first, then any PRD changes.</li>
+<li><strong>Let AI read it.</strong> "Read the PRD. What is blocked or overdue, and what should I work on next?" AI can draft an update to your row, but check it is true before you save it.</li>
+</ul>
+<p>The tracker shows how the <strong>build</strong> is going. Results against the pass threshold still go in the cycle notes, because finishing every part doesn't prove that the idea works.</p>
+<h2 id="-keep-it-light">Keep it light</h2>
+<ul>
+<li><strong>Match it to the build.</strong> For a quick solo test, the Define and Build sections of your cycle notes may be enough. In a team, always keep a PRD. Working solo, write one when there are several parts or AI is doing much of the building.</li>
+<li><strong>Write what and why.</strong> Say how only when it matters.</li>
+<li><strong>Leave unknowns as open questions.</strong> Don't invent requirements to fill a section.</li>
+<li><strong>The PRD can change. The threshold shouldn't.</strong> If the pass threshold has to change, write down why and measure again.</li>
+<li><strong>Keep secrets out.</strong> No passwords, keys or real personal data. If the PRD is public, label parts with roles instead of names.</li>
+</ul>
+<div class="around"><a class="prev" href="documents.html"><span>Previous</span>Which document, when</a><a class="next" href="planning-time.html"><span>Next</span>How long a cycle takes</a></div>
+<p class="source">This page comes from <a href="https://github.com/Jailhouse8317/zero-drag-framework/blob/main/docs/spec-driven-workflow.md">docs/spec-driven-workflow.md</a> on GitHub.</p>
+</main>
+</div>
+</body>
+</html>

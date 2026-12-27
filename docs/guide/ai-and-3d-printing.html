@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<!-- Made by tools/build_docs.py. Edit the .md files instead, then run it again. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI and 3D printing: Zero-Drag docs</title>
+<meta name="description" content="Ideas for cheap tests.">
+<meta name="theme-color" content="#bfe7f6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23bfe7f6'/%3E%3Cpath d='M3 18C3 8 14 7 30 21H8C5 21 3 20 3 18Z' fill='%23f57f22'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../nav.css">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<div class="bar" role="navigation" aria-label="Main"><div>
+ <a class="home" href="../">Zero-Drag</a>
+ <a href="../#how">How it works</a>
+ <a href="../#why-prd">Why a PRD</a>
+ <a href="./" aria-current="page">Docs</a>
+ <a href="../template.html">Template</a>
+ <a href="https://github.com/Jailhouse8317/zero-drag-framework">GitHub</a>
+</div></div>
+<div class="page">
+<aside><nav aria-label="Docs"><p>Start</p><ul><li><a href="./">Overview</a></li><li><a href="documents.html">Which document, when</a></li></ul><p>Plan and build</p><ul><li><a href="spec-driven-workflow.html">Working from a PRD</a></li><li><a href="planning-time.html">How long a cycle takes</a></li><li><a href="ai-and-3d-printing.html" aria-current=page>AI and 3D printing</a></li></ul><p>Test</p><ul><li><a href="measure.html">What to measure</a></li><li><a href="trl.html">How far it goes (TRL)</a></li></ul><p>People and next steps</p><ul><li><a href="check-ins.html">Check-ins and showcases</a></li><li><a href="after-the-prototype.html">After the prototype</a></li></ul><p>Reference</p><ul><li><a href="compare.html">Other frameworks</a></li></ul><p>Templates</p><ul><li><a href="../template.html">Cycle notes (fill in online)</a></li><li><a href="https://github.com/Jailhouse8317/zero-drag-framework/blob/main/templates/prd.md">PRD (on GitHub)</a></li></ul></nav></aside>
+<details class="pick"><summary>All docs pages</summary><nav aria-label="Docs pages"><p>Start</p><ul><li><a href="./">Overview</a></li><li><a href="documents.html">Which document, when</a></li></ul><p>Plan and build</p><ul><li><a href="spec-driven-workflow.html">Working from a PRD</a></li><li><a href="planning-time.html">How long a cycle takes</a></li><li><a href="ai-and-3d-printing.html" aria-current=page>AI and 3D printing</a></li></ul><p>Test</p><ul><li><a href="measure.html">What to measure</a></li><li><a href="trl.html">How far it goes (TRL)</a></li></ul><p>People and next steps</p><ul><li><a href="check-ins.html">Check-ins and showcases</a></li><li><a href="after-the-prototype.html">After the prototype</a></li></ul><p>Reference</p><ul><li><a href="compare.html">Other frameworks</a></li></ul><p>Templates</p><ul><li><a href="../template.html">Cycle notes (fill in online)</a></li><li><a href="https://github.com/Jailhouse8317/zero-drag-framework/blob/main/templates/prd.md">PRD (on GitHub)</a></li></ul></nav></details>
+<main id="top">
+<h1>AI and 3D printing</h1>
+<p class="lead">Ideas for cheap tests.</p>
+
+<span id="-prototyping-with-ai-and-3d-printing"></span>
+<p>These are illustrations of what a cycle could look like, not completed results:</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Built with</th>
+<th>Drag</th>
+<th>Cheapest test</th>
+<th>What to measure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AI</strong></td>
+<td>Retyping details from emails into a spreadsheet</td>
+<td>A small AI-written script that fills in the rows for a person to check</td>
+<td>Minutes per batch, wrong entries</td>
+</tr>
+<tr>
+<td><strong>AI</strong></td>
+<td>Answering the same questions again and again</td>
+<td>A simple assistant that drafts replies from an existing FAQ</td>
+<td>Minutes per reply, replies needing correction</td>
+</tr>
+<tr>
+<td><strong>3D printing</strong></td>
+<td>Lining up parts by hand before drilling or gluing</td>
+<td>A printed jig that holds them in place</td>
+<td>Minutes per part, misaligned parts</td>
+</tr>
+<tr>
+<td><strong>3D printing</strong></td>
+<td>Hunting for tools, or putting them back in the wrong place</td>
+<td>A printed holder with a labelled slot for each tool</td>
+<td>Time to find a tool, misplaced tools</td>
+</tr>
+<tr>
+<td><strong>Both</strong></td>
+<td>Checking a reading by hand several times a day</td>
+<td>A sensor in a printed case, with AI-written code that logs it</td>
+<td>Manual checks per day, missed readings</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Two cautions:</strong> check AI output before relying on it, and don't use a printed prototype where a break could hurt someone.</p>
+</blockquote>
+<div class="around"><a class="prev" href="planning-time.html"><span>Previous</span>How long a cycle takes</a><a class="next" href="measure.html"><span>Next</span>What to measure</a></div>
+<p class="source">This page comes from <a href="https://github.com/Jailhouse8317/zero-drag-framework/blob/main/README.md">README.md</a> on GitHub.</p>
+</main>
+</div>
+</body>
+</html>

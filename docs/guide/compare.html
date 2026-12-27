@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<!-- Made by tools/build_docs.py. Edit the .md files instead, then run it again. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Other frameworks: Zero-Drag docs</title>
+<meta name="description" content="How Zero-Drag differs, and which one to use.">
+<meta name="theme-color" content="#bfe7f6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23bfe7f6'/%3E%3Cpath d='M3 18C3 8 14 7 30 21H8C5 21 3 20 3 18Z' fill='%23f57f22'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../nav.css">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<div class="bar" role="navigation" aria-label="Main"><div>
+ <a class="home" href="../">Zero-Drag</a>
+ <a href="../#how">How it works</a>
+ <a href="../#why-prd">Why a PRD</a>
+ <a href="./" aria-current="page">Docs</a>
+ <a href="../template.html">Template</a>
+ <a href="https://github.com/Jailhouse8317/zero-drag-framework">GitHub</a>
+</div></div>
+<div class="page">
+<aside><nav aria-label="Docs"><p>Start</p><ul><li><a href="./">Overview</a></li><li><a href="documents.html">Which document, when</a></li></ul><p>Plan and build</p><ul><li><a href="spec-driven-workflow.html">Working from a PRD</a></li><li><a href="planning-time.html">How long a cycle takes</a></li><li><a href="ai-and-3d-printing.html">AI and 3D printing</a></li></ul><p>Test</p><ul><li><a href="measure.html">What to measure</a></li><li><a href="trl.html">How far it goes (TRL)</a></li></ul><p>People and next steps</p><ul><li><a href="check-ins.html">Check-ins and showcases</a></li><li><a href="after-the-prototype.html">After the prototype</a></li></ul><p>Reference</p><ul><li><a href="compare.html" aria-current=page>Other frameworks</a></li></ul><p>Templates</p><ul><li><a href="../template.html">Cycle notes (fill in online)</a></li><li><a href="https://github.com/Jailhouse8317/zero-drag-framework/blob/main/templates/prd.md">PRD (on GitHub)</a></li></ul></nav></aside>
+<details class="pick"><summary>All docs pages</summary><nav aria-label="Docs pages"><p>Start</p><ul><li><a href="./">Overview</a></li><li><a href="documents.html">Which document, when</a></li></ul><p>Plan and build</p><ul><li><a href="spec-driven-workflow.html">Working from a PRD</a></li><li><a href="planning-time.html">How long a cycle takes</a></li><li><a href="ai-and-3d-printing.html">AI and 3D printing</a></li></ul><p>Test</p><ul><li><a href="measure.html">What to measure</a></li><li><a href="trl.html">How far it goes (TRL)</a></li></ul><p>People and next steps</p><ul><li><a href="check-ins.html">Check-ins and showcases</a></li><li><a href="after-the-prototype.html">After the prototype</a></li></ul><p>Reference</p><ul><li><a href="compare.html" aria-current=page>Other frameworks</a></li></ul><p>Templates</p><ul><li><a href="../template.html">Cycle notes (fill in online)</a></li><li><a href="https://github.com/Jailhouse8317/zero-drag-framework/blob/main/templates/prd.md">PRD (on GitHub)</a></li></ul></nav></details>
+<main id="top">
+<h1>Other frameworks</h1>
+<p class="lead">How Zero-Drag differs, and which one to use.</p>
+
+<h2 id="-how-it-differs-from-other-frameworks">How it differs from other frameworks</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Framework</th>
+<th>Shape</th>
+<th>When you build</th>
+<th>How you judge success</th>
+<th>Best for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Zero-Drag</strong></td>
+<td>Research → Define → Build → Check → Decide → Expand</td>
+<td>Early, after finding the likely root cause and sketching up to three solution shapes</td>
+<td>Does it work, and does it reduce human effort and error?</td>
+<td>Proving a new idea with a prototype, up to TRL 4</td>
+</tr>
+<tr>
+<td><strong>Design Thinking</strong></td>
+<td>Empathize → Define → Ideate → Prototype → Test</td>
+<td>After exploring many ideas</td>
+<td>User feedback on prototypes</td>
+<td>Problems that are unclear or centred on people's needs</td>
+</tr>
+<tr>
+<td><strong>Double Diamond</strong></td>
+<td>Discover → Define → Develop → Deliver</td>
+<td>In the second diamond, once the problem is defined</td>
+<td>Set by each project</td>
+<td>Exploring the problem widely, then the solution</td>
+</tr>
+<tr>
+<td><strong>Lean Startup</strong></td>
+<td>Build → Measure → Learn</td>
+<td>Early, as a minimum viable product</td>
+<td>Chosen for each business assumption</td>
+<td>Testing a business model</td>
+</tr>
+<tr>
+<td><strong>Opportunity Solution Tree</strong></td>
+<td>Outcome → Opportunities → Solutions → Tests</td>
+<td>When testing assumptions behind a solution</td>
+<td>Progress on a chosen outcome</td>
+<td>Choosing between many opportunities</td>
+</tr>
+<tr>
+<td><strong>Agile</strong></td>
+<td>Short, repeated delivery cycles</td>
+<td>Continuously</td>
+<td>Working product and user feedback</td>
+<td>Delivering and improving a product</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The main difference:</strong> Design Thinking and Double Diamond explore widely before narrowing down. Zero-Drag looks for the root cause, then lets a cheap build do more of the learning. The trade-off is that you can build the wrong thing quickly, which is why the threshold is set first and stopping counts as a result.</p>
+<p><strong>Zero-Drag or Lean Startup?</strong> Zero-Drag asks "can this idea work, and does it help?" Lean Startup asks "is there a business in it?" Zero-Drag can start exploring the business side, but if the whole business model is uncertain, use Lean Startup.</p>
+<p>These are simplified summaries, and teams adapt all of them. See <a href="https://github.com/Jailhouse8317/zero-drag-framework/blob/main/COMPARISON.md">COMPARISON.md</a> for what Zero-Drag borrows from each.</p>
+<h2 id="-which-should-i-use">Which should I use?</h2>
+<ul>
+<li><strong>A new idea that needs proof, with a cause you can investigate and test at small scale:</strong> Zero-Drag.</li>
+<li><strong>Testing a whole business model, including pricing and growth:</strong> Lean Startup.</li>
+<li><strong>Many competing opportunities for one outcome:</strong> Opportunity Solution Tree.</li>
+<li><strong>You need to understand people's needs in depth first:</strong> Design Thinking.</li>
+<li><strong>Both the problem and the solution need wide exploration:</strong> Double Diamond.</li>
+<li><strong>You know what to build and need to deliver it:</strong> Agile.</li>
+</ul>
+<div class="around"><a class="prev" href="after-the-prototype.html"><span>Previous</span>After the prototype</a></div>
+<p class="source">This page comes from <a href="https://github.com/Jailhouse8317/zero-drag-framework/blob/main/README.md">README.md</a> and <a href="https://github.com/Jailhouse8317/zero-drag-framework/blob/main/COMPARISON.md">COMPARISON.md</a> on GitHub.</p>
+</main>
+</div>
+</body>
+</html>

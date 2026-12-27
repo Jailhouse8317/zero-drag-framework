@@ -11,7 +11,9 @@
 <meta property="og:url" content="https://jailhouse8317.github.io/zero-drag-framework/template.html">
 <meta name="theme-color" content="#bfe7f6">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23bfe7f6'/%3E%3Cpath d='M3 18C3 8 14 7 30 21H8C5 21 3 20 3 18Z' fill='%23f57f22'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="nav.css">
 <style>
+.bar{position:static}
 @font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 :root{--sky:#bfe7f6;--navy:#0e2a52;--air:#2f80b9;--wing:#f57f22;--rust:#b9500a;--pale:#eaf6fb;--soft:#43587a;--line:#a9cbdc;--edge:#5c7f99}
 *{box-sizing:border-box}
@@ -113,6 +115,14 @@ footer .btn.alt{--edge:#7fa0c4}
 </style>
 </head>
 <body>
+<div class="bar" role="navigation" aria-label="Main"><div>
+ <a class="home" href="./">Zero-Drag</a>
+ <a href="./#how">How it works</a>
+ <a href="./#why-prd">Why a PRD</a>
+ <a href="guide/">Docs</a>
+ <a href="./template.html" aria-current="page">Template</a>
+ <a href="https://github.com/Jailhouse8317/zero-drag-framework">GitHub</a>
+</div></div>
 <header><div class="wrap">
  <a class="btn alt back" href="./"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M19 11H4M10 4l-7 7 7 7"></path></svg>Back to Zero-Drag</a>
  <h1>Cycle template</h1>

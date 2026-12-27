@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<!-- Made by tools/build_docs.py. Edit the .md files instead, then run it again. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check-ins and showcases: Zero-Drag docs</title>
+<meta name="description" content="Who to talk to, and when.">
+<meta name="theme-color" content="#bfe7f6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23bfe7f6'/%3E%3Cpath d='M3 18C3 8 14 7 30 21H8C5 21 3 20 3 18Z' fill='%23f57f22'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../nav.css">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<div class="bar" role="navigation" aria-label="Main"><div>
+ <a class="home" href="../">Zero-Drag</a>
+ <a href="../#how">How it works</a>
+ <a href="../#why-prd">Why a PRD</a>
+ <a href="./" aria-current="page">Docs</a>
+ <a href="../template.html">Template</a>
+ <a href="https://github.com/Jailhouse8317/zero-drag-framework">GitHub</a>
+</div></div>
+<div class="page">
+<aside><nav aria-label="Docs"><p>Start</p><ul><li><a href="./">Overview</a></li><li><a href="documents.html">Which document, when</a></li></ul><p>Plan and build</p><ul><li><a href="spec-driven-workflow.html">Working from a PRD</a></li><li><a href="planning-time.html">How long a cycle takes</a></li><li><a href="ai-and-3d-printing.html">AI and 3D printing</a></li></ul><p>Test</p><ul><li><a href="measure.html">What to measure</a></li><li><a href="trl.html">How far it goes (TRL)</a></li></ul><p>People and next steps</p><ul><li><a href="check-ins.html" aria-current=page>Check-ins and showcases</a></li><li><a href="after-the-prototype.html">After the prototype</a></li></ul><p>Reference</p><ul><li><a href="compare.html">Other frameworks</a></li></ul><p>Templates</p><ul><li><a href="../template.html">Cycle notes (fill in online)</a></li><li><a href="https://github.com/Jailhouse8317/zero-drag-framework/blob/main/templates/prd.md">PRD (on GitHub)</a></li></ul></nav></aside>
+<details class="pick"><summary>All docs pages</summary><nav aria-label="Docs pages"><p>Start</p><ul><li><a href="./">Overview</a></li><li><a href="documents.html">Which document, when</a></li></ul><p>Plan and build</p><ul><li><a href="spec-driven-workflow.html">Working from a PRD</a></li><li><a href="planning-time.html">How long a cycle takes</a></li><li><a href="ai-and-3d-printing.html">AI and 3D printing</a></li></ul><p>Test</p><ul><li><a href="measure.html">What to measure</a></li><li><a href="trl.html">How far it goes (TRL)</a></li></ul><p>People and next steps</p><ul><li><a href="check-ins.html" aria-current=page>Check-ins and showcases</a></li><li><a href="after-the-prototype.html">After the prototype</a></li></ul><p>Reference</p><ul><li><a href="compare.html">Other frameworks</a></li></ul><p>Templates</p><ul><li><a href="../template.html">Cycle notes (fill in online)</a></li><li><a href="https://github.com/Jailhouse8317/zero-drag-framework/blob/main/templates/prd.md">PRD (on GitHub)</a></li></ul></nav></details>
+<main id="top">
+<h1>Check-ins and showcases</h1>
+<p class="lead">Who to talk to, and when.</p>
+
+<p>Solo, run one loop at a time. In a team, several people can run loops in parallel. The shared metric makes results comparable, but it does not choose priorities, so keep a short shared list of who is testing what and go through it at each check-in.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th>Team check-in</th>
+<th>Stakeholder and customer showcase</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Who</strong></td>
+<td>People working on the cycles</td>
+<td>People who use, pay for, approve or are affected by the fix</td>
+</tr>
+<tr>
+<td><strong>When</strong></td>
+<td>On a regular schedule</td>
+<td>When a checkpoint is met, or on the agreed deadline, whichever comes first</td>
+</tr>
+<tr>
+<td><strong>Purpose</strong></td>
+<td>Stay on track and remove blockers</td>
+<td>Show something real, get feedback and agree decisions</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="-team-check-ins">Team check-ins</h2>
+<p>Hold a short, regular check-in while cycles are running, so problems surface before the check date. Weekly for about 15 minutes is a good start. For cycles of only a few days, one midway is enough. If you work solo, do it with your cycle notes.</p>
+<p>If the team has a <a href="spec-driven-workflow.html#-progress-tracker">PRD</a>, have everyone update their row in its progress tracker first, and start from there. For each running cycle, ask:</p>
+<ol>
+<li><strong>Progress:</strong> which step is it on, and what changed since last time?</li>
+<li><strong>Blockers:</strong> what is in the way, and who can help?</li>
+<li><strong>Changes:</strong> have the requirements, users or risks changed? If so, update the <a href="spec-driven-workflow.html">PRD</a> first.</li>
+<li><strong>Next move:</strong> continue, adjust, or stop early?</li>
+</ol>
+<p>Leave with one next action and one owner for each cycle.</p>
+<ul>
+<li><strong>Adjust the plan, not the goalposts.</strong> You can change the build, scope or dates. If the pass/fail threshold has to change, write down why and measure again.</li>
+<li><strong>Keep meetings from becoming drag.</strong> If there is nothing to decide, send a short written update instead.</li>
+<li><strong>Keep fixes in view.</strong> Once a month, look at fixes already in use and any upkeep reviews that are due.</li>
+</ul>
+<h2 id="-stakeholder-and-customer-showcases">Stakeholder and customer showcases</h2>
+<p>Agree the checkpoints and deadline in step 2, so everyone knows when they will see something. Useful checkpoints are:</p>
+<ul>
+<li><strong>Build ready:</strong> show the working prototype before testing it.</li>
+<li><strong>Results in:</strong> show the result against the baseline and threshold, including what didn't work.</li>
+<li><strong>Before rollout:</strong> show the upkeep check and agree who owns the fix.</li>
+</ul>
+<p>Small cycles may need only one. At each showcase, show the real thing where you can, ask for feedback, and confirm any decision you need.</p>
+<ul>
+<li><strong>If the deadline arrives first,</strong> show what you have, say what isn't done, and agree the next step.</li>
+<li><strong>Don't wait for a checkpoint</strong> if something affects them now, such as a security problem, a missed deadline or a big change in cost or scope.</li>
+<li><strong>This doesn't replace research or testing.</strong> You still talk to users in step 1 and test with them in step 4.</li>
+</ul>
+<div class="around"><a class="prev" href="trl.html"><span>Previous</span>How far it goes (TRL)</a><a class="next" href="after-the-prototype.html"><span>Next</span>After the prototype</a></div>
+<p class="source">This page comes from <a href="https://github.com/Jailhouse8317/zero-drag-framework/blob/main/docs/check-ins-and-showcases.md">docs/check-ins-and-showcases.md</a> on GitHub.</p>
+</main>
+</div>
+</body>
+</html>
