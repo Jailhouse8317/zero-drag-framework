@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zero-Drag: a prototype-first framework for proving new ideas</title>
+<meta name="description" content="Find the root cause, build the cheapest thing that could prove you wrong, measure it, then show people the result.">
+<meta property="og:title" content="Zero-Drag">
+<meta property="og:description" content="A fast, prototype-first framework for proving new ideas.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jailhouse8317.github.io/zero-drag-framework/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230f4a5a'/%3E%3Cpath d='M4 16C4 6 14 8 29 16C14 24 4 26 4 16Z' fill='%23ffc93c'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--tunnel:#0f4a5a;--deep:#08303b;--smoke:#d9ebee;--body:#ffc93c;--paper:#fff;--ink:#12292f;--soft:#4a6169;--line:#bfd2d6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 Archivo,system-ui,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+h1,h2{font-stretch:125%;font-weight:750;text-wrap:balance;margin:0}
+h2{font-size:clamp(1.6rem,3.6vw,2.4rem);line-height:1.12;letter-spacing:-.015em}
+h3{font-size:1.25rem;line-height:1.3;font-weight:700;margin:0}
+p{margin:0;max-width:64ch}
+p+p{margin-top:1em}
+a{color:#0b6076;text-underline-offset:.18em}
+:focus-visible{outline:3px solid var(--body);outline-offset:3px;box-shadow:0 0 0 3px var(--deep)}
+
+.hero{background:var(--tunnel);color:#fff;overflow:hidden}
+.hero h1{font-size:clamp(2.9rem,11.4vw,8.6rem);line-height:.95;letter-spacing:-.02em;font-weight:800;padding-top:clamp(36px,6vw,72px);white-space:nowrap}
+.hero .lead{font-size:clamp(1.15rem,2.2vw,1.45rem);line-height:1.45;margin-top:22px;max-width:44ch}
+.tunnel{display:block;width:100%;height:clamp(230px,34vw,430px);margin-top:12px}
+.tunnel .s{fill:none;stroke:var(--smoke);stroke-width:1.6;opacity:.62}
+.tunnel .b{fill:var(--body)}
+.tunnel text{fill:#fff;font:650 21px Archivo,sans-serif}
+.dial{display:grid;grid-template-columns:auto minmax(0,420px) auto;gap:16px;align-items:center;justify-content:start;font-weight:600}
+.dial input{width:100%;height:32px;accent-color:var(--body);cursor:pointer}
+.note{color:var(--smoke);margin-top:8px}
+.go{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;padding:30px 0 clamp(40px,6vw,64px)}
+.btn{background:var(--body);color:var(--deep);font-weight:700;padding:13px 22px;text-decoration:none}
+.btn:hover{background:#fff}
+.go a:not(.btn),footer a{color:#fff}
+
+.sec{padding-top:clamp(56px,8vw,104px);padding-bottom:clamp(56px,8vw,104px)}
+.why{display:grid;grid-template-columns:5fr 6fr;gap:28px 64px}
+.loop{background:#e8f1f3}
+.intro{margin-top:16px}
+.steps{list-style:none;margin:40px 0 0;padding:0}
+.steps li{display:grid;grid-template-columns:52px 5fr 5fr;gap:8px 32px;padding:24px 0;border-top:1px solid #a9c2c8}
+.num{font-size:1.9rem;font-weight:800;font-stretch:125%;line-height:1;color:var(--tunnel)}
+.steps h3+p{margin-top:6px}
+.eg{color:var(--soft);border-left:4px solid var(--body);padding-left:18px;align-self:start}
+.back{border-top:1px solid #a9c2c8;padding-top:22px;font-weight:650;max-width:none}
+
+.scale{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin:36px 0 0;padding:0;list-style:none}
+.scale li{padding:10px 12px;font-weight:800;font-stretch:125%;font-size:1.2rem;background:#e8f1f3;color:var(--soft)}
+.scale .in{background:var(--tunnel);color:#fff}
+.keys{display:grid;grid-template-columns:4fr 5fr;gap:12px 4px;margin-top:14px}
+.keys p{padding-right:24px;margin:0}
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:40px 64px;border-top:1px solid var(--line)}
+.fit ul{margin:20px 0 0;padding-left:1.15em}
+.fit li+li{margin-top:10px}
+footer{background:var(--deep);color:#fff}
+footer .sec{padding-top:clamp(56px,8vw,104px);padding-bottom:40px}
+footer p{margin-top:16px}
+footer .go{padding-bottom:36px}
+footer small{font-size:.94rem;color:var(--smoke)}
+@media(max-width:760px){
+ .why,.fit{grid-template-columns:1fr}
+ .steps li{grid-template-columns:40px 1fr}
+ .eg{grid-column:2;margin-top:6px}
+ .scale li{padding:8px 0;text-align:center;font-size:1rem}
+ .tunnel{height:250px}
+ .dial{gap:10px;font-size:.95rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="wrap">
+  <h1>Zero-Drag</h1>
+  <p class="lead">A fast, prototype-first framework for proving new ideas. Find the root cause, build the cheapest thing that could prove you wrong, measure it, then show people the result.</p>
+ </div>
+ <svg class="tunnel" id="tunnel" role="img" aria-label="Air flowing past a shape. A blunt block leaves a wake of retyping, chasing, checking, waiting and redoing. A streamlined shape leaves none."></svg>
+ <div class="wrap">
+  <div class="dial" id="dial" hidden>
+   <label for="shape">Today</label>
+   <input id="shape" type="range" min="0" max="100" value="0" aria-label="Reduce the drag, from today to after the fix">
+   <span>After the fix</span>
+  </div>
+  <p class="note">Drag is the avoidable human effort and human error that a problem causes.</p>
+  <div class="go">
+   <a class="btn" href="https://github.com/Jailhouse8317/zero-drag-framework">Read the framework on GitHub</a>
+   <a href="https://github.com/Jailhouse8317/zero-drag-framework/blob/main/templates/cycle.md">Get the cycle template</a>
+  </div>
+ </div>
+</header>
+
+<main>
+<section class="sec"><div class="wrap why">
+ <h2>Months of discussion often end in a band-aid fix</h2>
+ <div>
+  <p>Design Thinking and Double Diamond can feel slow, with a lot of back and forth. People often don’t know what they want. They reach for solutions that already exist, or look only at the surface and miss what is causing the problem.</p>
+  <p>AI and 3D printing have made prototypes much faster and cheaper to build. So build a small version and see whether it works.</p>
+ </div>
+</div></section>
+
+<section class="sec loop"><div class="wrap">
+ <h2>One cycle, six steps</h2>
+ <p class="intro">The yellow lines follow one example: someone retypes details from emails into a spreadsheet. It is an illustration, not a completed result.</p>
+ <ol class="steps">
+  <li><span class="num" aria-hidden="true">1</span><div><h3>Research</h3><p>Watch the problem happen. Keep asking why until you reach a likely root cause.</p></div><p class="eg">The details arrive as free text, so a person has to read and copy every one.</p></li>
+  <li><span class="num" aria-hidden="true">2</span><div><h3>Define</h3><p>Write the hypothesis and the pass/fail threshold before you build. Record how things work today.</p></div><p class="eg">Time a few batches and count the wrong entries. Agree how much the time must fall, with no extra errors.</p></li>
+  <li><span class="num" aria-hidden="true">3</span><div><h3>Build</h3><p>Sketch up to three solutions. Build the cheapest one that can test the hypothesis.</p></div><p class="eg">A small AI-written script fills in the rows, and a person checks them.</p></li>
+  <li><span class="num" aria-hidden="true">4</span><div><h3>Check</h3><p>Compare the result with the threshold. Did it fix the cause, or only the symptom?</p></div><p class="eg">Run the same kind of batches. Compare minutes per batch and wrong entries.</p></li>
+  <li><span class="num" aria-hidden="true">5</span><div><h3>Decide</h3><p>Persevere, pivot or stop, and write down why. Count the effort of keeping the fix working.</p></div><p class="eg">If fixing the script’s mistakes takes as long as retyping did, pivot or stop.</p></li>
+  <li><span class="num" aria-hidden="true">6</span><div><h3>Expand</h3><p>Choose one direction: prove the next part, take on a related problem, or explore the business side.</p></div><p class="eg">Test whether another team with the same problem would use it.</p></li>
+ </ol>
+ <p class="back">Then go back to step 1. Stopping counts too: a cycle that disproves its hypothesis has worked.</p>
+</div></section>
+
+<section class="sec"><div class="wrap">
+ <h2>It takes an idea as far as a lab prototype</h2>
+ <p class="intro">Technology Readiness Levels (TRLs) run from 1 to 9 and describe how mature a technology is. Zero-Drag covers the first four, usually over several cycles.</p>
+ <ol class="scale" aria-label="TRL 1 to 9. Zero-Drag covers 1 to 4."><li class="in">1</li><li class="in">2</li><li class="in">3</li><li class="in">4</li><li>5</li><li>6</li><li>7</li><li>8</li><li>9</li></ol>
+ <div class="keys"><p><strong>Zero-Drag, 1 to 4.</strong> From basic principles to a small-scale prototype working in the lab.</p><p><strong>Beyond Zero-Drag, 5 to 9.</strong> Realistic conditions, then real use. Hand over to engineering and product development.</p></div>
+</div></section>
+
+<section><div class="wrap"><div class="fit sec">
+ <div><h2>Use it when</h2><ul><li>Nobody knows the solution yet.</li><li>You can look into the cause of the problem.</li><li>You can test the idea cheaply, at a small scale.</li><li>You need a working prototype to back up your vision.</li></ul></div>
+ <div><h2>Skip it when</h2><ul><li>A failed test could hurt someone or is hard to reverse.</li><li>Human contact is the point, as in care, teaching or counselling.</li><li>A good solution already exists. Use it.</li><li>The idea is proven and needs delivery. Use Agile or similar.</li></ul></div>
+</div></div></section>
+</main>
+
+<footer><div class="wrap sec">
+ <h2>Try one cycle</h2>
+ <p>Pick one problem, copy the template, and fill in Research and Define before you build anything.</p>
+ <p>This is an early version with no completed cycles published yet. If you run one, share it on GitHub, even if it fails.</p>
+ <div class="go"><a class="btn" href="https://github.com/Jailhouse8317/zero-drag-framework/blob/main/templates/cycle.md">Get the cycle template</a><a href="https://github.com/Jailhouse8317/zero-drag-framework/tree/main/examples">Share a cycle</a></div>
+ <small>Free to use, adapt and share under <a href="https://github.com/Jailhouse8317/zero-drag-framework/blob/main/LICENSE">CC BY 4.0</a>, with credit.</small>
+</div></footer>
+
+<script>
+(function(){
+ var svg=document.getElementById('tunnel'),dial=document.getElementById('shape'),NS='http://www.w3.org/2000/svg';
+ var words=['retyping','chasing','checking','waiting','redoing'],H=400,C=200,B=88;
+ document.getElementById('dial').hidden=false;
+ function mix(a,b,t){return a+(b-a)*t}
+ function draw(){
+  var t=dial.value/100,small=svg.clientWidth<760,W=small?620:1400,x0=small?60:250;
+  var len=mix(small?130:170,small?440:640,t),x1=x0+len;
+  svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  svg.setAttribute('preserveAspectRatio','xMidYMid slice');
+  while(svg.firstChild)svg.removeChild(svg.firstChild);
+  function half(u){ // half-height of the shape, nose u=0 to tail u=1
+   if(u<=0||u>=1)return 0;
+   var block=Math.pow(1-Math.pow(Math.abs(2*u-1),9),1/9);
+   var tear=(.2969*Math.sqrt(u)-.126*u-.3516*u*u+.2843*u*u*u-.1036*u*u*u*u)*10;
+   return B*mix(block,tear,t);
+  }
+  function edge(x){ // where the air is pushed to, including the wake
+   var h=half((x-x0)/len);
+   if(x>x0+len*.5)h=Math.max(h,(1-t)*B*Math.exp(-Math.max(0,x-x1)/1500));
+   return h;
+  }
+  var step=8,E=[],x,i,k;
+  for(x=-80;x<=W+80;x+=step)E.push(edge(x)*1.1);
+  for(k=0;k<3;k++)E=E.map(function(v,i){return ((E[i-1]||0)+v+(E[i+1]===undefined?v:E[i+1]))/3});
+  for(i=-11;i<=11;i++){
+   if(!i)continue;
+   var y0=i*17-Math.sign(i)*8,d='';
+   E.forEach(function(e,n){
+    var X=-80+n*step,y=Math.sign(y0)*Math.sqrt(y0*y0+e*e);
+    var wake=Math.max(0,Math.min(1,(X-x1)/260))*(1-t)*Math.exp(-Math.abs(y0)/70);
+    y+=wake*20*Math.sin(X/38+i*1.3);
+    d+=(n?'L':'M')+X+' '+(C+y).toFixed(1);
+   });
+   add('path',{d:d,'class':'s'});
+  }
+  var top='',bot='';
+  for(i=0;i<=120;i++){var u=(1-Math.cos(Math.PI*i/120))/2,q=half(u),px=(x0+u*len).toFixed(1);
+   top+=(i?'L':'M')+px+' '+(C-q).toFixed(1);bot='L'+px+' '+(C+q).toFixed(1)+bot}
+  add('path',{d:top+bot+'Z','class':'b'});
+  var pos=small?[[40,-38],[190,-30],[60,8],[215,22],[80,54]]:[[60,-34],[250,18],[430,-26],[620,24],[800,-16]];
+  words.forEach(function(w,n){
+   var gone=Math.max(0,Math.min(1,(t-.08-(words.length-1-n)*.13)/.13));
+   if(gone>=1)return;
+   var e=add('text',{x:x1+pos[n][0]+gone*50,y:C+pos[n][1]+7,opacity:1-gone});
+   e.textContent=w;
+  });
+ }
+ function add(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e}
+ dial.addEventListener('input',draw);addEventListener('resize',draw);draw();
+})();
+</script>
+</body>
+</html>
