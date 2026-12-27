@@ -90,10 +90,42 @@ button.btn{border:0;font-family:inherit;font-size:inherit;line-height:inherit;cu
 .climb{display:block;width:100%;height:auto;margin-top:30px}
 .narrow{display:none}
 .preflight{display:grid;grid-template-columns:4fr 3fr;gap:30px 56px;margin-top:30px}
-.checks{border-bottom:1px solid var(--line)}
+.checks{display:grid;grid-auto-rows:1fr;border-bottom:1px solid var(--line)}
 .checks label{display:flex;gap:18px;align-items:center;min-height:66px;padding:8px 0;border-top:1px solid var(--line);font-size:1.12rem;line-height:1.4;cursor:pointer}
 .checks input{flex:none;width:28px;height:28px;margin:0;accent-color:var(--navy);cursor:pointer}
-.clear{display:flex;flex-direction:column;justify-content:center;gap:10px;min-height:190px;padding:30px;background:var(--sky)}
+.clear{display:flex;flex-direction:column;background:var(--sky)}
+#status{flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px;min-height:138px;padding:20px 28px 24px}
+.deck{display:block;width:100%;height:auto}
+.deck g[class]{transform-origin:0 0;transition:transform .45s ease,opacity .3s ease}
+.lf{transform:rotate(-7deg)}.lb{transform:rotate(9deg)}
+.af{transform:rotate(14deg)}.af2{transform:rotate(-24deg)}
+.ab{transform:rotate(-8deg)}.ab2{transform:rotate(-14deg)}
+.burn{opacity:0;transform-origin:-82px 2px;transform:scaleX(.3);transition:transform .4s ease,opacity .3s ease}
+/* 1: checks the deck. 2: both arms up. 3: returns the salute. 4: lunges and points, and the jet goes */
+.clear[data-done="1"] .af{transform:rotate(-92deg)}
+.clear[data-done="1"] .af2{transform:rotate(0)}
+.clear[data-done="2"] .af{transform:rotate(-158deg)}
+.clear[data-done="2"] .af2{transform:rotate(-14deg)}
+.clear[data-done="2"] .ab{transform:rotate(158deg)}
+.clear[data-done="2"] .ab2{transform:rotate(14deg)}
+.clear[data-done="3"] .af{transform:rotate(-104deg)}
+.clear[data-done="3"] .af2{transform:rotate(-118deg)}
+.clear[data-done="3"] .burn{opacity:1;transform:scaleX(.7)}
+.clear[data-done="4"] .man{transform:translate(4px,20px)}
+.clear[data-done="4"] .body{transform:rotate(38deg)}
+.clear[data-done="4"] .head{transform:rotate(-30deg)}
+.clear[data-done="4"] .lf{transform:rotate(-80deg)}
+.clear[data-done="4"] .lf2{transform:rotate(80deg)}
+.clear[data-done="4"] .lb{transform:rotate(50deg)}
+.clear[data-done="4"] .lb2{transform:rotate(12deg)}
+.clear[data-done="4"] .af{transform:rotate(-136deg)}
+.clear[data-done="4"] .af2{transform:rotate(0)}
+.clear[data-done="4"] .ab{transform:rotate(30deg)}
+.clear[data-done="4"] .ab2{transform:rotate(-20deg)}
+.clear[data-done="4"] .burn{opacity:1;transform:scaleX(1)}
+.clear[data-done="4"] .jet{transform:translate(262px,-62px) rotate(-14deg) scale(.62);animation:launch 1.5s .45s backwards}
+@keyframes launch{0%{transform:none;animation-timing-function:cubic-bezier(.6,0,.9,.7)}55%{transform:translate(170px,0);animation-timing-function:cubic-bezier(.2,.5,.5,1)}100%{transform:translate(262px,-62px) rotate(-14deg) scale(.62)}}
+.clear[data-done="4"] .gear{opacity:0;transition-delay:1.2s}
 .clear strong{font-size:1.85rem;font-stretch:125%;font-weight:750;line-height:1.15}
 .clear.go-ahead{background:var(--navy);color:#fff}
 .clear a{color:inherit}
@@ -110,7 +142,7 @@ footer small{font-size:.94rem;color:#d5e6f2}
  .blips{font-size:24px}
  .wide{display:none}
  .narrow{display:block}
- .clear{min-height:215px}
+ #status{min-height:172px}
  #verdict{min-height:0}
  .found{display:none}
  .radar{gap:24px}
@@ -121,7 +153,7 @@ footer small{font-size:.94rem;color:#d5e6f2}
  .tunnel{height:250px}
  .dial{gap:10px;font-size:.95rem}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.live .sweep,.live .r2,.live .r3{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.live .sweep,.live .r2,.live .r3,.deck g[class],.deck .burn,.clear[data-done="4"] .jet{transition:none;animation:none}}
 </style>
 </head>
 <body>
@@ -230,7 +262,29 @@ footer small{font-size:.94rem;color:#d5e6f2}
    <label><input type="checkbox" autocomplete="off">I can test the idea cheaply, at a small scale.</label>
    <label><input type="checkbox" autocomplete="off">A failed test won’t hurt anyone and is easy to undo.</label>
   </div>
-  <div class="clear" id="clear" aria-live="polite"><strong>4 checks to go</strong><span>If one can’t be ticked, Zero-Drag isn’t the right fit yet.</span></div>
+  <div class="clear" id="clear">
+   <svg class="deck" viewBox="0 0 460 190" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0 0H460V190H0Z" fill="#eaf6fb"></path><path d="M0 86H460V120H0Z" fill="#2f80b9"></path><path d="M0 116H460V190H0Z" fill="#a9cbdc"></path>
+    <path d="M0 134H460" stroke="#fff" stroke-width="5"></path><path d="M12 180H448" stroke="#f57f22" stroke-width="4" stroke-dasharray="26 20"></path>
+    <g transform="translate(118 103)"><g class="jet">
+     <path class="burn" d="M-82 -5L-116 2L-82 9Z" fill="#f57f22"></path>
+     <g class="gear" stroke="#0e2a52" stroke-width="4"><path d="M58 12V24M-34 12V24"></path><circle cx="58" cy="26" r="4.5" fill="#0e2a52"></circle><circle cx="-34" cy="26" r="4.5" fill="#0e2a52"></circle></g>
+     <path d="M98 7C82 0 64 -5 48 -7L10 -11H-30L-60 -42H-77L-70 -9L-84 -6V9L-60 14H62C78 13 90 11 98 7Z" fill="#0e2a52"></path>
+     <path d="M52 -6C42 -20 20 -22 8 -10Z" fill="#7fc0de" stroke="#0e2a52" stroke-width="2.5"></path><path d="M16 4L-34 11H-58L-22 1Z" fill="#7fc0de"></path>
+    </g></g>
+    <g transform="translate(318 124)"><g class="man">
+     <g transform="translate(-4 0)"><g class="lb"><path d="M0 0V24" stroke="#0e2a52" stroke-width="9.5"></path><g transform="translate(0 24)"><g class="lb2"><path d="M0 0V20" stroke="#0e2a52" stroke-width="9.5"></path><path d="M-1 23H7" stroke="#0e2a52" stroke-width="9"></path></g></g></g></g>
+     <g class="body">
+      <g transform="translate(-2 -31)"><g class="ab"><path d="M0 0V18" stroke="#0e2a52" stroke-width="7.5"></path><g transform="translate(0 18)"><g class="ab2"><path d="M0 0V15" stroke="#0e2a52" stroke-width="7.5"></path><circle cy="20" r="5.4" fill="#fff" stroke="#0e2a52" stroke-width="1.6"></circle></g></g></g></g>
+      <path d="M-8 1L-10 -31Q-9 -37 0 -37Q9 -37 10 -31L8 1Z" fill="#f57f22" stroke="#0e2a52" stroke-width="2"></path><path d="M-9 -15H9" stroke="#fff" stroke-width="4.5" stroke-linecap="butt"></path>
+      <g transform="translate(0 -38)"><g class="head"><circle cy="-11" r="10.5" fill="#0e2a52"></circle><path d="M-11 -12A11 11 0 0 1 11 -12Z" fill="#f57f22" stroke="#0e2a52" stroke-width="2"></path><path d="M3 -8.500H11" stroke="#bfe7f6" stroke-width="5"></path><circle cx="-4" cy="-8" r="3.6" fill="#f57f22" stroke="#0e2a52" stroke-width="2"></circle></g></g>
+      <g transform="translate(1 -31)"><g class="af"><path d="M0 0V18" stroke="#0e2a52" stroke-width="7.5"></path><g transform="translate(0 18)"><g class="af2"><path d="M0 0V15" stroke="#0e2a52" stroke-width="7.5"></path><circle cy="20" r="5.4" fill="#fff" stroke="#0e2a52" stroke-width="1.6"></circle></g></g></g></g>
+     </g>
+     <g transform="translate(4 0)"><g class="lf"><path d="M0 0V24" stroke="#0e2a52" stroke-width="9.5"></path><g transform="translate(0 24)"><g class="lf2"><path d="M0 0V20" stroke="#0e2a52" stroke-width="9.5"></path><path d="M-1 23H7" stroke="#0e2a52" stroke-width="9"></path></g></g></g></g>
+    </g></g>
+   </svg>
+   <div id="status" aria-live="polite"><strong>4 checks to go</strong><span>If one can’t be ticked, Zero-Drag isn’t the right fit yet.</span></div>
+  </div>
  </div>
  <h3 class="ground">Stay on the ground when</h3>
  <ul class="stay"><li>Human contact is the point, as in care, teaching or counselling.</li><li>A good solution already exists. Use it.</li><li>The idea is proven and needs delivery. Use Agile or similar.</li></ul>
@@ -322,11 +376,12 @@ footer small{font-size:.94rem;color:#d5e6f2}
  why.addEventListener('click',function(){radar.classList.add('live');n=n===3?1:n+1;show()});
  show();
 
- var boxes=[].slice.call(document.querySelectorAll('#checks input')),panel=document.getElementById('clear');
+ var boxes=[].slice.call(document.querySelectorAll('#checks input')),panel=document.getElementById('clear'),status=document.getElementById('status');
  function count(){
   var left=boxes.filter(function(b){return !b.checked}).length;
   panel.classList.toggle('go-ahead',!left);
-  panel.innerHTML=left
+  panel.dataset.done=boxes.length-left;
+  status.innerHTML=left
    ?'<strong>'+left+(left===1?' check':' checks')+' to go</strong><span>If one can’t be ticked, Zero-Drag isn’t the right fit yet.</span>'
    :'<strong>Cleared for a cycle</strong><span><a href="https://github.com/Jailhouse8317/zero-drag-framework/blob/main/templates/cycle.md">Copy the template</a>, then fill in Research and Define before you build anything.</span>';
  }
