@@ -2,9 +2,48 @@
 
 [← Back to the README](../README.md)
 
-AI builds quickly, but it fills any gap in your instructions with a guess. In a spec-driven workflow you write down what to build first, then people and AI both build from that same document.
+**In short:** spec-driven is the way of working, and the PRD is the document that makes it happen.
 
-The document is a **PRD** (product requirements document). In Zero-Drag it is short, often one page, and it changes as you learn. Copy [`templates/prd.md`](../templates/prd.md) to start one.
+## 💡 What it is
+
+A spec (short for specification) says what you are building and how you will know it is right. In a spec-driven workflow you write the spec first, then people and AI both build from it and check against it. When the plan changes, you change the spec before the build.
+
+The opposite is building straight from a chat with AI, one prompt at a time. That is quick to start, but AI fills any gap in your instructions with a guess, and the reasons behind each decision get lost in the chat.
+
+## 📜 Where it came from
+
+Writing down what you want before building it is an old idea. Zero-Drag didn't invent it.
+
+- **Before AI:** software teams were already describing how something should behave before writing the code, for example in Test-Driven Development. The name "Specification-Driven Development" was used in a [2004 research paper](https://doi.org/10.1007/978-3-540-24853-8_12) that combined writing tests first with writing "contracts" for the code.
+- **2025, with AI:** the idea became popular again because AI could write code quickly but still had to guess what people meant. Amazon's Kiro and GitHub's [Spec Kit](https://github.com/github/spec-kit) were both built around it.
+
+It is still settling, and people use the term in different ways. [This overview on Martin Fowler's site](https://www.martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html) compares some of the tools.
+
+## 👍 What it's good for
+
+| Good for | Less useful for |
+|---|---|
+| 🤖 Building with AI, because it has less to guess | Quick solo tests, where writing the spec takes longer than building |
+| 👥 Teams, because everyone works from the same plan | Exploring, when you don't know enough yet to describe what to build |
+| 🧩 Builds with several parts that must fit together | One-off fixes that nobody will change again |
+| 🔄 Work that will be changed or handed over later | |
+
+**Watch out for:** a spec that nobody updates. Once it stops matching the build, it misleads both people and AI. A spec also doesn't prove that the idea is worth building. That is what the rest of the Zero-Drag cycle is for.
+
+## 📋 The PRD is how you do it
+
+You need somewhere to write the spec. In Zero-Drag that is a **PRD** (product requirements document), a type of document that product teams already use. Each idea in the workflow has a place in it:
+
+| Spec-driven idea | Where it lives in the PRD |
+|---|---|
+| Say what you want before building | Goal and scope |
+| Leave less to guess | Parts, with what each must and must not do |
+| Check against the spec | The "done when" line for each part |
+| Ask instead of assuming | Open questions |
+| Keep people and AI on the same plan | Owners and the [progress tracker](#-progress-tracker) |
+| Change the spec before the build | Changes |
+
+Some tools split the spec into several files. Zero-Drag keeps it in one short document, often one page, that changes as you learn. Copy [`templates/prd.md`](../templates/prd.md) to start one.
 
 ## 🧩 Two documents, two jobs
 

@@ -94,7 +94,13 @@ If a phase runs well past its estimate, stop and decide whether to cut it down, 
 
 ## 📋 Spec-driven: one PRD for people and AI
 
-AI builds quickly, but it fills any gap in your instructions with a guess. So write down what to build first, in a short **PRD** (product requirements document), and have people and AI build from the same page.
+**What it is:** a way of working where you write down what to build first (the spec), then people and AI build from it and check against it.
+
+**Where it came from:** the idea is older than AI coding. The name was used in a [2004 research paper](https://doi.org/10.1007/978-3-540-24853-8_12), and it became popular in 2025 with AI tools such as Amazon's Kiro and GitHub's [Spec Kit](https://github.com/github/spec-kit).
+
+**What it's good for:** building with AI, which fills any gap in your instructions with a guess. It also helps teams, builds with several parts, and work that will change later. It is less useful for quick solo tests.
+
+**How you do it: with a PRD.** Spec-driven is the way of working, and the **PRD** (product requirements document) is where you write the spec:
 
 1. **Start it in Define:** the problem, the goal, the pass threshold and what is out of scope.
 2. **Finish it before you build:** list the parts, who owns each one, and how you will know it is done.
@@ -107,7 +113,7 @@ AI builds quickly, but it fills any gap in your instructions with a guess. So wr
 - 🏷️ **Label each part with its owner.** AI can then tell whose part is whose and still see the whole project.
 - 📊 **Track progress inside it.** Each owner updates their part's status, next step and blockers in the PRD's [progress tracker](docs/spec-driven-workflow.md#-progress-tracker), so everyone, including AI, can see where things stand.
 
-Keep it light: a quick solo test may only need your cycle notes. More detail: [spec-driven workflow](docs/spec-driven-workflow.md) and the [PRD template](templates/prd.md).
+Keep it light: a quick solo test may only need your cycle notes. More detail, including its history and limits: [spec-driven workflow](docs/spec-driven-workflow.md) and the [PRD template](templates/prd.md).
 
 ## 🤝 Stakeholders and the full lifecycle
 

@@ -114,7 +114,10 @@ footer a:not(.btn){color:#fff}
 .found strong{display:block;font-size:1.2rem;line-height:1.35}
 .ask{display:grid;justify-items:start;gap:12px;margin-top:16px;font-weight:650}
 .last{margin-top:34px;font-weight:650;max-width:none}
-.spec{display:grid;grid-template-columns:6fr 5fr;gap:44px 64px;align-items:center}
+.about{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 44px;margin-top:34px}
+.about>div{border-top:4px solid var(--navy);padding-top:16px}
+.about p{margin-top:6px}
+.spec{margin-top:clamp(56px,7vw,88px);scroll-margin-top:28px;display:grid;grid-template-columns:6fr 5fr;gap:44px 64px;align-items:center}
 .rules{list-style:none;margin:26px 0 0;padding:0}
 .rules li{padding:13px 0;border-top:1px solid var(--line)}
 .rules strong{display:block;font-size:1.12rem;line-height:1.35}
@@ -206,7 +209,7 @@ footer p{margin-top:16px}
 footer .go{padding-bottom:36px}
 footer small{font-size:.94rem;color:#d5e6f2}
 @media(max-width:760px){
- .radar,.preflight,.dials,.stay,.spec{grid-template-columns:minmax(0,1fr)}
+ .radar,.preflight,.dials,.stay,.spec,.about{grid-template-columns:minmax(0,1fr)}
  .dials svg{max-width:270px}
  .blips{font-size:24px}
  .wide{display:none}
@@ -304,10 +307,18 @@ footer small{font-size:.94rem;color:#d5e6f2}
  <p class="back">Then go back to step 1. Stopping counts too: a cycle that disproves its hypothesis has worked.</p>
 </div></section>
 
-<section class="sec" id="prd"><div class="wrap spec">
+<section class="sec" id="spec"><div class="wrap">
+ <h2>Work from a spec, not from guesses</h2>
+ <p class="intro">Zero-Drag builds in a spec-driven way. It is an older idea that AI has made useful again.</p>
+ <div class="about">
+  <div><h3>What it is</h3><p>You write down what to build first. That is the spec. People and AI then build from it, and check against it.</p></div>
+  <div><h3>Where it came from</h3><p>The name was used in a <a href="https://doi.org/10.1007/978-3-540-24853-8_12">2004 research paper</a>. It became popular in 2025 with AI tools such as Amazon’s Kiro and GitHub’s <a href="https://github.com/github/spec-kit">Spec Kit</a>.</p></div>
+  <div><h3>What it’s good for</h3><p>Building with AI, which fills any gap in your instructions with a guess. Also teams, and builds with several parts. A quick solo test may not need it.</p></div>
+ </div>
+ <div class="spec" id="prd">
  <div>
-  <h2>File a flight plan before you build</h2>
-  <p class="intro">AI builds quickly, but it fills any gap in your instructions with a guess. So write a short PRD (product requirements document) first, and have people and AI build from the same page. In a team, it keeps everyone on the same plan.</p>
+  <h2>The PRD is how you do it</h2>
+  <p class="intro">A PRD (product requirements document) is where you write the spec. Think of it as a flight plan: file it before you build, and update it when the route changes.</p>
   <ol class="rules">
    <li><strong>Start it in Define, finish it before you build</strong><span>Goal, pass mark, scope, parts, and what “done” means for each.</span></li>
    <li><strong>Keep one PRD, with an owner on every part</strong><span>AI can tell whose part is whose and still see the whole project.</span></li>
@@ -334,6 +345,7 @@ footer small{font-size:.94rem;color:#d5e6f2}
   </div>
   <figcaption>An illustration, using the same email example. A quick solo test may only need the cycle notes. A team uses both: new notes for each cycle, and one PRD throughout.</figcaption>
  </figure>
+ </div>
 </div></section>
 
 <section class="sec dark"><div class="wrap">
