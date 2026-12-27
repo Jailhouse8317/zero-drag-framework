@@ -28,7 +28,7 @@ Zero-Drag is for innovation projects where nobody knows the solution yet. You ha
 1. Pick one problem and find its likely root cause.
 2. Copy [`templates/cycle.md`](templates/cycle.md), or [fill it in online](https://jailhouse8317.github.io/zero-drag-framework/template.html).
 3. Fill in Research and Define **before you build anything**.
-4. If the build has several parts or people, or AI is doing much of it, copy [`templates/prd.md`](templates/prd.md) too.
+4. In a team, or if the build has several parts or AI is doing much of it, copy [`templates/prd.md`](templates/prd.md) too.
 5. Build, check, decide, and show people what happened.
 
 ## 💡 Why I made this
@@ -86,7 +86,10 @@ AI builds quickly, but it fills any gap in your instructions with a guess. So wr
 4. **Check each part** against the PRD, then test the whole prototype against the threshold.
 5. **When something changes, change the PRD first,** then the build.
 
-**In a team, keep one central PRD and label each part with its owner.** AI can then tell whose part is whose and still see the whole project.
+**In a team, always keep one central PRD:**
+
+- 🏷️ **Label each part with its owner.** AI can then tell whose part is whose and still see the whole project.
+- 📊 **Track progress inside it.** Each owner updates their part's status, next step and blockers in the PRD's [progress tracker](docs/spec-driven-workflow.md#-progress-tracker), so everyone, including AI, can see where things stand.
 
 Keep it light: a quick solo test may only need your cycle notes. More detail: [spec-driven workflow](docs/spec-driven-workflow.md) and the [PRD template](templates/prd.md).
 
@@ -96,7 +99,7 @@ Speed shouldn't mean forgetting people or what happens next.
 
 | | What to do |
 |---|---|
-| 👥 **Team** | Hold short, regular check-ins to stay on track |
+| 👥 **Team** | Hold short, regular check-ins to stay on track, starting from the PRD's progress tracker |
 | 🎤 **Stakeholders and customers** | Show them something real at each checkpoint, or on the deadline |
 | 🔧 **Upkeep** | Plan for changing requirements, security, updates and ownership |
 | 💼 **Business** | Explore who else could benefit, and pricing |

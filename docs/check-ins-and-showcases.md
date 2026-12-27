@@ -14,7 +14,7 @@ Solo, run one loop at a time. In a team, several people can run loops in paralle
 
 Hold a short, regular check-in while cycles are running, so problems surface before the check date. Weekly for about 15 minutes is a good start. For cycles of only a few days, one midway is enough. If you work solo, do it with your cycle notes.
 
-For each running cycle, ask:
+If the team has a [PRD](spec-driven-workflow.md#-progress-tracker), have everyone update their row in its progress tracker first, and start from there. For each running cycle, ask:
 
 1. 📍 **Progress:** which step is it on, and what changed since last time?
 2. 🧱 **Blockers:** what is in the way, and who can help?

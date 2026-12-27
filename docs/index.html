@@ -126,6 +126,16 @@ footer a:not(.btn){color:#fff}
 .sheet li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 14px;align-items:center;padding:14px 20px;border-top:1px solid var(--line);background:#fff}
 .sheet li i{font-style:normal;font-weight:700;font-size:.95rem;line-height:1.3;background:var(--wing);color:#0a1f3d;padding:4px 10px}
 .sheet li span{grid-column:1/-1;color:var(--soft)}
+.sheet li em{grid-column:1/-1;font-style:normal;font-weight:650;display:flex;align-items:center;gap:10px}
+.sheet li em::before{content:"";flex:none;width:14px;height:14px;border:3px solid var(--navy);border-radius:50%;background:linear-gradient(to right,var(--navy) 50%,#fff 50%)}
+.sheet li em.ok::before{background:var(--navy)}
+.sheet li em.stuck{color:var(--rust)}
+.sheet li em.stuck::before{border-color:var(--rust);border-radius:0;background:var(--rust)}
+.tally{padding:14px 20px 18px;border-top:1px solid var(--line);background:#fff}
+.tally p{display:flex;justify-content:space-between;gap:14px}
+.tally div{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:8px}
+.tally s{height:12px;border:2px solid var(--navy);background:#fff}
+.tally s.full{background:var(--navy)}
 .plan figcaption{margin-top:14px;color:var(--soft)}
 .dark{background:var(--navy);color:#fff}
 .dials{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 44px;margin-top:40px}
@@ -290,10 +300,11 @@ footer small{font-size:.94rem;color:#d5e6f2}
 <section class="sec"><div class="wrap spec">
  <div>
   <h2>File a flight plan before you build</h2>
-  <p class="intro">AI builds quickly, but it fills any gap in your instructions with a guess. So write a short PRD (product requirements document) first, and have people and AI build from the same page.</p>
+  <p class="intro">AI builds quickly, but it fills any gap in your instructions with a guess. So write a short PRD (product requirements document) first, and have people and AI build from the same page. In a team, it keeps everyone on the same plan.</p>
   <ol class="rules">
    <li><strong>Start it in Define, finish it before you build</strong><span>Goal, pass mark, scope, parts, and what “done” means for each.</span></li>
    <li><strong>Keep one PRD, with an owner on every part</strong><span>AI can tell whose part is whose and still see the whole project.</span></li>
+   <li><strong>Track progress inside it</strong><span>Each owner updates their part, so everyone sees what is done and what is stuck.</span></li>
    <li><strong>Build one part at a time</strong><span>Give the AI the whole PRD, and ask it what is unclear first.</span></li>
    <li><strong>Change the PRD first, then the build</strong><span>Otherwise the next person, or the next chat, won’t know.</span></li>
   </ol>
@@ -307,10 +318,11 @@ footer small{font-size:.94rem;color:#d5e6f2}
     <div><dt>Pass mark</dt><dd>18 of 20 emails right</dd></div>
     <div><dt>Out of scope</dt><dd>Replying to customers</dd></div>
    </dl>
+   <div class="tally"><p><strong>Progress</strong><span>1 of 3 parts done</span></p><div aria-hidden="true"><s class="full"></s><s></s><s></s></div></div>
    <ul>
-    <li><b>Part 1: Read the emails</b><i>Builder A</i><span>Done when all five details are found</span></li>
-    <li><b>Part 2: Fill in the rows</b><i>Builder B</i><span>Done when each email makes one row</span></li>
-    <li><b>Part 3: Flag odd orders</b><i>Office admin</i><span>Done when a person sees every odd one</span></li>
+    <li><b>Part 1: Read the emails</b><i>Builder A</i><span>Done when all five details are found</span><em class="ok">Done</em></li>
+    <li><b>Part 2: Fill in the rows</b><i>Builder B</i><span>Done when each email makes one row</span><em>Building: adding the date column</em></li>
+    <li><b>Part 3: Flag odd orders</b><i>Office admin</i><span>Done when a person sees every odd one</span><em class="stuck">Blocked: needs part 2 first</em></li>
    </ul>
   </div>
   <figcaption>An illustration, using the same email example. A quick solo test may only need the cycle template.</figcaption>

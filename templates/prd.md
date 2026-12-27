@@ -19,12 +19,20 @@ Keep this short and up to date. When something changes, change it here first, th
 - **Out of scope for this cycle:**
 - **Limits (time, cost, tools, materials, data, security):**
 
-## 🧩 3. Parts and owners (finish before building)
+## 📊 3. Progress tracker
 
-| # | Part | Owner | Depends on | Status |
-|---|---|---|---|---|
-| 1 | | | | not started / building / done |
-| 2 | | | | not started / building / done |
+List every part and its owner before building. After that, each owner keeps their own row up to date.
+
+**Parts done:** 0 of 2
+
+| # | Part | Owner | Status | Next step, or what is blocking it | Due | Updated |
+|---|---|---|---|---|---|---|
+| 1 | | | ⚪ Not started | | | |
+| 2 | | | ⚪ Not started | | | |
+
+Status: ⚪ Not started, 🔵 Building, 🟡 Checking, 🔴 Blocked, 🟢 Done. A part is done only when someone has checked it against its "done when" line.
+
+## 🧩 4. Parts (finish before building)
 
 Copy this block for each part:
 
@@ -32,17 +40,18 @@ Copy this block for each part:
 
 - **What it does, and why:**
 - **What goes in, and what comes out:**
+- **Depends on (other parts):**
 - **Must:**
 - **Must not:**
 - **Done when (something you can check):**
 
-## ❓ 4. Open questions
+## ❓ 5. Open questions
 
 | Question | Who will answer it | Answer |
 |---|---|---|
 | | | |
 
-## 📝 5. Changes
+## 📝 6. Changes
 
 | Date | What changed, and why | Parts affected | Agreed by |
 |---|---|---|---|

@@ -47,7 +47,7 @@ For a demand or pricing cycle, replace the rows above with what people do, such 
 - **Shape C:**
 - **Which of these doesn't exist yet?**
 - **Chosen, and why it is the cheapest real test:**
-- **PRD (link), if the build has several parts or people, or AI is doing much of it:**
+- **PRD (link), if you work in a team, the build has several parts, or AI is doing much of it:**
 - **Two or three people affected by the output:**
 
 ## 👥 Team check-ins (while the cycle is running)
