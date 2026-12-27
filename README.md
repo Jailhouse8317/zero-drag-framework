@@ -26,7 +26,7 @@ Zero-Drag is for innovation projects where nobody knows the solution yet. You ha
 ## 🚀 Quick start
 
 1. Pick one problem and find its likely root cause.
-2. Copy [`templates/cycle.md`](templates/cycle.md).
+2. Copy [`templates/cycle.md`](templates/cycle.md), or [fill it in online](https://jailhouse8317.github.io/zero-drag-framework/template.html).
 3. Fill in Research and Define **before you build anything**.
 4. Build, check, decide, and show people what happened.
 
