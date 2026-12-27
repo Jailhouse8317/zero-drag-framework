@@ -76,10 +76,11 @@ footer a:not(.btn){color:#fff}
 .loop .go,.dark .go{padding:34px 0 0}
 .proof{display:grid;grid-template-columns:5fr 7fr;gap:32px 64px;align-items:center}
 .won{display:inline-flex;align-items:stretch;margin:24px 0 14px;border:2px solid var(--navy);border-radius:8px;background:#fff;overflow:hidden;text-decoration:none;line-height:1.35;box-shadow:0 4px 0 var(--navy)}
-.won:hover{background:#ffe3cc}
-.won:active{transform:translateY(4px);box-shadow:none}
+a.won:hover{background:#ffe3cc}
+a.won:active{transform:translateY(4px);box-shadow:none}
 .won b{display:flex;align-items:center;padding:10px 16px;background:var(--navy);color:#fff;white-space:nowrap}
 .won span{padding:10px 16px;font-weight:600}
+p.won{box-shadow:none}
 .medal{background:#15376a;color:#fff;padding:34px 32px 36px;border-bottom:8px solid var(--wing)}
 .medal strong{display:block;white-space:nowrap;font-size:clamp(1.8rem,3vw,2.35rem);font-stretch:125%;font-weight:800;line-height:1.1}
 .medal span{display:block;margin-top:10px;font-weight:600}
