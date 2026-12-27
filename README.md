@@ -8,7 +8,7 @@
 
 Zero-Drag is for innovation projects where nobody knows the solution yet. You have a vision to share, and a working prototype gives people a reason to believe in it. The two go hand in hand: your presentation explains the idea, and the prototype backs it up. Zero-Drag takes you from an idea to a small-scale prototype tested in the lab ([TRL 4](#-how-far-it-goes-trl-1-to-4)).
 
-📖 **Easier to read on the website:** [the docs](https://jailhouse8317.github.io/zero-drag-framework/guide/) and [why a PRD helps with AI and teams](https://jailhouse8317.github.io/zero-drag-framework/#why-prd).
+📖 **Easier to read on the website:** [the docs](https://jailhouse8317.github.io/zero-drag-framework/guide/) and [why a PRD helps with AI and teams](https://jailhouse8317.github.io/zero-drag-framework/why-a-prd.html).
 
 **Drag** is the avoidable human effort and human error that a problem causes: retyping, chasing, checking, waiting, redoing.
 

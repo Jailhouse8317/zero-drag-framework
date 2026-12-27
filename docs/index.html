@@ -12,237 +12,13 @@
 <meta name="theme-color" content="#bfe7f6">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23bfe7f6'/%3E%3Cpath d='M3 18C3 8 14 7 30 21H8C5 21 3 20 3 18Z' fill='%23f57f22'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="nav.css">
-<style>
-@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-:root{--grip:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none' stroke='%230a1f3d' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 8l-7 7 7 7M19 8l7 7-7 7'/%3E%3C/svg%3E");--sky:#bfe7f6;--navy:#0e2a52;--air:#2f80b9;--wing:#f57f22;--rust:#b9500a;--pale:#eaf6fb;--paper:#fff;--ink:#0e2a52;--soft:#43587a;--line:#a9cbdc}
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 Archivo,system-ui,sans-serif}
-.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
-h1,h2{font-stretch:125%;font-weight:750;text-wrap:balance;margin:0}
-h2{font-size:clamp(1.6rem,3.6vw,2.4rem);line-height:1.12;letter-spacing:-.015em}
-h3{font-size:1.25rem;line-height:1.3;font-weight:700;margin:0}
-p{margin:0;max-width:64ch;text-wrap:pretty}
-p+p{margin-top:1em}
-a{color:#0e2a52;text-underline-offset:.18em}
-:focus-visible{outline:3px solid var(--rust);outline-offset:3px;box-shadow:0 0 0 3px #fff}
-
-.hero{background:var(--sky);color:var(--ink);overflow:hidden}
-.hero h1{font-size:clamp(2.9rem,11.4vw,8.6rem);line-height:.95;letter-spacing:-.02em;font-weight:800;padding-top:clamp(36px,6vw,72px);white-space:nowrap}
-.hero .lead{font-size:clamp(1.15rem,2.2vw,1.45rem);line-height:1.45;margin-top:22px;max-width:44ch}
-.tunnel{display:block;width:100%;height:clamp(230px,34vw,430px);margin-top:12px}
-.tunnel .s{fill:none;stroke:var(--air);stroke-width:2}
-.tunnel .w{fill:none;stroke:#fff;stroke-width:4.5;stroke-linecap:round}
-.tunnel.still .w{display:none}
-.tunnel .b{fill:var(--wing)}
-.tunnel .a{fill:var(--navy)}
-.tunnel text{fill:var(--navy);font:650 21px Archivo,sans-serif}
-.tunnel .lift{font-size:27px;font-weight:750;stroke:var(--sky);stroke-width:9px;stroke-linejoin:round;paint-order:stroke}
-.controls{position:relative;padding-top:14px}
-#wind{position:absolute;right:0;top:12px}
-.try{display:block;font-size:1.2rem;font-weight:700}
-.btn.small{min-height:44px;padding:6px 16px;font-size:1rem;box-shadow:0 3px 0 var(--edge)}
-.btn.small:active{transform:translateY(3px);box-shadow:none}
-.dial{display:grid;grid-template-columns:auto minmax(0,520px) auto;gap:18px;align-items:center;justify-content:start;font-weight:650;margin-top:6px}
-.dial input{-webkit-appearance:none;appearance:none;width:100%;height:60px;margin:0;background:none;cursor:grab;--p:0%}
-.dial input:active{cursor:grabbing}
-.dial input::-webkit-slider-runnable-track{height:18px;border:2px solid var(--navy);border-radius:9px;background:linear-gradient(to right,var(--navy) var(--p),#fff var(--p))}
-.dial input::-moz-range-track{height:14px;border:2px solid var(--navy);border-radius:9px;background:linear-gradient(to right,var(--navy) var(--p),#fff var(--p))}
-.dial input::-webkit-slider-thumb{-webkit-appearance:none;width:52px;height:52px;margin-top:-19px;border:3px solid #7a3300;border-radius:50%;background:var(--grip) center/30px no-repeat var(--wing);box-shadow:0 4px 0 #7a3300}
-.dial input::-moz-range-thumb{box-sizing:border-box;width:52px;height:52px;border:3px solid #7a3300;border-radius:50%;background:var(--grip) center/30px no-repeat var(--wing);box-shadow:0 4px 0 #7a3300}
-.dial input:hover::-webkit-slider-thumb{background-color:#ff9d52}
-.dial input:hover::-moz-range-thumb{background-color:#ff9d52}
-.dial input:focus-visible{outline:0;box-shadow:none}
-.dial input:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px #fff,0 0 0 8px var(--rust)}
-.dial input:focus-visible::-moz-range-thumb{box-shadow:0 0 0 4px #fff,0 0 0 8px var(--rust)}
-.dial.fresh input{animation:nudge 1.1s ease-in-out 1s 3}
-@keyframes nudge{50%{transform:translateX(14px)}}
-.note{margin-top:8px}
-.go{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;padding:30px 0 clamp(40px,6vw,64px)}
-/* anything clickable: solid or white, thick edge underneath, sinks when pressed */
-.btn{--face:var(--navy);--edge:#040f22;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:12px 24px;border:2px solid var(--edge);border-radius:8px;background:var(--face);color:#fff;font-family:inherit;font-size:1.0625rem;line-height:1.25;font-weight:700;text-decoration:none;cursor:pointer;box-shadow:0 5px 0 var(--edge);transition:transform .1s,box-shadow .1s}
-.btn:hover{--face:#1f4a86;color:#fff}
-.btn:active{transform:translateY(5px);box-shadow:0 0 0 var(--edge)}
-.btn.alt{--face:#fff;--edge:#0e2a52;color:var(--navy)}
-.btn.alt:hover{--face:#ffe3cc;color:var(--navy)}
-footer .btn.alt{--edge:#7fa0c4}
-.btn.go-orange{--face:var(--wing);--edge:#7a3300;color:#0a1f3d}
-.btn.go-orange:hover{--face:#ff9d52;color:#0a1f3d}
-.btn svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-footer a:not(.btn){color:#fff}
-
-.sec{padding-top:clamp(56px,8vw,104px);padding-bottom:clamp(56px,8vw,104px)}
-.loop{background:var(--pale)}
-.intro{margin-top:16px}
-.channel{position:relative;margin-top:38px;--pipe:clamp(84px,25vw,290px)}
-.pipe{position:absolute;left:0;top:0;width:var(--pipe);height:100%;fill:none}
-.pipe path{vector-effect:non-scaling-stroke}
-.pipe .air{fill:var(--sky)}
-.pipe .flow{stroke:var(--air);stroke-width:2}
-.pipe .gusts{stroke:#fff;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
-.steps-wrap{position:relative}
-.steps-wrap>.windy{position:absolute;right:clamp(20px,5vw,48px);top:0}
-.pipe .wall{stroke:var(--navy);stroke-width:6}
-.steps{position:relative;list-style:none;margin:0;padding:0}
-.steps li{display:grid;grid-template-columns:var(--pipe) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center;min-height:138px}
-.num{justify-self:center;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;font-size:1.3rem;font-weight:800;font-stretch:125%;line-height:1}
-.num.fast{background:var(--wing);color:#0a1f3d}
-.step{align-self:stretch;display:grid;grid-template-columns:1fr 1fr;gap:10px 32px;align-items:center;padding:20px 0}
-.steps li+li .step{border-top:1px solid var(--line)}
-.steps h3+p{margin-top:5px}
-.eg{color:var(--soft);border-left:4px solid var(--wing);padding-left:18px}
-.docs{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px 32px;margin:4px 0 0}
-.docs div{display:flex;gap:12px;align-items:baseline}
-.docs dt{flex:none;border:2px solid var(--navy);background:#fff;padding:2px 9px;font-weight:700;font-size:.95rem;line-height:1.35}
-.docs dt.prd{background:var(--navy);color:#fff}
-.docs dd{margin:0;font-weight:600;line-height:1.4}
-.back{margin-top:34px;border-top:1px solid var(--line);padding-top:22px;font-weight:650;max-width:none}
-
-.radar{display:grid;grid-template-columns:5fr 6fr;gap:36px 64px;align-items:center}
-.scope{display:block;width:100%;height:auto;background:var(--navy)}
-.blips{font-size:19px;font-weight:650}
-.sweep{transform-origin:300px 408px;transform:rotate(-34deg)}
-.live .sweep{transition:transform .7s ease}
-.live .r2,.live .r3{transition:opacity .4s ease .25s}
-.radar[data-n="1"] .sweep{transform:rotate(-46deg)}
-.radar[data-n="2"] .sweep{transform:rotate(40deg)}
-.radar[data-n="1"] .r2,.radar[data-n="1"] .r3,.radar[data-n="2"] .r3{opacity:0}
-.found{list-style:none;margin:24px 0 0;padding:0}
-.found li{padding:12px 0;border-top:1px solid var(--line)}
-.radar[data-n="1"] .found li:nth-child(n+2),.radar[data-n="2"] .found li:nth-child(3){visibility:hidden}
-.found span{display:block;color:var(--soft)}
-.found strong{display:block;font-size:1.2rem;line-height:1.35}
-.ask{display:grid;justify-items:start;gap:12px;margin-top:16px;font-weight:650}
-.last{margin-top:34px;font-weight:650;max-width:none}
-.spec{display:grid;grid-template-columns:6fr 5fr;gap:44px 64px;align-items:center}
-.rules{list-style:none;margin:26px 0 0;padding:0}
-.rules li{padding:13px 0;border-top:1px solid var(--line)}
-.rules strong{display:block;font-size:1.12rem;line-height:1.35}
-.rules span{color:var(--soft)}
-.spec .go{padding:22px 0 0}
-.plan{margin:0;min-width:0}
-.sheet{border:3px solid var(--navy);background:var(--pale)}
-.sheet h3{background:var(--navy);color:#fff;padding:14px 20px}
-.sheet dl{margin:0;padding:10px 20px 14px}
-.sheet dl div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;padding:5px 0}
-.sheet dt{color:var(--soft)}
-.sheet dd{margin:0;font-weight:650}
-.sheet ul{list-style:none;margin:0;padding:0}
-.sheet li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 14px;align-items:center;padding:14px 20px;border-top:1px solid var(--line);background:#fff}
-.sheet li i{font-style:normal;font-weight:700;font-size:.95rem;line-height:1.3;background:var(--wing);color:#0a1f3d;padding:4px 10px}
-.sheet li span{grid-column:1/-1;color:var(--soft)}
-.sheet li em{grid-column:1/-1;font-style:normal;font-weight:650;display:flex;align-items:center;gap:10px}
-.sheet li em::before{content:"";flex:none;width:14px;height:14px;border:3px solid var(--navy);border-radius:50%;background:linear-gradient(to right,var(--navy) 50%,#fff 50%)}
-.sheet li em.ok::before{background:var(--navy)}
-.sheet li em.stuck{color:var(--rust)}
-.sheet li em.stuck::before{border-color:var(--rust);border-radius:0;background:var(--rust)}
-.tally{padding:14px 20px 18px;border-top:1px solid var(--line);background:#fff}
-.tally p{display:flex;justify-content:space-between;gap:14px}
-.tally div{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:8px}
-.tally s{height:12px;border:2px solid var(--navy);background:#fff}
-.tally s.full{background:var(--navy)}
-.plan figcaption{margin-top:14px;color:var(--soft)}
-.dark{background:var(--navy);color:#fff}
-.sky{background:var(--sky)}
-.dark a{color:#fff}
-.dark :focus-visible{outline-color:var(--wing);box-shadow:none}
-.story{list-style:none;margin:36px 0 0;padding:0}
-.story li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 32px;padding:18px 0;border-top:1px solid #3c628f}
-.story b{font-size:1.45rem;line-height:1.2;font-stretch:125%;font-weight:750;color:var(--sky)}
-.story h3+p{margin-top:4px;color:#d5e6f2}
-.now{display:grid;grid-template-columns:1fr 1fr;gap:36px 56px;margin-top:30px}
-.now>div{background:#15376a;padding:24px 28px 26px}
-.now ul{list-style:none;margin:8px 0 0;padding:0}
-.now li{margin-top:12px;color:#d5e6f2}
-.now li strong{color:#fff}
-.deeper{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
-.deeper a{display:block;height:100%;padding:16px 0 18px;border-top:2px solid var(--navy);text-decoration:none}
-.deeper strong{display:block;font-size:1.2rem;text-decoration:underline;text-underline-offset:.2em}
-.deeper a:hover strong{text-decoration-thickness:3px}
-.deeper span{display:block;margin-top:3px}
-#ping{transform-box:fill-box;transform-origin:center}
-.preflight{display:grid;grid-template-columns:4fr 3fr;gap:30px 56px;margin-top:30px}
-.checks{display:grid;grid-auto-rows:1fr;gap:12px}
-.checks label{display:flex;gap:18px;align-items:center;min-height:66px;padding:10px 20px;border:2px solid var(--navy);border-radius:8px;background:#fff;box-shadow:0 4px 0 var(--navy);font-size:1.12rem;font-weight:600;line-height:1.35;cursor:pointer;transition:transform .1s,box-shadow .1s}
-.checks label:hover{background:#ffe3cc}
-.checks label:active{transform:translateY(4px);box-shadow:none}
-.checks label:has(:checked){background:var(--sky)}
-.checks label:has(:focus-visible){outline:3px solid var(--rust);outline-offset:3px}
-.checks input{flex:none;width:32px;height:32px;margin:0;accent-color:var(--navy);cursor:pointer}
-.checks input:focus-visible{outline:0;box-shadow:none}
-.clear{display:flex;flex-direction:column;background:var(--sky)}
-#status{flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px;min-height:216px;padding:20px 28px 24px}
-.deck{display:block;width:100%;height:auto}
-.deck g[class]{transform-origin:0 0;transition:transform .45s ease,opacity .3s ease}
-.lf{transform:rotate(-7deg)}.lb{transform:rotate(9deg)}
-.af{transform:rotate(14deg)}.af2{transform:rotate(-24deg)}
-.ab{transform:rotate(-8deg)}.ab2{transform:rotate(-14deg)}
-.burn{opacity:0;transform-origin:-82px 2px;transform:scaleX(.3);transition:transform .4s ease,opacity .3s ease}
-/* 1: checks the deck. 2: both arms up. 3: returns the salute. 4: lunges and points, and the jet goes */
-.clear[data-done="1"] .af{transform:rotate(-92deg)}
-.clear[data-done="1"] .af2{transform:rotate(0)}
-.clear[data-done="2"] .af{transform:rotate(-158deg)}
-.clear[data-done="2"] .af2{transform:rotate(-14deg)}
-.clear[data-done="2"] .ab{transform:rotate(158deg)}
-.clear[data-done="2"] .ab2{transform:rotate(14deg)}
-.clear[data-done="3"] .af{transform:rotate(-104deg)}
-.clear[data-done="3"] .af2{transform:rotate(-118deg)}
-.clear[data-done="3"] .burn{opacity:1;transform:scaleX(.7)}
-.clear[data-done="4"] .man{transform:translate(4px,20px)}
-.clear[data-done="4"] .body{transform:rotate(38deg)}
-.clear[data-done="4"] .head{transform:rotate(-30deg)}
-.clear[data-done="4"] .lf{transform:rotate(-80deg)}
-.clear[data-done="4"] .lf2{transform:rotate(80deg)}
-.clear[data-done="4"] .lb{transform:rotate(50deg)}
-.clear[data-done="4"] .lb2{transform:rotate(12deg)}
-.clear[data-done="4"] .af{transform:rotate(-136deg)}
-.clear[data-done="4"] .af2{transform:rotate(0)}
-.clear[data-done="4"] .ab{transform:rotate(30deg)}
-.clear[data-done="4"] .ab2{transform:rotate(-20deg)}
-.clear[data-done="4"] .burn{opacity:1;transform:scaleX(1)}
-.clear[data-done="4"] .jet{transform:translate(262px,-62px) rotate(-14deg) scale(.62);animation:launch 1.5s .45s backwards}
-@keyframes launch{0%{transform:none;animation-timing-function:cubic-bezier(.6,0,.9,.7)}55%{transform:translate(170px,0);animation-timing-function:cubic-bezier(.2,.5,.5,1)}100%{transform:translate(262px,-62px) rotate(-14deg) scale(.62)}}
-.clear[data-done="4"] .gear{opacity:0;transition-delay:1.2s}
-.clear strong{font-size:1.85rem;font-stretch:125%;font-weight:750;line-height:1.15}
-.clear.go-ahead{background:var(--navy);color:#fff}
-#status .btn{align-self:flex-start;margin:6px 0 5px}
-.ground{margin-top:44px}
-.stay{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px 44px}
-footer{background:var(--navy);color:#fff}
-footer .sec{padding-top:clamp(56px,8vw,104px);padding-bottom:40px}
-footer p{margin-top:16px}
-footer .go{padding-bottom:36px}
-footer small{font-size:.94rem;color:#d5e6f2}
-@media(max-width:760px){
- .radar,.preflight,.stay,.spec,.now,.deeper{grid-template-columns:minmax(0,1fr)}
- .blips{font-size:24px}
- #status{min-height:254px}
- #verdict{min-height:0}
- .found{display:none}
- .radar{gap:24px}
- .story li{grid-template-columns:minmax(0,1fr)}
- .now>div{padding:20px}
- .step,.docs{grid-template-columns:minmax(0,1fr)}
- .docs div{flex-direction:column;gap:4px}
- .num{width:42px;height:42px;font-size:1.15rem}
- .steps-wrap>.windy{position:static;margin-top:20px}
- .pipe .gusts{stroke-width:2.6}
- .pipe .wall{stroke-width:4}
- .pipe .flow{stroke-width:1.4}
- .tunnel{height:250px}
- #wind{position:static;margin:6px 0 14px}
- .dial{gap:10px;font-size:1rem}
- .go .btn{width:100%}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.live .sweep,.live .r2,.live .r3,.deck g[class],.deck .burn,.clear[data-done="4"] .jet{transition:none;animation:none}.dial.fresh input{animation:none}.btn,.checks label{transition:none}}
-</style>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 <div class="bar" role="navigation" aria-label="Main"><div>
  <a class="home" href="./">Zero-Drag</a>
- <a href="./#how">How it works</a>
- <a href="./#why-prd">Why a PRD</a>
+ <a href="./how-it-works.html">How it works</a>
+ <a href="./why-a-prd.html">Why a PRD</a>
  <a href="guide/">Docs</a>
  <a href="./template.html">Template</a>
  <a href="https://github.com/Jailhouse8317/zero-drag-framework">GitHub</a>
@@ -264,8 +40,8 @@ footer small{font-size:.94rem;color:#d5e6f2}
   </div>
   <p class="note">Drag is the avoidable human effort and human error that a problem causes. Remove it, and the idea gets lift.</p>
   <div class="go">
-   <a class="btn" href="guide/">Read the docs</a>
-   <a class="btn alt" href="template.html">Open the cycle template</a>
+   <a class="btn" href="how-it-works.html">See how it works</a>
+   <a class="btn alt" href="template.html">Try it on your idea</a>
   </div>
  </div>
 </header>
@@ -295,103 +71,37 @@ footer small{font-size:.94rem;color:#d5e6f2}
  </svg>
 </div></section>
 
-<section class="sec loop" id="how"><div class="wrap steps-wrap">
- <h2>One cycle, six steps</h2>
- <p class="intro">Air speeds up when its path narrows, and so does a cycle. Start wide, squeeze down to one cheap test, then open up again.</p>
- <p><strong>Two documents go with it.</strong> The <a href="template.html">cycle notes</a> ask “is this idea worth it?” The <a href="#prd">PRD</a> says “what are we building, and who is doing what?” Each step below shows what goes in which.</p>
- <p>The orange lines follow one example: someone retypes details from emails into a spreadsheet. It is an illustration, not a completed result.</p>
- <button class="btn alt small windy" type="button" hidden>Pause the wind</button>
- <div class="channel" id="channel">
- <svg viewBox="0 0 300 1000" preserveAspectRatio="none" role="img" aria-label="A channel running down the page, wide at the top, narrow in the middle and wide at the bottom" class="pipe">
- <path d="M12.0 0.0L12.0 12.5L12.0 25.0L12.0 37.5L12.0 50.0L12.0 62.5L12.0 75.0L12.0 87.5L12.0 100.0L12.0 112.5L12.0 125.0L12.3 137.5L14.0 150.0L17.0 162.5L21.2 175.0L26.4 187.5L32.4 200.0L39.0 212.5L46.1 225.0L53.5 237.5L61.0 250.0L68.4 262.5L75.6 275.0L82.3 287.5L88.5 300.0L93.8 312.5L98.3 325.0L101.5 337.5L103.5 350.0L104.0 362.5L104.0 375.0L104.0 387.5L104.0 400.0L104.0 412.5L104.0 425.0L104.0 437.5L104.0 450.0L104.0 462.5L104.0 475.0L104.0 487.5L104.0 500.0L104.0 512.5L104.0 525.0L104.0 537.5L104.0 550.0L104.0 562.5L104.0 575.0L104.0 587.5L104.0 600.0L104.0 612.5L104.0 625.0L104.0 637.5L104.0 650.0L104.0 662.5L102.8 675.0L100.0 687.5L96.0 700.0L90.8 712.5L84.7 725.0L77.8 737.5L70.4 750.0L62.7 762.5L54.9 775.0L47.1 787.5L39.6 800.0L32.7 812.5L26.4 825.0L21.0 837.5L16.7 850.0L13.7 862.5L12.1 875.0L12.0 887.5L12.0 900.0L12.0 912.5L12.0 925.0L12.0 937.5L12.0 950.0L12.0 962.5L12.0 975.0L12.0 987.5L12.0 1000.0L288.0 1000.0L288.0 987.5L288.0 975.0L288.0 962.5L288.0 950.0L288.0 937.5L288.0 925.0L288.0 912.5L288.0 900.0L288.0 887.5L287.9 875.0L286.3 862.5L283.3 850.0L279.0 837.5L273.6 825.0L267.3 812.5L260.4 800.0L252.9 787.5L245.1 775.0L237.3 762.5L229.6 750.0L222.2 737.5L215.3 725.0L209.2 712.5L204.0 700.0L200.0 687.5L197.2 675.0L196.0 662.5L196.0 650.0L196.0 637.5L196.0 625.0L196.0 612.5L196.0 600.0L196.0 587.5L196.0 575.0L196.0 562.5L196.0 550.0L196.0 537.5L196.0 525.0L196.0 512.5L196.0 500.0L196.0 487.5L196.0 475.0L196.0 462.5L196.0 450.0L196.0 437.5L196.0 425.0L196.0 412.5L196.0 400.0L196.0 387.5L196.0 375.0L196.0 362.5L196.5 350.0L198.5 337.5L201.7 325.0L206.2 312.5L211.5 300.0L217.7 287.5L224.4 275.0L231.6 262.5L239.0 250.0L246.5 237.5L253.9 225.0L261.0 212.5L267.6 200.0L273.6 187.5L278.8 175.0L283.0 162.5L286.0 150.0L287.7 137.5L288.0 125.0L288.0 112.5L288.0 100.0L288.0 87.5L288.0 75.0L288.0 62.5L288.0 50.0L288.0 37.5L288.0 25.0L288.0 12.5L288.0 0.0Z" class="air"></path>
- <g class="flow"><path d="M50.6 0.0L50.6 12.5L50.6 25.0L50.6 37.5L50.6 50.0L50.6 62.5L50.6 75.0L50.6 87.5L50.6 100.0L50.6 112.5L50.6 125.0L50.8 137.5L52.1 150.0L54.2 162.5L57.3 175.0L61.0 187.5L65.3 200.0L70.1 212.5L75.2 225.0L80.5 237.5L85.9 250.0L91.3 262.5L96.4 275.0L101.3 287.5L105.7 300.0L109.6 312.5L112.7 325.0L115.1 337.5L116.5 350.0L116.9 362.5L116.9 375.0L116.9 387.5L116.9 400.0L116.9 412.5L116.9 425.0L116.9 437.5L116.9 450.0L116.9 462.5L116.9 475.0L116.9 487.5L116.9 500.0L116.9 512.5L116.9 525.0L116.9 537.5L116.9 550.0L116.9 562.5L116.9 575.0L116.9 587.5L116.9 600.0L116.9 612.5L116.9 625.0L116.9 637.5L116.9 650.0L116.9 662.5L116.0 675.0L114.0 687.5L111.1 700.0L107.4 712.5L102.9 725.0L98.0 737.5L92.7 750.0L87.1 762.5L81.5 775.0L75.9 787.5L70.5 800.0L65.5 812.5L61.0 825.0L57.1 837.5L54.0 850.0L51.8 862.5L50.7 875.0L50.6 887.5L50.6 900.0L50.6 912.5L50.6 925.0L50.6 937.5L50.6 950.0L50.6 962.5L50.6 975.0L50.6 987.5L50.6 1000.0"></path><path d="M90.7 0.0L90.7 12.5L90.7 25.0L90.7 37.5L90.7 50.0L90.7 62.5L90.7 75.0L90.7 87.5L90.7 100.0L90.7 112.5L90.7 125.0L90.8 137.5L91.5 150.0L92.8 162.5L94.6 175.0L96.8 187.5L99.4 200.0L102.3 212.5L105.3 225.0L108.5 237.5L111.7 250.0L114.9 262.5L118.0 275.0L120.9 287.5L123.5 300.0L125.9 312.5L127.8 325.0L129.2 337.5L130.0 350.0L130.2 362.5L130.2 375.0L130.2 387.5L130.2 400.0L130.2 412.5L130.2 425.0L130.2 437.5L130.2 450.0L130.2 462.5L130.2 475.0L130.2 487.5L130.2 500.0L130.2 512.5L130.2 525.0L130.2 537.5L130.2 550.0L130.2 562.5L130.2 575.0L130.2 587.5L130.2 600.0L130.2 612.5L130.2 625.0L130.2 637.5L130.2 650.0L130.2 662.5L129.7 675.0L128.5 687.5L126.8 700.0L124.5 712.5L121.9 725.0L119.0 737.5L115.8 750.0L112.5 762.5L109.1 775.0L105.8 787.5L102.5 800.0L99.5 812.5L96.8 825.0L94.5 837.5L92.7 850.0L91.4 862.5L90.7 875.0L90.7 887.5L90.7 900.0L90.7 912.5L90.7 925.0L90.7 937.5L90.7 950.0L90.7 962.5L90.7 975.0L90.7 987.5L90.7 1000.0"></path><path d="M130.7 0.0L130.7 12.5L130.7 25.0L130.7 37.5L130.7 50.0L130.7 62.5L130.7 75.0L130.7 87.5L130.7 100.0L130.7 112.5L130.7 125.0L130.7 137.5L131.0 150.0L131.4 162.5L132.0 175.0L132.7 187.5L133.5 200.0L134.5 212.5L135.5 225.0L136.5 237.5L137.5 250.0L138.6 262.5L139.6 275.0L140.5 287.5L141.4 300.0L142.1 312.5L142.8 325.0L143.2 337.5L143.5 350.0L143.6 362.5L143.6 375.0L143.6 387.5L143.6 400.0L143.6 412.5L143.6 425.0L143.6 437.5L143.6 450.0L143.6 462.5L143.6 475.0L143.6 487.5L143.6 500.0L143.6 512.5L143.6 525.0L143.6 537.5L143.6 550.0L143.6 562.5L143.6 575.0L143.6 587.5L143.6 600.0L143.6 612.5L143.6 625.0L143.6 637.5L143.6 650.0L143.6 662.5L143.4 675.0L143.0 687.5L142.4 700.0L141.7 712.5L140.9 725.0L139.9 737.5L138.9 750.0L137.8 762.5L136.7 775.0L135.6 787.5L134.6 800.0L133.6 812.5L132.7 825.0L131.9 837.5L131.3 850.0L130.9 862.5L130.7 875.0L130.7 887.5L130.7 900.0L130.7 912.5L130.7 925.0L130.7 937.5L130.7 950.0L130.7 962.5L130.7 975.0L130.7 987.5L130.7 1000.0"></path><path d="M169.3 0.0L169.3 12.5L169.3 25.0L169.3 37.5L169.3 50.0L169.3 62.5L169.3 75.0L169.3 87.5L169.3 100.0L169.3 112.5L169.3 125.0L169.3 137.5L169.0 150.0L168.6 162.5L168.0 175.0L167.3 187.5L166.5 200.0L165.5 212.5L164.5 225.0L163.5 237.5L162.5 250.0L161.4 262.5L160.4 275.0L159.5 287.5L158.6 300.0L157.9 312.5L157.2 325.0L156.8 337.5L156.5 350.0L156.4 362.5L156.4 375.0L156.4 387.5L156.4 400.0L156.4 412.5L156.4 425.0L156.4 437.5L156.4 450.0L156.4 462.5L156.4 475.0L156.4 487.5L156.4 500.0L156.4 512.5L156.4 525.0L156.4 537.5L156.4 550.0L156.4 562.5L156.4 575.0L156.4 587.5L156.4 600.0L156.4 612.5L156.4 625.0L156.4 637.5L156.4 650.0L156.4 662.5L156.6 675.0L157.0 687.5L157.6 700.0L158.3 712.5L159.1 725.0L160.1 737.5L161.1 750.0L162.2 762.5L163.3 775.0L164.4 787.5L165.4 800.0L166.4 812.5L167.3 825.0L168.1 837.5L168.7 850.0L169.1 862.5L169.3 875.0L169.3 887.5L169.3 900.0L169.3 912.5L169.3 925.0L169.3 937.5L169.3 950.0L169.3 962.5L169.3 975.0L169.3 987.5L169.3 1000.0"></path><path d="M209.3 0.0L209.3 12.5L209.3 25.0L209.3 37.5L209.3 50.0L209.3 62.5L209.3 75.0L209.3 87.5L209.3 100.0L209.3 112.5L209.3 125.0L209.2 137.5L208.5 150.0L207.2 162.5L205.4 175.0L203.2 187.5L200.6 200.0L197.7 212.5L194.7 225.0L191.5 237.5L188.3 250.0L185.1 262.5L182.0 275.0L179.1 287.5L176.5 300.0L174.1 312.5L172.2 325.0L170.8 337.5L170.0 350.0L169.8 362.5L169.8 375.0L169.8 387.5L169.8 400.0L169.8 412.5L169.8 425.0L169.8 437.5L169.8 450.0L169.8 462.5L169.8 475.0L169.8 487.5L169.8 500.0L169.8 512.5L169.8 525.0L169.8 537.5L169.8 550.0L169.8 562.5L169.8 575.0L169.8 587.5L169.8 600.0L169.8 612.5L169.8 625.0L169.8 637.5L169.8 650.0L169.8 662.5L170.3 675.0L171.5 687.5L173.2 700.0L175.5 712.5L178.1 725.0L181.0 737.5L184.2 750.0L187.5 762.5L190.9 775.0L194.2 787.5L197.5 800.0L200.5 812.5L203.2 825.0L205.5 837.5L207.3 850.0L208.6 862.5L209.3 875.0L209.3 887.5L209.3 900.0L209.3 912.5L209.3 925.0L209.3 937.5L209.3 950.0L209.3 962.5L209.3 975.0L209.3 987.5L209.3 1000.0"></path><path d="M249.4 0.0L249.4 12.5L249.4 25.0L249.4 37.5L249.4 50.0L249.4 62.5L249.4 75.0L249.4 87.5L249.4 100.0L249.4 112.5L249.4 125.0L249.2 137.5L247.9 150.0L245.8 162.5L242.7 175.0L239.0 187.5L234.7 200.0L229.9 212.5L224.8 225.0L219.5 237.5L214.1 250.0L208.7 262.5L203.6 275.0L198.7 287.5L194.3 300.0L190.4 312.5L187.3 325.0L184.9 337.5L183.5 350.0L183.1 362.5L183.1 375.0L183.1 387.5L183.1 400.0L183.1 412.5L183.1 425.0L183.1 437.5L183.1 450.0L183.1 462.5L183.1 475.0L183.1 487.5L183.1 500.0L183.1 512.5L183.1 525.0L183.1 537.5L183.1 550.0L183.1 562.5L183.1 575.0L183.1 587.5L183.1 600.0L183.1 612.5L183.1 625.0L183.1 637.5L183.1 650.0L183.1 662.5L184.0 675.0L186.0 687.5L188.9 700.0L192.6 712.5L197.1 725.0L202.0 737.5L207.3 750.0L212.9 762.5L218.5 775.0L224.1 787.5L229.5 800.0L234.5 812.5L239.0 825.0L242.9 837.5L246.0 850.0L248.2 862.5L249.3 875.0L249.4 887.5L249.4 900.0L249.4 912.5L249.4 925.0L249.4 937.5L249.4 950.0L249.4 962.5L249.4 975.0L249.4 987.5L249.4 1000.0"></path></g>
- <g class="gusts" id="gusts"></g>
- <g class="wall"><path d="M12.0 0.0L12.0 12.5L12.0 25.0L12.0 37.5L12.0 50.0L12.0 62.5L12.0 75.0L12.0 87.5L12.0 100.0L12.0 112.5L12.0 125.0L12.3 137.5L14.0 150.0L17.0 162.5L21.2 175.0L26.4 187.5L32.4 200.0L39.0 212.5L46.1 225.0L53.5 237.5L61.0 250.0L68.4 262.5L75.6 275.0L82.3 287.5L88.5 300.0L93.8 312.5L98.3 325.0L101.5 337.5L103.5 350.0L104.0 362.5L104.0 375.0L104.0 387.5L104.0 400.0L104.0 412.5L104.0 425.0L104.0 437.5L104.0 450.0L104.0 462.5L104.0 475.0L104.0 487.5L104.0 500.0L104.0 512.5L104.0 525.0L104.0 537.5L104.0 550.0L104.0 562.5L104.0 575.0L104.0 587.5L104.0 600.0L104.0 612.5L104.0 625.0L104.0 637.5L104.0 650.0L104.0 662.5L102.8 675.0L100.0 687.5L96.0 700.0L90.8 712.5L84.7 725.0L77.8 737.5L70.4 750.0L62.7 762.5L54.9 775.0L47.1 787.5L39.6 800.0L32.7 812.5L26.4 825.0L21.0 837.5L16.7 850.0L13.7 862.5L12.1 875.0L12.0 887.5L12.0 900.0L12.0 912.5L12.0 925.0L12.0 937.5L12.0 950.0L12.0 962.5L12.0 975.0L12.0 987.5L12.0 1000.0"></path><path d="M288.0 0.0L288.0 12.5L288.0 25.0L288.0 37.5L288.0 50.0L288.0 62.5L288.0 75.0L288.0 87.5L288.0 100.0L288.0 112.5L288.0 125.0L287.7 137.5L286.0 150.0L283.0 162.5L278.8 175.0L273.6 187.5L267.6 200.0L261.0 212.5L253.9 225.0L246.5 237.5L239.0 250.0L231.6 262.5L224.4 275.0L217.7 287.5L211.5 300.0L206.2 312.5L201.7 325.0L198.5 337.5L196.5 350.0L196.0 362.5L196.0 375.0L196.0 387.5L196.0 400.0L196.0 412.5L196.0 425.0L196.0 437.5L196.0 450.0L196.0 462.5L196.0 475.0L196.0 487.5L196.0 500.0L196.0 512.5L196.0 525.0L196.0 537.5L196.0 550.0L196.0 562.5L196.0 575.0L196.0 587.5L196.0 600.0L196.0 612.5L196.0 625.0L196.0 637.5L196.0 650.0L196.0 662.5L197.2 675.0L200.0 687.5L204.0 700.0L209.2 712.5L215.3 725.0L222.2 737.5L229.6 750.0L237.3 762.5L245.1 775.0L252.9 787.5L260.4 800.0L267.3 812.5L273.6 825.0L279.0 837.5L283.3 850.0L286.3 862.5L287.9 875.0L288.0 887.5L288.0 900.0L288.0 912.5L288.0 925.0L288.0 937.5L288.0 950.0L288.0 962.5L288.0 975.0L288.0 987.5L288.0 1000.0"></path></g>
- </svg>
- <ol class="steps">
-  <li><span class="num" aria-hidden="true">1</span><div class="step"><div><h3>Research</h3><p>Watch the problem happen. Keep asking why until you reach a likely root cause.</p></div><p class="eg">The details arrive as free text, so a person has to read and copy every one.</p><dl class="docs"><div><dt>Cycle notes</dt><dd>Problem, root cause and evidence</dd></div></dl></div></li>
-  <li><span class="num" aria-hidden="true">2</span><div class="step"><div><h3>Define</h3><p>Write the hypothesis and the pass/fail threshold before you build. Record how things work today, and start the PRD.</p></div><p class="eg">Time a few batches and count the wrong entries. Agree how much the time must fall, with no extra errors.</p><dl class="docs"><div><dt>Cycle notes</dt><dd>Baseline, hypothesis and pass mark</dd></div><div><dt class="prd">PRD</dt><dd>Start it: goal and scope</dd></div></dl></div></li>
-  <li><span class="num fast" aria-hidden="true">3</span><div class="step"><div><h3>Build</h3><p>Sketch up to three solutions. Pick the cheapest one that can test the hypothesis, finish its PRD, then build from it.</p></div><p class="eg">A small AI-written script fills in the rows, and a person checks them.</p><dl class="docs"><div><dt>Cycle notes</dt><dd>Solutions sketched, and the one chosen</dd></div><div><dt class="prd">PRD</dt><dd>Parts, owners and progress</dd></div></dl></div></li>
-  <li><span class="num fast" aria-hidden="true">4</span><div class="step"><div><h3>Check</h3><p>Compare the result with the threshold. Did it fix the cause, or only the symptom?</p></div><p class="eg">Run the same kind of batches. Compare minutes per batch and wrong entries.</p><dl class="docs"><div><dt>Cycle notes</dt><dd>Results against the pass mark</dd></div><div><dt class="prd">PRD</dt><dd>Mark each checked part done</dd></div></dl></div></li>
-  <li><span class="num" aria-hidden="true">5</span><div class="step"><div><h3>Decide</h3><p>Persevere, pivot or stop, and write down why. Count the effort of keeping the fix working.</p></div><p class="eg">If fixing the script’s mistakes takes as long as retyping did, pivot or stop.</p><dl class="docs"><div><dt>Cycle notes</dt><dd>The decision, and why</dd></div><div><dt class="prd">PRD</dt><dd>Update it if the plan changes</dd></div></dl></div></li>
-  <li><span class="num" aria-hidden="true">6</span><div class="step"><div><h3>Expand</h3><p>Choose one direction: prove the next part, take on a related problem, or explore the business side.</p></div><p class="eg">Test whether another team with the same problem would use it.</p><dl class="docs"><div><dt>Cycle notes</dt><dd>Where to go next, then start new notes</dd></div><div><dt class="prd">PRD</dt><dd>Keep the same one and update it</dd></div></dl></div></li>
- </ol>
+<section class="sec loop" id="how"><div class="wrap">
+ <h2>From an idea to something you can show</h2>
+ <p class="intro">Six short steps. Start wide, squeeze down to one cheap test, then open up again.</p>
+ <div class="six"><svg class="tube" viewBox="0 0 1200 170" preserveAspectRatio="none" aria-hidden="true"><path class="air" d="M0 7.0L20 7.0L40 7.0L60 7.0L80 7.0L100 7.0L120 7.0L140 7.0L160 7.0L180 7.9L200 10.0L220 13.0L240 16.7L260 21.0L280 25.7L300 30.4L320 35.1L340 39.6L360 43.6L380 46.9L400 49.4L420 50.8L440 51.0L460 51.0L480 51.0L500 51.0L520 51.0L540 51.0L560 51.0L580 51.0L600 51.0L620 51.0L640 51.0L660 51.0L680 51.0L700 51.0L720 51.0L740 51.0L760 51.0L780 51.0L800 50.9L820 49.6L840 47.2L860 43.7L880 39.6L900 34.9L920 30.0L940 25.0L960 20.2L980 15.8L1000 12.1L1020 9.2L1040 7.5L1060 7.0L1080 7.0L1100 7.0L1120 7.0L1140 7.0L1160 7.0L1180 7.0L1200 7.0L1200 163.0L1180 163.0L1160 163.0L1140 163.0L1120 163.0L1100 163.0L1080 163.0L1060 163.0L1040 162.5L1020 160.8L1000 157.9L980 154.2L960 149.8L940 145.0L920 140.0L900 135.1L880 130.4L860 126.3L840 122.8L820 120.4L800 119.1L780 119.0L760 119.0L740 119.0L720 119.0L700 119.0L680 119.0L660 119.0L640 119.0L620 119.0L600 119.0L580 119.0L560 119.0L540 119.0L520 119.0L500 119.0L480 119.0L460 119.0L440 119.0L420 119.2L400 120.6L380 123.1L360 126.4L340 130.4L320 134.9L300 139.6L280 144.3L260 149.0L240 153.3L220 157.0L200 160.0L180 162.1L160 163.0L140 163.0L120 163.0L100 163.0L80 163.0L60 163.0L40 163.0L20 163.0L0 163.0Z"></path><path class="flow" d="M0 38.2L20 38.2L40 38.2L60 38.2L80 38.2L100 38.2L120 38.2L140 38.2L160 38.2L180 38.8L200 40.0L220 41.8L240 44.0L260 46.6L280 49.4L300 52.3L320 55.1L340 57.8L360 60.1L380 62.1L400 63.6L420 64.5L440 64.6L460 64.6L480 64.6L500 64.6L520 64.6L540 64.6L560 64.6L580 64.6L600 64.6L620 64.6L640 64.6L660 64.6L680 64.6L700 64.6L720 64.6L740 64.6L760 64.6L780 64.6L800 64.5L820 63.8L840 62.3L860 60.2L880 57.8L900 55.0L920 52.0L940 49.0L960 46.1L980 43.5L1000 41.3L1020 39.5L1040 38.5L1060 38.2L1080 38.2L1100 38.2L1120 38.2L1140 38.2L1160 38.2L1180 38.2L1200 38.2"></path><path class="flow" d="M0 61.6L20 61.6L40 61.6L60 61.6L80 61.6L100 61.6L120 61.6L140 61.6L160 61.6L180 61.9L200 62.5L220 63.4L240 64.5L260 65.8L280 67.2L300 68.6L320 70.0L340 71.4L360 72.6L380 73.6L400 74.3L420 74.7L440 74.8L460 74.8L480 74.8L500 74.8L520 74.8L540 74.8L560 74.8L580 74.8L600 74.8L620 74.8L640 74.8L660 74.8L680 74.8L700 74.8L720 74.8L740 74.8L760 74.8L780 74.8L800 74.8L820 74.4L840 73.6L860 72.6L880 71.4L900 70.0L920 68.5L940 67.0L960 65.6L980 64.3L1000 63.1L1020 62.3L1040 61.7L1060 61.6L1080 61.6L1100 61.6L1120 61.6L1140 61.6L1160 61.6L1180 61.6L1200 61.6"></path><path class="flow" d="M0 85.0L20 85.0L40 85.0L60 85.0L80 85.0L100 85.0L120 85.0L140 85.0L160 85.0L180 85.0L200 85.0L220 85.0L240 85.0L260 85.0L280 85.0L300 85.0L320 85.0L340 85.0L360 85.0L380 85.0L400 85.0L420 85.0L440 85.0L460 85.0L480 85.0L500 85.0L520 85.0L540 85.0L560 85.0L580 85.0L600 85.0L620 85.0L640 85.0L660 85.0L680 85.0L700 85.0L720 85.0L740 85.0L760 85.0L780 85.0L800 85.0L820 85.0L840 85.0L860 85.0L880 85.0L900 85.0L920 85.0L940 85.0L960 85.0L980 85.0L1000 85.0L1020 85.0L1040 85.0L1060 85.0L1080 85.0L1100 85.0L1120 85.0L1140 85.0L1160 85.0L1180 85.0L1200 85.0"></path><path class="flow" d="M0 108.4L20 108.4L40 108.4L60 108.4L80 108.4L100 108.4L120 108.4L140 108.4L160 108.4L180 108.1L200 107.5L220 106.6L240 105.5L260 104.2L280 102.8L300 101.4L320 100.0L340 98.6L360 97.4L380 96.4L400 95.7L420 95.3L440 95.2L460 95.2L480 95.2L500 95.2L520 95.2L540 95.2L560 95.2L580 95.2L600 95.2L620 95.2L640 95.2L660 95.2L680 95.2L700 95.2L720 95.2L740 95.2L760 95.2L780 95.2L800 95.2L820 95.6L840 96.4L860 97.4L880 98.6L900 100.0L920 101.5L940 103.0L960 104.4L980 105.7L1000 106.9L1020 107.7L1040 108.3L1060 108.4L1080 108.4L1100 108.4L1120 108.4L1140 108.4L1160 108.4L1180 108.4L1200 108.4"></path><path class="flow" d="M0 131.8L20 131.8L40 131.8L60 131.8L80 131.8L100 131.8L120 131.8L140 131.8L160 131.8L180 131.2L200 130.0L220 128.2L240 126.0L260 123.4L280 120.6L300 117.7L320 114.9L340 112.2L360 109.9L380 107.9L400 106.4L420 105.5L440 105.4L460 105.4L480 105.4L500 105.4L520 105.4L540 105.4L560 105.4L580 105.4L600 105.4L620 105.4L640 105.4L660 105.4L680 105.4L700 105.4L720 105.4L740 105.4L760 105.4L780 105.4L800 105.5L820 106.2L840 107.7L860 109.8L880 112.2L900 115.0L920 118.0L940 121.0L960 123.9L980 126.5L1000 128.7L1020 130.5L1040 131.5L1060 131.8L1080 131.8L1100 131.8L1120 131.8L1140 131.8L1160 131.8L1180 131.8L1200 131.8"></path><path class="wall" d="M0 7.0L20 7.0L40 7.0L60 7.0L80 7.0L100 7.0L120 7.0L140 7.0L160 7.0L180 7.9L200 10.0L220 13.0L240 16.7L260 21.0L280 25.7L300 30.4L320 35.1L340 39.6L360 43.6L380 46.9L400 49.4L420 50.8L440 51.0L460 51.0L480 51.0L500 51.0L520 51.0L540 51.0L560 51.0L580 51.0L600 51.0L620 51.0L640 51.0L660 51.0L680 51.0L700 51.0L720 51.0L740 51.0L760 51.0L780 51.0L800 50.9L820 49.6L840 47.2L860 43.7L880 39.6L900 34.9L920 30.0L940 25.0L960 20.2L980 15.8L1000 12.1L1020 9.2L1040 7.5L1060 7.0L1080 7.0L1100 7.0L1120 7.0L1140 7.0L1160 7.0L1180 7.0L1200 7.0"></path><path class="wall" d="M0 163.0L20 163.0L40 163.0L60 163.0L80 163.0L100 163.0L120 163.0L140 163.0L160 163.0L180 162.1L200 160.0L220 157.0L240 153.3L260 149.0L280 144.3L300 139.6L320 134.9L340 130.4L360 126.4L380 123.1L400 120.6L420 119.2L440 119.0L460 119.0L480 119.0L500 119.0L520 119.0L540 119.0L560 119.0L580 119.0L600 119.0L620 119.0L640 119.0L660 119.0L680 119.0L700 119.0L720 119.0L740 119.0L760 119.0L780 119.0L800 119.1L820 120.4L840 122.8L860 126.3L880 130.4L900 135.1L920 140.0L940 145.0L960 149.8L980 154.2L1000 157.9L1020 160.8L1040 162.5L1060 163.0L1080 163.0L1100 163.0L1120 163.0L1140 163.0L1160 163.0L1180 163.0L1200 163.0"></path></svg>
+  <ol>
+   <li><span class="num" aria-hidden="true">1</span><h3>Research</h3><p>Find the real cause.</p></li>
+   <li><span class="num" aria-hidden="true">2</span><h3>Define</h3><p>Decide what a pass looks like.</p></li>
+   <li><span class="num fast" aria-hidden="true">3</span><h3>Build</h3><p>Make the cheapest test.</p></li>
+   <li><span class="num fast" aria-hidden="true">4</span><h3>Check</h3><p>See if it worked.</p></li>
+   <li><span class="num" aria-hidden="true">5</span><h3>Decide</h3><p>Keep going, change or stop.</p></li>
+   <li><span class="num" aria-hidden="true">6</span><h3>Expand</h3><p>Pick what comes next.</p></li>
+  </ol>
  </div>
- <p class="back">Then go back to step 1. Stopping counts too: a cycle that disproves its hypothesis has worked.</p>
+ <div class="go"><a class="btn" href="how-it-works.html">See how it works</a></div>
 </div></section>
 
 <section class="sec dark" id="why-prd"><div class="wrap">
  <h2>Why write a plan when AI can just build it?</h2>
- <p class="intro">Because AI builds what it understood, not what you meant. Writing down what you want first is called spec-driven work. It is an old idea, and AI has made it matter again.</p>
- <ol class="story">
-  <li><b>1970s</b><div><h3>Plan everything first</h3><p>Big software projects wrote long requirements before any code. Even <a href="https://en.wikipedia.org/wiki/Winston_W._Royce">an early paper on this approach</a> warned that getting it right in one pass was risky.</p></div></li>
-  <li><b>2001</b><div><h3>Build sooner, write less</h3><p>The <a href="https://agilemanifesto.org/">Agile Manifesto</a> put working software ahead of heavy documents. Plans got shorter, and teammates filled the gaps by talking.</p></div></li>
-  <li><b>2004</b><div><h3>The idea gets its name</h3><p><a href="https://doi.org/10.1007/978-3-540-24853-8_12">A research paper</a> on “Specification-Driven Development” joined the two: stay agile, but say what the code must do first.</p></div></li>
-  <li><b>Early 2025</b><div><h3>Just ask the AI</h3><p><a href="https://en.wikipedia.org/wiki/Vibe_coding">“Vibe coding”</a> gets its name: describe what you want, accept what comes back, and keep going. It is quick to start, but AI guesses whatever you leave out.</p></div></li>
-  <li><b>Mid 2025 on</b><div><h3>The spec comes back</h3><p>Tools such as Amazon’s Kiro, GitHub’s <a href="https://github.com/github/spec-kit">Spec Kit</a> and <a href="https://github.com/Fission-AI/OpenSpec">OpenSpec</a> put a written spec in front of the AI again.</p></div></li>
+ <p class="intro">Because AI builds what it understood, not what you meant.</p>
+ <ol class="beats">
+  <li><b>Before</b><h3>Plan everything first</h3><p>Teams wrote long documents before building anything. It was careful, but slow, and hard to change.</p></li>
+  <li><b>Then</b><h3>Just ask the AI</h3><p>Now you can build in an afternoon. But AI guesses whatever you leave out, and forgets it by the next chat.</p></li>
+  <li><b>Zero-Drag</b><h3>One short plan, shared</h3><p>Write down what you want on a page. You, your team and everyone’s AI work from it, and it changes as you learn.</p></li>
  </ol>
- <div class="now">
-  <div><h3>Why it helps with AI</h3><ul>
-   <li><strong>Less guessing.</strong> AI fills gaps with something that looks right. A spec leaves fewer gaps.</li>
-   <li><strong>It remembers for you.</strong> A new chat doesn’t know what you decided in the last one. The PRD does.</li>
-   <li><strong>Building is now the quick part.</strong> You can build the wrong thing in an afternoon, so being clear matters more.</li></ul></div>
-  <div><h3>Why it helps a team</h3><ul>
-   <li><strong>One plan for every AI.</strong> Each person’s AI knows only what that person told it. One PRD gives them all the same picture.</li>
-   <li><strong>Parts that fit.</strong> People build at the same time, so the PRD shows who owns what and where the parts meet.</li>
-   <li><strong>The reasons stay.</strong> When someone joins, leaves or forgets, the decisions are still written down.</li></ul></div>
- </div>
- <p class="last">It has limits. A long spec slows down a small job, and AI can still miss parts of it. So keep it short, and check what you get.</p>
+ <p class="last">That page is called a PRD. In a team, it shows who is doing what and how far along it is.</p>
+ <div class="go"><a class="btn go-orange" href="why-a-prd.html">Read the full story</a></div>
 </div></section>
 
 <section class="sec"><div class="wrap">
- <div class="spec" id="prd">
- <div>
-  <h2>The PRD is how you do it</h2>
-  <p class="intro">A PRD (product requirements document) is where you write the spec. Think of it as a flight plan: file it before you build, and update it when the route changes.</p>
-  <ol class="rules">
-   <li><strong>Start it in Define, finish it before you build</strong><span>Goal, pass mark, scope, parts, and what “done” means for each.</span></li>
-   <li><strong>Keep one PRD, with an owner on every part</strong><span>AI can tell whose part is whose and still see the whole project.</span></li>
-   <li><strong>Track progress inside it</strong><span>Each owner updates their part, so everyone sees what is done and what is stuck.</span></li>
-   <li><strong>Change the PRD first, then the build</strong><span>Otherwise the next person, or the next chat, won’t know.</span></li>
-  </ol>
-  <div class="go"><a class="btn" href="https://github.com/Jailhouse8317/zero-drag-framework/blob/main/templates/prd.md">Get the PRD template</a><a class="btn alt" href="guide/spec-driven-workflow.html">Read the PRD guide</a></div>
- </div>
- <figure class="plan">
-  <div class="sheet">
-   <h3>PRD: emails into a spreadsheet</h3>
-   <dl>
-    <div><dt>Goal</dt><dd>Fill in the rows without retyping</dd></div>
-    <div><dt>Pass mark</dt><dd>18 of 20 emails right</dd></div>
-    <div><dt>Out of scope</dt><dd>Replying to customers</dd></div>
-   </dl>
-   <div class="tally"><p><strong>Progress</strong><span>1 of 3 parts done</span></p><div aria-hidden="true"><s class="full"></s><s></s><s></s></div></div>
-   <ul>
-    <li><b>Part 1: Read the emails</b><i>Builder A</i><span>Done when all five details are found</span><em class="ok">Done</em></li>
-    <li><b>Part 2: Fill in the rows</b><i>Builder B</i><span>Done when each email makes one row</span><em>Building: adding the date column</em></li>
-    <li><b>Part 3: Flag odd orders</b><i>Office admin</i><span>Done when a person sees every odd one</span><em class="stuck">Blocked: needs part 2 first</em></li>
-   </ul>
-  </div>
-  <figcaption>An illustration, using the same email example. A quick solo test may only need the cycle notes. A team uses both: new notes for each cycle, and one PRD throughout.</figcaption>
- </figure>
- </div>
-</div></section>
-
-<section class="sec sky"><div class="wrap">
- <h2>Go deeper in the docs</h2>
- <p class="intro">The detail lives there, so you only read it when you need it.</p>
- <ul class="deeper">
-  <li><a href="guide/measure.html"><strong>What to measure</strong><span>Three numbers decide it: does it work, is there less effort, and are errors no worse?</span></a></li>
-  <li><a href="guide/trl.html"><strong>How far it goes</strong><span>To a small working prototype in the lab (TRL 4), not a finished product.</span></a></li>
-  <li><a href="guide/spec-driven-workflow.html"><strong>Working from a PRD</strong><span>What goes in it, how to build from it with AI, and how to track progress.</span></a></li>
-  <li><a href="guide/check-ins.html"><strong>Check-ins and showcases</strong><span>Short team check-ins, and when to show stakeholders something real.</span></a></li>
-  <li><a href="guide/after-the-prototype.html"><strong>After the prototype</strong><span>Keeping the fix working, and where to take it next.</span></a></li>
-  <li><a href="guide/compare.html"><strong>Compared with other frameworks</strong><span>Design Thinking, Double Diamond, Lean Startup, Agile and more.</span></a></li>
- </ul>
-</div></section>
-
-<section class="sec"><div class="wrap">
- <h2>Preflight check</h2>
- <p class="intro">Click each one that is true for your idea. Get all four to launch.</p>
+ <h2>Is it right for your idea?</h2>
+ <p class="intro">Do a quick preflight check. Click each one that is true, and get all four to launch.</p>
  <div class="preflight">
   <div class="checks" id="checks">
    <label><input type="checkbox" autocomplete="off">Nobody knows the solution yet.</label>
@@ -430,9 +140,9 @@ footer small{font-size:.94rem;color:#d5e6f2}
 
 <footer><div class="wrap sec">
  <h2>Try one cycle</h2>
- <p>Pick one problem, open the template, and fill in Research and Define before you build anything.</p>
- <p>This is an early version with no completed cycles published yet. If you run one, share it on GitHub, even if it fails.</p>
- <div class="go"><a class="btn go-orange" href="template.html">Open the cycle template</a><a class="btn alt" href="https://github.com/Jailhouse8317/zero-drag-framework/tree/main/examples">Share a cycle</a></div>
+ <p>Pick one problem that bugs you, open the template, and fill in the first two steps before you build anything.</p>
+ <p>This is an early version with no completed cycles published yet. If you run one, <a href="https://github.com/Jailhouse8317/zero-drag-framework/tree/main/examples">share it on GitHub</a>, even if it fails.</p>
+ <div class="go"><a class="btn go-orange" href="template.html">Open the cycle template</a><a class="btn alt" href="guide/">Read the docs</a></div>
  <small>Free to use, adapt and share under <a href="https://github.com/Jailhouse8317/zero-drag-framework/blob/main/LICENSE">CC BY 4.0</a>, with credit.</small>
 </div></footer>
 
@@ -519,43 +229,6 @@ footer small{font-size:.94rem;color:#d5e6f2}
  }
  function el(n,a,into){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);(into||svg).appendChild(e);return e}
 
- // the narrowing channel: the same air has to fit through, so it goes faster where the channel is thin
- var pipe=document.getElementById('gusts'),channel=document.getElementById('channel'),pipeSeen=false,pipeLast=0,pipeFrame=0,pipeTime=0,pipeTall=1000;
- function halfAt(y){return 138-92*(ease((y/1000-.13)/.23)-ease((y/1000-.66)/.22))}
- var ARRIVE=[0];
- for(k=10;k<=1000;k+=10)ARRIVE.push(ARRIVE[k/10-1]+10*halfAt(k-5)/138);
- var TRIP=ARRIVE[100],TRAIL=34,GUSTS=[];
- function placeAt(time){ // how far down the channel the air is after this long
-  if(time<=0)return time;
-  if(time>=TRIP)return 1000+time-TRIP;
-  for(var a=0,b=100;b-a>1;){var m=a+b>>1;if(ARRIVE[m]<=time)a=m;else b=m}
-  return a*10+10*(time-ARRIVE[a])/(ARRIVE[b]-ARRIVE[a]);
- }
- [-.72,-.43,-.14,.14,.43,.72].forEach(function(where,n){
-  for(var g=0;g<4;g++)GUSTS.push({where:where,start:(g/4+[0,.13,.06,.19,.03,.15][n]+(g*n%3)*.02)*(TRIP+TRAIL),e:el('path',{},pipe)});
- });
- function flow(){
-  GUSTS.forEach(function(g){
-   var head=(pipeTime+g.start)%(TRIP+TRAIL),d='';
-   for(var i=0;i<=8;i++){
-    var y=Math.max(0,Math.min(1000,placeAt(head-TRAIL+TRAIL*i/8)));
-    d+=(i?'L':'M')+(150+g.where*halfAt(y)).toFixed(1)+' '+y.toFixed(1);
-   }
-   g.e.setAttribute('d',d);
-  });
- }
- function pipeTick(now){
-  var dt=Math.min(.05,pipeLast?(now-pipeLast)/1000:0);
-  pipeLast=now;pipeTime+=dt*130*1000/pipeTall;
-  flow();
-  pipeFrame=requestAnimationFrame(pipeTick);
- }
- function runPipe(){
-  cancelAnimationFrame(pipeFrame);pipeLast=0;pipeTall=channel.clientHeight||1000;
-  if(blowing&&pipeSeen)pipeFrame=requestAnimationFrame(pipeTick);
-  pipe.style.display=blowing?'':'none';
- }
-
  // the wind: about twice as fast once the drag is gone
  var calm=matchMedia('(prefers-reduced-motion: reduce)'),buttons=[].slice.call(document.querySelectorAll('.windy')),blowing=!calm.matches,seenNow=true,last=0,frame=0;
  function tick(now){
@@ -569,12 +242,10 @@ footer small{font-size:.94rem;color:#d5e6f2}
   if(blowing&&seenNow)frame=requestAnimationFrame(tick);
   svg.classList.toggle('still',!blowing);
   buttons.forEach(function(b){b.textContent=blowing?'Pause the wind':'Start the wind'});
-  runPipe();
  }
  buttons.forEach(function(b){b.hidden=false;b.addEventListener('click',function(){blowing=!blowing;run()})});
  calm.addEventListener('change',function(){blowing=!calm.matches;run()});
  if('IntersectionObserver' in window)new IntersectionObserver(function(e){seenNow=e[0].isIntersecting;run()}).observe(svg);
- if('IntersectionObserver' in window)new IntersectionObserver(function(e){pipeSeen=e[0].isIntersecting;runPipe()}).observe(channel);else{pipeSeen=true}
  function seen(){document.getElementById('dial').classList.remove('fresh')}
  dial.addEventListener('input',shape);dial.addEventListener('pointerdown',seen);dial.addEventListener('focus',seen);addEventListener('resize',shape);
  shape();run();

@@ -143,7 +143,7 @@ def menu(page):
 
 def build():
     nav = (ROOT / "tools" / "nav.html").read_text(encoding="utf-8")
-    nav = nav.replace("{r}", "../").replace("{g}", "./").replace("{d}", ' aria-current="page"').replace("{t}", "")
+    nav = nav.replace("{r}", "../").replace("{g}", "./").replace("{d}", ' aria-current="page"').replace("{t}", "").replace("{h}", "").replace("{w}", "")
     icon = re.search(r'<link rel="icon".+', (ROOT / "docs" / "index.html").read_text(encoding="utf-8"))[0]
     for old in OUT.glob("*.html"):
         old.unlink()
