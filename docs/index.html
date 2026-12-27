@@ -147,7 +147,7 @@ footer small{font-size:.94rem;color:var(--smoke)}
  document.getElementById('dial').hidden=false;
  function mix(a,b,t){return a+(b-a)*t}
  function draw(){
-  var t=dial.value/100,small=svg.clientWidth<760,W=small?620:1400,x0=small?60:250;
+  var t=dial.value/100,small=svg.clientWidth<=760,W=Math.max(500,H*svg.clientWidth/(svg.clientHeight||H)),x0=small?50:Math.max(150,W*.16);
   var len=mix(small?130:170,small?440:640,t),x1=x0+len;
   svg.setAttribute('viewBox','0 0 '+W+' '+H);
   svg.setAttribute('preserveAspectRatio','xMidYMid slice');
@@ -185,7 +185,7 @@ footer small{font-size:.94rem;color:var(--smoke)}
   words.forEach(function(w,n){
    var gone=Math.max(0,Math.min(1,(t-.08-(words.length-1-n)*.13)/.13));
    if(gone>=1)return;
-   var e=add('text',{x:x1+pos[n][0]+gone*50,y:C+pos[n][1]+7,opacity:1-gone});
+   var e=add('text',{x:x1+pos[n][0]*(small?1:Math.min(1,(W-x0-270)/800))+gone*50,y:C+pos[n][1]+7,opacity:1-gone});
    e.textContent=w;
   });
  }
