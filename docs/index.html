@@ -15,6 +15,7 @@
 @font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 :root{--grip:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none' stroke='%230a1f3d' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 8l-7 7 7 7M19 8l7 7-7 7'/%3E%3C/svg%3E");--sky:#bfe7f6;--navy:#0e2a52;--air:#2f80b9;--wing:#f57f22;--rust:#b9500a;--pale:#eaf6fb;--paper:#fff;--ink:#0e2a52;--soft:#43587a;--line:#a9cbdc}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 Archivo,system-ui,sans-serif}
 .wrap{max-width:1120px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
@@ -116,6 +117,9 @@ footer a:not(.btn){color:#fff}
 .sky{background:var(--sky)}
 .climb{display:block;width:100%;height:auto;margin-top:30px}
 .narrow{display:none}
+#again{margin-top:22px}
+.needle{transform-origin:150px 138px}
+#ping{transform-box:fill-box;transform-origin:center}
 .preflight{display:grid;grid-template-columns:4fr 3fr;gap:30px 56px;margin-top:30px}
 .checks{display:grid;grid-auto-rows:1fr;gap:12px}
 .checks label{display:flex;gap:18px;align-items:center;min-height:66px;padding:10px 20px;border:2px solid var(--navy);border-radius:8px;background:#fff;box-shadow:0 4px 0 var(--navy);font-size:1.12rem;font-weight:600;line-height:1.35;cursor:pointer;transition:transform .1s,box-shadow .1s}
@@ -237,7 +241,8 @@ footer small{font-size:.94rem;color:#d5e6f2}
 <g class="r2"><circle cx="245" cy="216" r="8" fill="#bfe7f6"></circle><text stroke="#1d4a80" stroke-width="7" stroke-linejoin="round" paint-order="stroke" x="263" y="223">Every row is copied by hand</text></g>
 <g class="r3"><circle cx="228" cy="98" r="9" fill="#f57f22"></circle><path d="M210 89v-9h9M237 80h9v9M246 107v9h-9M219 116h-9v-9" stroke="#f57f22" stroke-width="3"></path><text stroke="#1d4a80" stroke-width="7" stroke-linejoin="round" paint-order="stroke" x="258" y="105">Details arrive as free text</text></g></g>
 <path d="M300 392l6 14 16 9v5h-44v-5l16 -9z" fill="#ffffff"></path>
-</svg>
+ <circle id="ping" r="11" stroke="#bfe7f6" stroke-width="3" opacity="0"></circle>
+ </svg>
 </div></section>
 
 <section class="sec loop"><div class="wrap steps-wrap">
@@ -268,9 +273,9 @@ footer small{font-size:.94rem;color:#d5e6f2}
  <h2>Three dials decide it, not opinions</h2>
  <p class="intro">Set the orange pass marks before you build. Pale blue is the pass zone. The readings here are illustrations.</p>
  <div class="dials">
-  <div><svg viewBox="0 0 300 266" role="img" aria-label="Dial from 0 to 10 with the pass mark at 9" fill="none"><circle cx="150" cy="138" r="126" fill="#15376a"></circle><path d="M61.7 189.0A102 102 0 1 1 238.3 189.0" stroke="#3c628f" stroke-width="13"></path><path d="M251.4 148.7A102 102 0 0 1 238.3 189.0" stroke="#bfe7f6" stroke-width="13"></path><path d="M70.3 184.0L79.0 179.0M58.5 147.6L68.4 146.6M62.5 109.6L72.0 112.7M81.6 76.4L89.1 83.1M112.6 54.0L116.6 63.1M150.0 46.0L150.0 56.0M187.4 54.0L183.4 63.1M218.4 76.4L210.9 83.1M237.5 109.6L228.0 112.7M241.5 147.6L231.6 146.6M229.7 184.0L221.0 179.0" stroke="#bfe7f6" stroke-width="2"></path><path d="M225.6 145.9L269.3 150.5" stroke="#f57f22" stroke-width="6"></path><path d="M150 138L183.7 76.7" stroke="#ffffff" stroke-width="5" stroke-linecap="round"></path><circle cx="150" cy="138" r="10" fill="#ffffff"></circle><g font-size="17" font-weight="600" fill="#ffffff" text-anchor="middle"><text x="84" y="226">0</text><text x="216" y="226">10</text></g></svg><h3>1. Does it work?</h3><p>Prove this first. Set a technical pass mark, such as “reads the sensor correctly in 9 out of 10 tests”. The needle has to reach it.</p></div>
-  <div><svg viewBox="0 0 300 266" role="img" aria-label="Effort dial: today reads high, the pass zone is low" fill="none"><circle cx="150" cy="138" r="126" fill="#15376a"></circle><path d="M61.7 189.0A102 102 0 1 1 238.3 189.0" stroke="#3c628f" stroke-width="13"></path><path d="M61.7 189.0A102 102 0 0 1 108.5 44.8" stroke="#bfe7f6" stroke-width="13"></path><path d="M70.3 184.0L79.0 179.0M58.5 147.6L68.4 146.6M62.5 109.6L72.0 112.7M81.6 76.4L89.1 83.1M112.6 54.0L116.6 63.1M150.0 46.0L150.0 56.0M187.4 54.0L183.4 63.1M218.4 76.4L210.9 83.1M237.5 109.6L228.0 112.7M241.5 147.6L231.6 146.6M229.7 184.0L221.0 179.0" stroke="#bfe7f6" stroke-width="2"></path><path d="M119.1 68.6L101.2 28.4" stroke="#f57f22" stroke-width="6"></path><path d="M150 138L216.6 116.4" stroke="#ffffff" stroke-width="5" stroke-linecap="round"></path><circle cx="150" cy="138" r="10" fill="#ffffff"></circle><g font-size="17" font-weight="600" fill="#ffffff" text-anchor="middle"><text x="84" y="226">Low</text><text x="216" y="226">High</text></g></svg><h3>2. Is there less effort?</h3><p>Count minutes or manual touches. The needle is today. It has to drop past the pass mark.</p></div>
-  <div><svg viewBox="0 0 300 266" role="img" aria-label="Error dial: today’s level is the limit" fill="none"><circle cx="150" cy="138" r="126" fill="#15376a"></circle><path d="M61.7 189.0A102 102 0 1 1 238.3 189.0" stroke="#3c628f" stroke-width="13"></path><path d="M61.7 189.0A102 102 0 0 1 90.0 55.5" stroke="#bfe7f6" stroke-width="13"></path><path d="M70.3 184.0L79.0 179.0M58.5 147.6L68.4 146.6M62.5 109.6L72.0 112.7M81.6 76.4L89.1 83.1M112.6 54.0L116.6 63.1M150.0 46.0L150.0 56.0M187.4 54.0L183.4 63.1M218.4 76.4L210.9 83.1M237.5 109.6L228.0 112.7M241.5 147.6L231.6 146.6M229.7 184.0L221.0 179.0" stroke="#bfe7f6" stroke-width="2"></path><path d="M105.3 76.5L79.5 40.9" stroke="#f57f22" stroke-width="6"></path><path d="M150 138L108.9 81.4" stroke="#ffffff" stroke-width="5" stroke-linecap="round"></path><circle cx="150" cy="138" r="10" fill="#ffffff"></circle><g font-size="17" font-weight="600" fill="#ffffff" text-anchor="middle"><text x="84" y="226">Few</text><text x="216" y="226">Many</text></g></svg><h3>3. Are errors no worse?</h3><p>Count mistakes and rework. This is the guardrail: the needle must not go past where it is today.</p></div>
+  <div><svg viewBox="0 0 300 266" role="img" aria-label="Dial from 0 to 10 with the pass mark at 9" fill="none"><circle cx="150" cy="138" r="126" fill="#15376a"></circle><path d="M61.7 189.0A102 102 0 1 1 238.3 189.0" stroke="#3c628f" stroke-width="13"></path><path d="M251.4 148.7A102 102 0 0 1 238.3 189.0" stroke="#bfe7f6" stroke-width="13"></path><path d="M70.3 184.0L79.0 179.0M58.5 147.6L68.4 146.6M62.5 109.6L72.0 112.7M81.6 76.4L89.1 83.1M112.6 54.0L116.6 63.1M150.0 46.0L150.0 56.0M187.4 54.0L183.4 63.1M218.4 76.4L210.9 83.1M237.5 109.6L228.0 112.7M241.5 147.6L231.6 146.6M229.7 184.0L221.0 179.0" stroke="#bfe7f6" stroke-width="2"></path><path d="M225.6 145.9L269.3 150.5" stroke="#f57f22" stroke-width="6"></path><path d="M150 138L183.7 76.7" class="needle" stroke="#ffffff" stroke-width="5" stroke-linecap="round"></path><circle cx="150" cy="138" r="10" fill="#ffffff"></circle><g font-size="17" font-weight="600" fill="#ffffff" text-anchor="middle"><text x="84" y="226">0</text><text x="216" y="226">10</text></g></svg><h3>1. Does it work?</h3><p>Prove this first. Set a technical pass mark, such as “reads the sensor correctly in 9 out of 10 tests”. The needle has to reach it.</p></div>
+  <div><svg viewBox="0 0 300 266" role="img" aria-label="Effort dial: today reads high, the pass zone is low" fill="none"><circle cx="150" cy="138" r="126" fill="#15376a"></circle><path d="M61.7 189.0A102 102 0 1 1 238.3 189.0" stroke="#3c628f" stroke-width="13"></path><path d="M61.7 189.0A102 102 0 0 1 108.5 44.8" stroke="#bfe7f6" stroke-width="13"></path><path d="M70.3 184.0L79.0 179.0M58.5 147.6L68.4 146.6M62.5 109.6L72.0 112.7M81.6 76.4L89.1 83.1M112.6 54.0L116.6 63.1M150.0 46.0L150.0 56.0M187.4 54.0L183.4 63.1M218.4 76.4L210.9 83.1M237.5 109.6L228.0 112.7M241.5 147.6L231.6 146.6M229.7 184.0L221.0 179.0" stroke="#bfe7f6" stroke-width="2"></path><path d="M119.1 68.6L101.2 28.4" stroke="#f57f22" stroke-width="6"></path><path d="M150 138L216.6 116.4" class="needle" stroke="#ffffff" stroke-width="5" stroke-linecap="round"></path><circle cx="150" cy="138" r="10" fill="#ffffff"></circle><g font-size="17" font-weight="600" fill="#ffffff" text-anchor="middle"><text x="84" y="226">Low</text><text x="216" y="226">High</text></g></svg><h3>2. Is there less effort?</h3><p>Count minutes or manual touches. The needle is today. It has to drop past the pass mark.</p></div>
+  <div><svg viewBox="0 0 300 266" role="img" aria-label="Error dial: today’s level is the limit" fill="none"><circle cx="150" cy="138" r="126" fill="#15376a"></circle><path d="M61.7 189.0A102 102 0 1 1 238.3 189.0" stroke="#3c628f" stroke-width="13"></path><path d="M61.7 189.0A102 102 0 0 1 90.0 55.5" stroke="#bfe7f6" stroke-width="13"></path><path d="M70.3 184.0L79.0 179.0M58.5 147.6L68.4 146.6M62.5 109.6L72.0 112.7M81.6 76.4L89.1 83.1M112.6 54.0L116.6 63.1M150.0 46.0L150.0 56.0M187.4 54.0L183.4 63.1M218.4 76.4L210.9 83.1M237.5 109.6L228.0 112.7M241.5 147.6L231.6 146.6M229.7 184.0L221.0 179.0" stroke="#bfe7f6" stroke-width="2"></path><path d="M105.3 76.5L79.5 40.9" stroke="#f57f22" stroke-width="6"></path><path d="M150 138L108.9 81.4" class="needle" stroke="#ffffff" stroke-width="5" stroke-linecap="round"></path><circle cx="150" cy="138" r="10" fill="#ffffff"></circle><g font-size="17" font-weight="600" fill="#ffffff" text-anchor="middle"><text x="84" y="226">Few</text><text x="216" y="226">Many</text></g></svg><h3>3. Are errors no worse?</h3><p>Count mistakes and rework. This is the guardrail: the needle must not go past where it is today.</p></div>
  </div>
  <p class="last">If errors are the main problem, swap dials 2 and 3.</p>
 </div></section>
@@ -290,6 +295,7 @@ footer small{font-size:.94rem;color:#d5e6f2}
 <path d="M72 520C96 520 92 464 116 464C140 464 136 408 160 408C184 408 180 352 204 352" stroke="#f57f22" stroke-width="7" stroke-linecap="round"></path><circle cx="72" cy="520" r="8" fill="#0e2a52"></circle><circle cx="116" cy="464" r="8" fill="#0e2a52"></circle><circle cx="160" cy="408" r="8" fill="#0e2a52"></circle>
 <g transform="translate(208 349) rotate(62) scale(.92)"><path d="M0 -40L4 -27L6 -10L30 14V21L7 16L6 25L15 34V39L0 35L-15 39V34L-6 25L-7 16L-30 21V14L-6 -10L-4 -27Z" fill="#0e2a52" stroke="#bfe7f6" stroke-width="3" paint-order="stroke"></path></g>
 <g font-size="15" font-weight="600" fill="#0e2a52" stroke="#bfe7f6" stroke-width="6" stroke-linejoin="round" paint-order="stroke"><text x="85" y="540">Basic principles</text><text x="85" y="558">are known</text><text x="129" y="484">There is</text><text x="129" y="502">a concept</text><text x="173" y="428">The key part</text><text x="173" y="446">works on its own</text><text x="54" y="317">The main parts work</text><text x="54" y="335">together in the lab</text><text x="62" y="182">Hand over at level 5</text><text x="62" y="201" font-weight="500">Realistic conditions,</text><text x="62" y="220" font-weight="500">then real use</text></g></svg>
+ <button class="btn alt small" type="button" id="again" hidden>Fly it again</button>
  <p class="last">Level 4 proves the idea works at small scale. It doesn’t mean the product is ready to use.</p>
 </div></section>
 
@@ -487,8 +493,86 @@ footer small{font-size:.94rem;color:#d5e6f2}
  var radar=document.getElementById('radar'),why=document.getElementById('why'),verdict=document.getElementById('verdict'),n=1;
  var says=['Stop here and you get a band-aid fix.','Closer. Keep looking.','A likely root cause, worth building for.'];
  function show(){radar.dataset.n=n;why.textContent=n===3?'Start again':'Ask why';verdict.textContent=says[n-1]}
+ var still=matchMedia('(prefers-reduced-motion: reduce)'),canMove=!!Element.prototype.animate&&'IntersectionObserver' in window;
+ // plays once, when the section is properly on screen; until then the page shows the finished drawing
+ function whenSeen(target,ready,play){
+  if(!canMove)return;
+  var set=false,io=new IntersectionObserver(function(e){
+   e=e[e.length-1];
+   if(still.matches||!e.isIntersecting)return;
+   if(!set){set=true;ready()}
+   if(e.intersectionRatio>.55||e.intersectionRect.height>innerHeight*.6){io.disconnect();play()}
+  },{threshold:[0,.2,.4,.56,.8]});
+  io.observe(target);
+ }
+
+ // radar: one pass of the beam, then a ping on what it found
+ var beam=radar.querySelector('.sweep'),ping=document.getElementById('ping'),found=[[282,322],[245,216],[228,98]],rest=[-46,40,-34];
+ function scan(){
+  if(!canMove||still.matches)return;
+  beam.animate([{transform:'rotate(-50deg)'},{transform:'rotate(50deg)',offset:.6},{transform:'rotate('+rest[n-1]+'deg)'}],{duration:1500,easing:'ease-in-out'});
+  ping.setAttribute('cx',found[n-1][0]);ping.setAttribute('cy',found[n-1][1]);
+  ping.setAttribute('stroke',n===3?'#f57f22':'#bfe7f6');
+  ping.getAnimations().forEach(function(a){a.cancel()});
+  ping.animate([{transform:'scale(1)',opacity:1},{transform:'scale(4.5)',opacity:0}],{duration:900,delay:420,iterations:2,easing:'ease-out'});
+ }
+ whenSeen(radar.querySelector('.scope'),function(){},scan);
+
+ // dials: like a cockpit at start-up, each needle runs to the end of the scale and settles on its reading
+ var starts=[];
+ whenSeen(document.querySelector('.dials'),function(){
+  starts=[.62,.8,.35].map(function(v,k){
+   var a=document.querySelectorAll('.needle')[k].animate([
+    {transform:'rotate('+-240*v+'deg)',easing:'cubic-bezier(.5,0,.3,1)'},
+    {transform:'rotate('+240*(1-v)+'deg)',offset:.45,easing:'cubic-bezier(.5,0,.4,1)'},
+    {transform:'rotate(-9deg)',offset:.8,easing:'ease-in-out'},
+    {transform:'rotate(4deg)',offset:.91,easing:'ease-in-out'},
+    {transform:'none'}],{duration:2300,delay:k*220,fill:'backwards'});
+   a.pause();return a;
+  });
+ },function(){starts.forEach(function(a){a.play()})});
+
+ // climb: the jet flies the path, slowing at each level it reaches
+ var again=document.getElementById('again'),flying=0,charts=[].map.call(document.querySelectorAll('.climb'),function(c){
+  var trail=c.querySelector('path[stroke="#f57f22"]'),jet=c.querySelector('g[transform*="rotate"]'),dash=c.querySelector('path[stroke-dasharray]');
+  var m=jet.getAttribute('transform').match(/translate\(([\d.]+) ([\d.]+)\) rotate\(([\d.]+)\) scale\(([\d.]+)\)/).slice(1).map(Number);
+  return {svg:c,trail:trail,jet:jet,dash:dash,to:m,home:jet.getAttribute('transform'),boxes:[].slice.call(c.querySelectorAll('rect'),0,4),texts:[].slice.call(c.querySelectorAll('text[text-anchor="middle"]'),0,4)};
+ });
+ function flyTo(part){ // 0 is level 1, 3 is level 4
+  charts.forEach(function(c){
+   var all=c.all||(c.all=c.trail.getTotalLength());
+   if(!all)return;
+   var leg=Math.min(2,Math.floor(part)),in_=part-leg,go=in_*in_*(3-2*in_),f=(leg+go)/3,at=f*all;
+   var a=c.trail.getPointAtLength(Math.max(0,at-6)),b=c.trail.getPointAtLength(Math.min(all,at+6)),pt=c.trail.getPointAtLength(at),end=c.trail.getPointAtLength(all);
+   var turn=90+Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI,late=Math.max(0,(f-.8)/.2);
+   turn+=(c.to[2]-turn)*late*late;
+   c.jet.setAttribute('transform','translate('+(pt.x+(c.to[0]-end.x)*f).toFixed(1)+' '+(pt.y+(c.to[1]-end.y)*f).toFixed(1)+') rotate('+turn.toFixed(1)+') scale('+c.to[3]+')');
+   c.trail.setAttribute('stroke-dasharray',at.toFixed(1)+' '+(all+20));
+   c.trail.setAttribute('stroke-opacity',at>1?1:0);
+   c.dash.setAttribute('opacity',part>=3?1:.18);
+   c.boxes.forEach(function(x,k){var on=part>=k-.04;x.setAttribute('fill',on?'#0e2a52':'#eaf6fb');c.texts[k].setAttribute('fill',on?'#fff':'#43587a')});
+  });
+ }
+ function landed(){
+  charts.forEach(function(c){c.jet.setAttribute('transform',c.home);c.trail.removeAttribute('stroke-dasharray');c.trail.removeAttribute('stroke-opacity');c.dash.removeAttribute('opacity');c.all=0});
+ }
+ function fly(){
+  var t0;
+  cancelAnimationFrame(flying);
+  flying=requestAnimationFrame(function step(now){
+   t0=t0||now;
+   var part=Math.max(0,(now-t0-250)/1150);
+   if(part>=3)return flyTo(3),landed();
+   flyTo(part);flying=requestAnimationFrame(step);
+  });
+ }
+ again.hidden=!canMove||still.matches;
+ still.addEventListener('change',function(){again.hidden=!canMove||still.matches});
+ again.addEventListener('click',fly);
+ whenSeen(charts[0].svg.parentNode,function(){flyTo(0)},fly);
+
  why.hidden=false;
- why.addEventListener('click',function(){radar.classList.add('live');n=n===3?1:n+1;show()});
+ why.addEventListener('click',function(){radar.classList.add('live');n=n===3?1:n+1;show();scan()});
  show();
 
  var boxes=[].slice.call(document.querySelectorAll('#checks input')),panel=document.getElementById('clear'),status=document.getElementById('status');
