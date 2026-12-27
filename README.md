@@ -179,7 +179,7 @@ These are simplified summaries, and teams adapt all of them. See [COMPARISON.md]
 
 ## 🚧 Status
 
-Early version. No completed cycles are published yet; see [`examples/`](examples/). If you run one, including one that fails, please open an issue or pull request.
+Early version, with one example so far: 🥗 [BudiHub](examples/001-budihub.md), a food waste app that was 1st runner-up for Best Innovation at SG Eco Loop 2.0 (2026). See [`examples/`](examples/). If you run a cycle, including one that fails, please open an issue or pull request.
 
 The website's docs pages are made from this README and the guides in `docs/`. After editing either, or any style or script file, run `pip install markdown` once, then `python tools/build_docs.py`.
 

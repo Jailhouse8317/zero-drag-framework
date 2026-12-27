@@ -74,6 +74,11 @@ footer a:not(.btn){color:#fff}
 .six p{margin-top:4px}
 .loop .go .windy{margin-left:auto}
 .loop .go,.dark .go{padding:34px 0 0}
+.proof{display:grid;grid-template-columns:5fr 7fr;gap:32px 64px;align-items:center}
+.medal{background:var(--navy);color:#fff;padding:34px 32px 36px;border-bottom:8px solid var(--wing)}
+.medal strong{display:block;white-space:nowrap;font-size:clamp(1.8rem,3vw,2.35rem);font-stretch:125%;font-weight:800;line-height:1.1}
+.medal span{display:block;margin-top:10px;font-weight:600}
+.proof .go{padding:26px 0 0}
 .beats{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px 40px}
 .beats li{border-top:4px solid #3c628f;padding-top:16px}
 .beats li:last-child{border-color:var(--wing)}
@@ -221,7 +226,7 @@ footer p{margin-top:16px}
 footer .go{padding-bottom:36px}
 footer small{font-size:.94rem;color:#d5e6f2}
 @media(max-width:760px){
- .beats{grid-template-columns:minmax(0,1fr)}
+ .beats,.proof{grid-template-columns:minmax(0,1fr)}
  .tube,.loop .go .windy{display:none}
  .six ol{grid-template-columns:minmax(0,1fr);text-align:left;gap:0}
  .six li{display:grid;grid-template-columns:42px minmax(0,1fr);gap:0 18px;padding:14px 0;border-top:1px solid var(--line)}

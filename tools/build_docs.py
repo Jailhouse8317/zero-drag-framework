@@ -35,6 +35,8 @@ PAGES = {
                   ["docs/check-ins-and-showcases.md"]),
     "after-the-prototype": ("After the prototype", "Keep it working, and choose where to take it.",
                             ["docs/after-the-prototype.md"]),
+    "budihub": ("Example: BudiHub", "Stopping food waste before it's bought.",
+                ["examples/001-budihub.md"]),
     "compare": ("Other frameworks", "How Zero-Drag differs, and which one to use.",
                 [("README.md", ["How it differs"]), ("COMPARISON.md", ["Which should I use"])]),
 }
@@ -43,6 +45,7 @@ MENU = [
     ("Plan and build", ["spec-driven-workflow", "planning-time", "ai-and-3d-printing"]),
     ("Test", ["measure", "trl"]),
     ("People and next steps", ["check-ins", "after-the-prototype"]),
+    ("Examples", ["budihub"]),
     ("Reference", ["compare"]),
 ]
 FIGURES = {"measure": "dials.html", "trl": "climb.html"}
