@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec-driven workflow: Zero-Drag</title>
+<meta name="description" content="Where spec-driven work came from, and why a short PRD helps when you build with AI or in a team.">
+<meta property="og:title" content="Spec-driven workflow: Zero-Drag">
+<meta property="og:description" content="Where spec-driven work came from, and why a short PRD helps when you build with AI or in a team.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jailhouse8317.github.io/zero-drag-framework/spec-driven-workflow.html">
+<meta name="theme-color" content="#bfe7f6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23bfe7f6'/%3E%3Cpath d='M3 18C3 8 14 7 30 21H8C5 21 3 20 3 18Z' fill='%23f57f22'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="nav.css?v=a235a09f">
+<link rel="stylesheet" href="site.css?v=f66e91dc">
+</head>
+<body>
+<div class="bar" role="navigation" aria-label="Main"><div>
+ <a class="home" href="./">Zero-Drag</a>
+ <a href="./how-it-works.html">How it works</a>
+ <a href="./spec-driven-workflow.html" aria-current="page">Spec-driven<span class="long"> workflow</span></a>
+ <a href="guide/">Docs</a>
+ <a href="./template.html">Templates</a>
+ <a href="https://github.com/Jailhouse8317/zero-drag-framework">GitHub</a>
+</div></div>
+<header class="top"><div class="wrap">
+ <h1>Spec-driven workflow</h1>
+ <p class="lead">Write down what you want first, then build from it. It matters most with AI, which builds what it understood, not what you meant.</p>
+</div></header>
+<main>
+<section class="sec dark"><div class="wrap">
+ <h2>An old idea that came back</h2>
+ <p class="intro">The written plan is called a spec. In Zero-Drag you write it in a PRD (product requirements document), a short page that people and AI both work from.</p>
+ <ol class="story">
+  <li><b>1970s</b><div><h3>Plan everything first</h3><p>Big software projects wrote long requirements before any code. Even <a href="https://en.wikipedia.org/wiki/Winston_W._Royce">an early paper on this approach</a> warned that getting it right in one pass was risky.</p></div></li>
+  <li><b>2001</b><div><h3>Build sooner, write less</h3><p>The <a href="https://agilemanifesto.org/">Agile Manifesto</a> put working software ahead of heavy documents. Plans got shorter, and teammates filled the gaps by talking.</p></div></li>
+  <li><b>2004</b><div><h3>The idea gets its name</h3><p><a href="https://doi.org/10.1007/978-3-540-24853-8_12">A research paper</a> on “Specification-Driven Development” joined the two: stay agile, but say what the code must do first.</p></div></li>
+  <li><b>Early 2025</b><div><h3>Just ask the AI</h3><p><a href="https://en.wikipedia.org/wiki/Vibe_coding">“Vibe coding”</a> gets its name: describe what you want, accept what comes back, and keep going. It is quick to start, but AI guesses whatever you leave out.</p></div></li>
+  <li><b>Mid 2025 on</b><div><h3>The spec comes back</h3><p>Tools such as Amazon’s Kiro, GitHub’s <a href="https://github.com/github/spec-kit">Spec Kit</a> and <a href="https://github.com/Fission-AI/OpenSpec">OpenSpec</a> put a written spec in front of the AI again.</p></div></li>
+ </ol>
+ <div class="now">
+  <div><h3>Why it helps with AI</h3><ul>
+   <li><strong>Less guessing.</strong> AI fills gaps with something that looks right. A spec leaves fewer gaps.</li>
+   <li><strong>It remembers for you.</strong> A new chat doesn’t know what you decided in the last one. The PRD does.</li>
+   <li><strong>Building is now the quick part.</strong> You can build the wrong thing in an afternoon, so being clear matters more.</li></ul></div>
+  <div><h3>Why it helps a team</h3><ul>
+   <li><strong>One plan for every AI.</strong> Each person’s AI knows only what that person told it. One PRD gives them all the same picture.</li>
+   <li><strong>Parts that fit.</strong> People build at the same time, so the PRD shows who owns what and where the parts meet.</li>
+   <li><strong>The reasons stay.</strong> When someone joins, leaves or forgets, the decisions are still written down.</li></ul></div>
+ </div>
+ <p class="last">It has limits. A long spec slows down a small job, and AI can still miss parts of it. So keep it short, and check what you get.</p>
+</div></section>
+
+<section class="sec"><div class="wrap">
+ <div class="spec" id="prd">
+ <div>
+  <h2>The PRD is how you do it</h2>
+  <p class="intro">Think of the PRD as a flight plan: file it before you build, and update it when the route changes.</p>
+  <ol class="rules">
+   <li><strong>Start it in Define, finish it before you build</strong><span>Goal, pass mark, scope, parts, and what “done” means for each.</span></li>
+   <li><strong>Keep one PRD, with an owner on every part</strong><span>AI can tell whose part is whose and still see the whole project.</span></li>
+   <li><strong>Track progress inside it</strong><span>Each owner updates their part, so everyone sees what is done and what is stuck.</span></li>
+   <li><strong>Change the PRD first, then the build</strong><span>Otherwise the next person, or the next chat, won’t know.</span></li>
+  </ol>
+ </div>
+ <figure class="plan">
+  <div class="sheet">
+   <h3>PRD: emails into a spreadsheet</h3>
+   <dl>
+    <div><dt>Goal</dt><dd>Fill in the rows without retyping</dd></div>
+    <div><dt>Pass mark</dt><dd>18 of 20 emails right</dd></div>
+    <div><dt>Out of scope</dt><dd>Replying to customers</dd></div>
+   </dl>
+   <div class="tally"><p><strong>Progress</strong><span>1 of 3 parts done</span></p><div aria-hidden="true"><s class="full"></s><s></s><s></s></div></div>
+   <ul>
+    <li><b>Part 1: Read the emails</b><i>Builder A</i><span>Done when all five details are found</span><em class="ok">Done</em></li>
+    <li><b>Part 2: Fill in the rows</b><i>Builder B</i><span>Done when each email makes one row</span><em>Building: adding the date column</em></li>
+    <li><b>Part 3: Flag odd orders</b><i>Office admin</i><span>Done when a person sees every odd one</span><em class="stuck">Blocked: needs part 2 first</em></li>
+   </ul>
+  </div>
+  <figcaption>An illustration, using the same email example. A quick solo test may only need the cycle notes. A team uses both: new notes for each cycle, and one PRD throughout.</figcaption>
+ </figure>
+ </div>
+</div></section>
+
+</main>
+
+<footer><div class="wrap sec">
+ <h2>Write your first PRD</h2>
+ <p>The guide covers what goes in it, how to build from it with AI, and how to track progress as a team.</p>
+ <div class="go"><a class="btn go-orange" href="guide/spec-driven-workflow.html">Read the PRD guide</a><a class="btn alt" href="prd.html">Open the PRD template</a></div>
+ <small>Free to use, adapt and share under <a href="https://github.com/Jailhouse8317/zero-drag-framework/blob/main/LICENSE">CC BY 4.0</a>, with credit.</small>
+</div></footer>
+</body>
+</html>
