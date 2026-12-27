@@ -31,11 +31,17 @@ a{color:#0e2a52;text-underline-offset:.18em}
 .hero .lead{font-size:clamp(1.15rem,2.2vw,1.45rem);line-height:1.45;margin-top:22px;max-width:44ch}
 .tunnel{display:block;width:100%;height:clamp(230px,34vw,430px);margin-top:12px}
 .tunnel .s{fill:none;stroke:var(--air);stroke-width:2}
+.tunnel .w{fill:none;stroke:#fff;stroke-width:4.5;stroke-linecap:round}
+.tunnel.still .w{display:none}
 .tunnel .b{fill:var(--wing)}
 .tunnel .a{fill:var(--navy)}
 .tunnel text{fill:var(--navy);font:650 21px Archivo,sans-serif}
 .tunnel .lift{font-size:27px;font-weight:750;stroke:var(--sky);stroke-width:9px;stroke-linejoin:round;paint-order:stroke}
-.try{display:block;font-size:1.2rem;font-weight:700;margin-top:10px}
+.controls{position:relative;padding-top:14px}
+#wind{position:absolute;right:0;top:12px}
+.try{display:block;font-size:1.2rem;font-weight:700}
+.btn.small{min-height:44px;padding:6px 16px;font-size:1rem;box-shadow:0 3px 0 var(--edge)}
+.btn.small:active{transform:translateY(3px);box-shadow:none}
 .dial{display:grid;grid-template-columns:auto minmax(0,520px) auto;gap:18px;align-items:center;justify-content:start;font-weight:650;margin-top:6px}
 .dial input{-webkit-appearance:none;appearance:none;width:100%;height:60px;margin:0;background:none;cursor:grab;--p:0%}
 .dial input:active{cursor:grabbing}
@@ -45,7 +51,9 @@ a{color:#0e2a52;text-underline-offset:.18em}
 .dial input::-moz-range-thumb{box-sizing:border-box;width:52px;height:52px;border:3px solid #7a3300;border-radius:50%;background:var(--grip) center/30px no-repeat var(--wing);box-shadow:0 4px 0 #7a3300}
 .dial input:hover::-webkit-slider-thumb{background-color:#ff9d52}
 .dial input:hover::-moz-range-thumb{background-color:#ff9d52}
-.dial input:focus-visible{outline-offset:4px}
+.dial input:focus-visible{outline:0;box-shadow:none}
+.dial input:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px #fff,0 0 0 8px var(--rust)}
+.dial input:focus-visible::-moz-range-thumb{box-shadow:0 0 0 4px #fff,0 0 0 8px var(--rust)}
 .dial.fresh input{animation:nudge 1.1s ease-in-out 1s 3}
 @keyframes nudge{50%{transform:translateX(14px)}}
 .note{margin-top:8px}
@@ -172,6 +180,7 @@ footer small{font-size:.94rem;color:#d5e6f2}
  .pipe .wall{stroke-width:4}
  .pipe .flow{stroke-width:1.4}
  .tunnel{height:250px}
+ #wind{position:static;margin:6px 0 14px}
  .dial{gap:10px;font-size:1rem}
  .go .btn{width:100%}
 }
@@ -186,11 +195,13 @@ footer small{font-size:.94rem;color:#d5e6f2}
  </div>
  <svg class="tunnel" id="tunnel" role="img" aria-label="Air flowing past a shape. A blunt block leaves a wake of retyping, chasing, checking, waiting and redoing. A wing shape leaves none and gains lift."></svg>
  <div class="wrap">
-  <label class="try" for="shape" id="try" hidden>Drag the slider to remove the drag</label>
+  <div class="controls"><label class="try" for="shape" id="try" hidden>Drag the slider to remove the drag</label>
   <div class="dial fresh" id="dial" hidden>
    <span>Today</span>
    <input id="shape" type="range" min="0" max="100" value="0">
    <span>After the fix</span>
+  </div>
+   <button class="btn alt small" type="button" id="wind" hidden>Pause the wind</button>
   </div>
   <p class="note">Drag is the avoidable human effort and human error that a problem causes. Remove it, and the idea gets lift.</p>
   <div class="go">
@@ -333,16 +344,27 @@ footer small{font-size:.94rem;color:#d5e6f2}
   while(times--)a=a.map(function(v,i){return ((i?a[i-1]:v)+v+(i<a.length-1?a[i+1]:v))/3});
   return a;
  }
- function seen(){document.getElementById('dial').classList.remove('fresh')}
- function draw(){
+ // everything is drawn once and then only nudged, so the wind stays smooth
+ var LINES=[],lines=el('g'),wing=el('path',{'class':'b'}),arrows=[14,316].map(function(y){return {y:y,e:el('path',{'class':'a'})}});
+ var lift=el('text',{'class':'lift'}),tags=words.map(function(w){var e=el('text');e.textContent=w;return e});
+ lift.textContent='Lift';
+ for(var k=-12;k<=12;k++)if(k){
+  var sd=k<0?-1:1,o=k*17-sd*8;
+  // each gust gets its own length, spacing and head start, so they never line up
+  LINES.push({side:sd,y0:o,s:Math.abs(o),dash:44+(k*k*7)%38,gap:330+(k*k*53)%290,seed:(k*k*k*131+90000)%700,pace:.85+((k*k*11)%30)/100,base:el('path',{'class':'s'},lines),gust:el('path',{'class':'w'},lines)});
+ }
+ LINES.forEach(function(l){l.gust.setAttribute('stroke-dasharray',l.dash+' '+l.gap)});
+
+ var t,W,small,x0,x1,xs,E,U,L,churn=0,blown=0;
+ function mix(a,b){return a+(b-a)*t}
+ function shape(){
   dial.style.setProperty('--p',dial.value+'%');
-  var t=dial.value/100,small=svg.clientWidth<=760;
-  var W=Math.max(500,H*svg.clientWidth/(svg.clientHeight||H)),x0=small?50:Math.max(150,W*.16);
-  var len0=small?130:170,len1=small?440:Math.min(650,W*.52),len=len0+(len1-len0)*t,x1=x0+len;
-  var size=small?.84:1,nose=26*size;
+  t=dial.value/100;small=svg.clientWidth<=760;
+  W=Math.max(500,H*svg.clientWidth/(svg.clientHeight||H));x0=small?50:Math.max(150,W*.16);
+  var len0=small?130:170,len1=small?440:Math.min(650,W*.52),len=len0+(len1-len0)*t;
+  var size=small?.84:1,nose=26*size,x,i;
+  x1=x0+len;
   svg.setAttribute('viewBox','0 0 '+W+' '+H);
-  while(svg.firstChild)svg.removeChild(svg.firstChild);
-  function mix(a,b){return a+(b-a)*t}
   function block(u){return u<=0||u>=1?0:B*Math.pow(1-Math.pow(Math.abs(2*u-1),9),1/9)}
   // the wing: curved on top, level underneath, u=0 at the nose and u=1 at the tail
   function wingTop(u){return BASE-nose*(1-u)-950*size*(.2969*Math.sqrt(u)-.126*u-.3516*u*u+.2843*u*u*u-.1036*u*u*u*u)}
@@ -353,45 +375,68 @@ footer small{font-size:.94rem;color:#d5e6f2}
    if(x>x1)return BASE*Math.exp(-(x-x1)/1500);
    return f((x-x0)/len);
   }
-  var xs=[],E=[],U=[],L=[],x,i;
+  xs=[];E=[];U=[];L=[];
   for(x=-60;x<=W+60;x+=10){
    var h=block((x-x0)/len);
    if(x>x0+len/2)h=Math.max(h,B*Math.exp(-Math.max(0,x-x1)/1500));
    xs.push(x);E.push(h*1.09);U.push(push(wingTop,x));L.push(push(wingBase,x));
   }
   E=blur(E,2);U=blur(U,3);L=blur(L,3);
-  for(i=-12;i<=12;i++){
-   if(!i)continue;
-   var side=i<0?-1:1,y0=i*17-side*8,s=Math.abs(y0),d='';
-   xs.forEach(function(X,n){
-    var wake=clamp((X-x1)/260)*(1-t)*Math.exp(-s/70);
-    var y=mix(side*Math.sqrt(s*s+E[n]*E[n]),y0+(side<0?U:L)[n]*Math.exp(-s/110))+wake*20*Math.sin(X/38+y0/13);
-    d+=(n?'L':'M')+X+' '+(C+y).toFixed(1);
-   });
-   add('path',{d:d,'class':'s'});
-  }
+  LINES.forEach(function(l){
+   var P=l.side<0?U:L,near=Math.exp(-l.s/110);
+   l.calm=xs.map(function(X,n){return C+mix(l.side*Math.sqrt(l.s*l.s+E[n]*E[n]),l.y0+P[n]*near)});
+   l.stir=xs.map(function(X){return clamp((X-x1)/260)*(1-t)*Math.exp(-l.s/70)*20});
+  });
   var top='',bot='';
   for(i=0;i<=120;i++){
    var u=(1-Math.cos(Math.PI*i/120))/2,px=(x0+u*len).toFixed(1);
    top+=(i?'L':'M')+px+' '+(C+mix(-block(u),wingTop(u))).toFixed(1);
    bot='L'+px+' '+(C+mix(block(u),wingBase(u))).toFixed(1)+bot;
   }
-  add('path',{d:top+bot+'Z','class':'b'});
-  var lift=ease((t-.55)/.4),ax=x0+len1*.34;
-  if(lift>0)[14,316].forEach(function(y,n){
-   y+=24*(1-lift);
-   add('path',{d:'M'+ax+' '+y+'l34 36h-18v38h-32v-38h-18z','class':'a',opacity:lift});
-   if(!n)add('text',{x:ax+46,y:y+44,'class':'lift',opacity:lift}).textContent='Lift';
+  wing.setAttribute('d',top+bot+'Z');
+  var up=ease((t-.55)/.4),ax=x0+len1*.34;
+  arrows.forEach(function(a){a.e.setAttribute('d','M'+ax+' '+(a.y+24*(1-up))+'l34 36h-18v38h-32v-38h-18z');a.e.setAttribute('opacity',up)});
+  lift.setAttribute('x',ax+46);lift.setAttribute('y',58+24*(1-up));lift.setAttribute('opacity',up);
+  air();
+ }
+ function air(){
+  LINES.forEach(function(l){
+   var d='';
+   xs.forEach(function(X,n){d+=(n?'L':'M')+X+' '+(l.calm[n]+l.stir[n]*Math.sin((X-churn)/38+l.y0/13)).toFixed(1)});
+   l.base.setAttribute('d',d);l.gust.setAttribute('d',d);
+   l.gust.setAttribute('stroke-dashoffset',(-(blown*l.pace+l.seed)%(l.dash+l.gap)).toFixed(1));
   });
   var pos=small?[[40,-38],[190,-30],[60,8],[215,22],[80,54]]:[[60,-34],[250,18],[430,-26],[620,24],[800,-16]];
-  words.forEach(function(w,n){
-   var gone=clamp((t-.08-(words.length-1-n)*.13)/.13);
-   if(gone>=1)return;
-   add('text',{x:x1+pos[n][0]*(small?1:Math.min(1,(W-x0-270)/800))+gone*50,y:C+pos[n][1]+7,opacity:1-gone}).textContent=w;
+  tags.forEach(function(e,n){
+   var gone=clamp((t-.08-(words.length-1-n)*.13)/.13),bob=small?3:6;
+   e.setAttribute('x',(x1+pos[n][0]*(small?1:Math.min(1,(W-x0-270)/800))+gone*50+bob*Math.sin(churn/47+n*2)).toFixed(1));
+   e.setAttribute('y',(C+pos[n][1]+7+bob*Math.sin(churn/33+n*1.7)).toFixed(1));
+   e.setAttribute('opacity',1-gone);
   });
  }
- function add(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e}
- dial.addEventListener('input',draw);dial.addEventListener('pointerdown',seen);dial.addEventListener('focus',seen);addEventListener('resize',draw);draw();
+ function el(n,a,into){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);(into||svg).appendChild(e);return e}
+
+ // the wind: about twice as fast once the drag is gone
+ var calm=matchMedia('(prefers-reduced-motion: reduce)'),button=document.getElementById('wind'),blowing=!calm.matches,seenNow=true,last=0,frame=0;
+ function tick(now){
+  var dt=Math.min(.05,last?(now-last)/1000:0);
+  last=now;blown+=dt*(170+230*t);churn+=dt*75;
+  air();
+  frame=requestAnimationFrame(tick);
+ }
+ function run(){
+  cancelAnimationFrame(frame);last=0;
+  if(blowing&&seenNow)frame=requestAnimationFrame(tick);
+  svg.classList.toggle('still',!blowing);
+  button.textContent=blowing?'Pause the wind':'Start the wind';
+ }
+ button.hidden=false;
+ button.addEventListener('click',function(){blowing=!blowing;run()});
+ calm.addEventListener('change',function(){blowing=!calm.matches;run()});
+ if('IntersectionObserver' in window)new IntersectionObserver(function(e){seenNow=e[0].isIntersecting;run()}).observe(svg);
+ function seen(){document.getElementById('dial').classList.remove('fresh')}
+ dial.addEventListener('input',shape);dial.addEventListener('pointerdown',seen);dial.addEventListener('focus',seen);addEventListener('resize',shape);
+ shape();run();
 })();
 (function(){
  var radar=document.getElementById('radar'),why=document.getElementById('why'),verdict=document.getElementById('verdict'),n=1;
