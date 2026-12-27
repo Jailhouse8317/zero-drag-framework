@@ -181,7 +181,7 @@ These are simplified summaries, and teams adapt all of them. See [COMPARISON.md]
 
 Early version. No completed cycles are published yet; see [`examples/`](examples/). If you run one, including one that fails, please open an issue or pull request.
 
-The website's docs pages are made from this README and the guides in `docs/`. After editing either, run `pip install markdown` once, then `python tools/build_docs.py`.
+The website's docs pages are made from this README and the guides in `docs/`. After editing either, or any style or script file, run `pip install markdown` once, then `python tools/build_docs.py`.
 
 ## 📄 License
 

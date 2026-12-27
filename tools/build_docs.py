@@ -2,6 +2,7 @@
 
 Run it after editing either:  pip install markdown  then  python tools/build_docs.py
 """
+import hashlib
 import html
 import posixpath
 import re
@@ -193,4 +194,17 @@ def build():
     print(f"Made {len(ORDER)} pages in docs/guide")
 
 
+def stamp():
+    """Adds a version to each style and script link, so browsers never mix a new page with old ones."""
+    for page in [*(ROOT / "docs").glob("*.html"), *OUT.glob("*.html")]:
+        def versioned(m):
+            file = (page.parent / m[2]).resolve()
+            return f'{m[1]}{m[2]}?v={hashlib.sha256(file.read_bytes()).hexdigest()[:8]}"'
+        old = page.read_text(encoding="utf-8")
+        new = re.sub(r'(<(?:link rel="stylesheet" href|script src)=")([\w./-]+)(?:\?v=\w+)?"', versioned, old)
+        if new != old:
+            page.write_text(new, encoding="utf-8")
+
+
 build()
+stamp()
